@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 490" fill="none">
+  <defs>
+    <pattern id="wood" width="180" height="56" patternUnits="userSpaceOnUse">
+      <path d="M0 13C48 5 90 21 180 11M0 37c60 8 99-8 180 1M24 49c25-3 46-3 70 0" stroke="#9da6b0" stroke-opacity=".22" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="fabric" width="7" height="7" patternUnits="userSpaceOnUse">
+      <path d="M0 0l7 7M-3 4l3 3M4 0l3 3" stroke="#d9e5ee" stroke-opacity=".24" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="desk" x2="1" y2="1"><stop stop-color="#f0f1f2"/><stop offset="1" stop-color="#d6d9dc"/></linearGradient>
+    <linearGradient id="case" x2="0" y2="1"><stop stop-color="#516780"/><stop offset="1" stop-color="#263d59"/></linearGradient>
+    <g id="pencil">
+      <path d="M0 0h155l17 6-17 6H0a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4Z" fill="currentColor" stroke="#58616c" stroke-width="1.5"/>
+      <path d="M155 0l17 6-17 6Z" fill="#dbc9ae"/><path d="m167 4 5 2-5 2Z" fill="#333a44"/>
+      <path d="M7 0v12M12 3h139" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+    </g>
+  </defs>
+  <path d="M0 0h640v490H0z" fill="url(#desk)"/>
+  <path d="M0 0h640v490H0z" fill="url(#wood)"/>
+  <path d="M0 455h640v35H0z" fill="#aeb4bb" opacity=".45"/>
+  <path d="M0 455h640" stroke="#a1a8b0" stroke-opacity=".55" stroke-width="2"/>
+  <g transform="translate(471 14) rotate(13)">
+    <rect x="4" y="6" width="132" height="171" rx="8" fill="#7b838b" opacity=".25"/>
+    <rect width="132" height="171" rx="8" fill="#b4d3c1" stroke="#658676" stroke-width="2"/>
+    <path d="M13 0v171" stroke="#819d8b" stroke-width="3"/>
+    <rect x="34" y="24" width="75" height="43" rx="4" fill="#f8fafb" stroke="#819d8b"/>
+    <path d="M44 38h54m-54 8h37m-37 8h46" stroke="#a4afb7" stroke-width="2"/>
+  </g>
+  <g transform="translate(66 69) rotate(-8 190 155)">
+    <rect x="9" y="15" width="400" height="315" rx="40" fill="#536171" opacity=".25"/>
+    <path d="M14 147V42Q14 6 51 6h310q37 0 37 36v105Z" fill="url(#case)" stroke="#263d59" stroke-width="3"/>
+    <path d="M14 147V42Q14 6 51 6h310q37 0 37 36v105Z" fill="url(#fabric)"/>
+    <path d="M32 138V47q0-23 25-23h294q28 0 28 23v91Z" fill="#b5c4d3" stroke="#71879d" stroke-width="2"/>
+    <path d="M40 134V49q0-17 18-17h292q20 0 20 17v85" stroke="#e2ebf2" stroke-dasharray="4 4" stroke-width="2"/>
+    <path d="M48 100h308v33H48z" fill="#8399af" opacity=".75"/>
+    <g transform="translate(68 55) rotate(2)" style="color:#bd7375"><use href="#pencil"/></g>
+    <g transform="translate(120 77) rotate(-3)" style="color:#a8cce0"><use href="#pencil"/></g>
+    <path d="M70 100v33m58-33v33m80-33v33m70-33v33m60-33v33" stroke="#263d59" stroke-width="4" opacity=".6"/>
+    <path d="M6 161Q6 140 30 137h351q24 3 24 25v119q0 39-39 39H46q-40 0-40-39Z" fill="url(#case)" stroke="#263d59" stroke-width="3"/>
+    <path d="M6 161Q6 140 30 137h351q24 3 24 25v119q0 39-39 39H46q-40 0-40-39Z" fill="url(#fabric)"/>
+    <path d="M23 164q0-15 18-16h329q18 1 18 18v108q0 30-30 30H53q-30 0-30-30Z" fill="#43566e" stroke="#263d59" stroke-width="2"/>
+    <path d="M14 165q0-25 25-25h333q25 0 25 25v109q0 36-36 36H51q-37 0-37-36Z" stroke="#bfcbd7" stroke-width="5" stroke-dasharray="3 3"/>
+    <g transform="translate(69 176) rotate(5)">
+      <rect x="5" y="7" width="211" height="104" rx="8" fill="#23364e" opacity=".4"/>
+      <rect x="3" y="4" width="211" height="104" rx="8" fill="#dce1e5" stroke="#9aa6b1"/>
+      <rect width="211" height="104" rx="8" fill="#ffffff" stroke="#aab5c0" stroke-width="1.5"/>
+      <path d="M15 21h180M15 83h180" stroke="#d4dbe2"/>
+      <path d="M62 43h86m-71 12h56m-45 12h34" stroke="#8797a7" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="20" cy="12" r="3" fill="#b85f60"/>
+    </g>
+    <g transform="translate(290 169) rotate(77)" style="color:#b3d5c2"><use href="#pencil"/></g>
+    <path d="M374 139l19 4 5 10-7 7-8-8Z" fill="#d2dce4" stroke="#718296" stroke-width="2"/>
+    <path d="M395 153q15 0 15 12t-10 11q-10-1-10-11" stroke="#8295a8" stroke-width="4"/>
+  </g>
+  <g transform="translate(31 401) rotate(-12)" style="color:#b86f71"><use href="#pencil"/></g>
+  <g transform="translate(220 420) rotate(9)">
+    <rect x="3" y="4" width="48" height="27" rx="5" fill="#778491" opacity=".3"/>
+    <rect width="48" height="27" rx="5" fill="#f4f6f8" stroke="#a2acb6"/>
+    <path d="M13 0h23v27H13z" fill="#a9cbdc"/>
+  </g>
+</svg>
