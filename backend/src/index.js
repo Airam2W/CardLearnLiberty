@@ -1,25 +1,29 @@
+import 'dotenv/config';
 import express from 'express';
+import mongoose from 'mongoose';
 import cors from 'cors';
-import dotenv from 'dotenv';
-import { connectDB } from './config/db.js';
+import authRoutes from './routes/auth.js';
 
-dotenv.config();
+const app = express();
 
-export const app = express();
-const PORT = process.env.PORT || 4000;
-
-app.use(cors());
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    credentials: true
+  })
+);
 app.use(express.json());
 
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'OK', message: 'Servidor Express funcionando' });
-});
+app.use('/api/auth', authRoutes);
 
-// Solo conecta y levanta el servidor si NO estamos en entorno de pruebas
-if (process.env.NODE_ENV !== 'test') {
-  connectDB().then(() => {
-    app.listen(PORT, '0.0.0.0', () => {
-      console.log(`🟢 Servidor corriendo en puerto ${PORT} 🟢`);
-    });
+const PORT = process.env.PORT || 5000;
+
+mongoose
+  .connect(process.env.MONGO_URI)
+  .then(() => {
+    app.listen(PORT, () => console.log(`🟢 Servidor en puerto ${PORT} 🟢`));
+  })
+  .catch((err) => {
+    console.error('Error conectando a MongoDB:', err.message);
+    process.exit(1);
   });
-}
