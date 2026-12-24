@@ -109,10 +109,10 @@ function initialLanguage(): Language {
 }
 
 const logoutLabels: Record<Language, string> = {
+  ko: "로그아웃",
   en: "Log out",
   es: "Cerrar sesión",
-  fr: "Déconnexion",
-  de: "Abmelden",
+  ja: "ログアウト",
 };
 
 function App() {
