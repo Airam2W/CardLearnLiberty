@@ -1,49 +1,13 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { schoolCopy } from './schoolCopy'
+import { statusCopy } from './schoolStatusCopy'
 import type { Language } from '../../i18n/translations'
+import { ApiError, SessionExpiredError } from '../../services/authApi'
+import * as api from '../../services/schoolCaseApi'
+import type { Card, SchoolCaseData, SetItem } from '../../services/schoolCaseApi'
 import './SchoolCase.css'
 
-type Card = { front: string; back: string }
-type SetItem = { id: string; name: string; cards: Card[]; color: number; example?: boolean }
 type Modal = { type: 'edit'; item?: SetItem } | { type: 'delete'; item: SetItem } | { type: 'study'; item: SetItem } | null
-
-const examples: SetItem[] = [
-  { id: 'ko', name: '한국어 · Korean', color: 0, cards: [{ front: '학교', back: 'School' }, { front: '책', back: 'Book' }] },
-  { id: 'en', name: 'English vocabulary', color: 1, cards: [{ front: 'Library', back: 'Biblioteca' }, { front: 'Notebook', back: 'Cuaderno' }] },
-  { id: 'ja', name: '日本語 · Japanese', color: 2, cards: [{ front: '水', back: 'Water' }, { front: '空', back: 'Sky' }] },
-  { id: 'es', name: 'Español · Verbos', color: 3, cards: [{ front: 'Aprender', back: 'To learn' }, { front: 'Leer', back: 'To read' }] },
-  { id: 'bio', name: 'Biology', color: 2, cards: [{ front: 'Cell', back: 'The basic unit of life' }, { front: 'DNA', back: 'Genetic material' }] },
-  { id: 'math', name: 'Mathematics', color: 0, cards: [{ front: 'Triangle', back: 'A polygon with three sides' }, { front: 'Radius', back: 'Distance from the center to the edge of a circle' }] },
-  { id: 'history', name: 'History notes', color: 3, cards: [{ front: 'Archive', back: 'A collection of historical records' }, { front: 'Chronology', back: 'The order of events in time' }] },
-  { id: 'geo', name: 'Geography', color: 1, cards: [{ front: 'Equator', back: 'The line at 0° latitude' }, { front: 'Peninsula', back: 'Land surrounded by water on three sides' }] },
-].map(item => ({ ...item, example: true }))
-
-const storageKey = 'cll-school-case-preview-v1'
-const progressKey = 'cll-school-case-progress-v1'
-
-function readSets(): SetItem[] {
-  try {
-    const saved = localStorage.getItem(storageKey)
-    if (saved) {
-      const parsed: unknown = JSON.parse(saved)
-      if (Array.isArray(parsed) && parsed.every(item =>
-        item && typeof item.id === 'string' && typeof item.name === 'string' &&
-        Number.isInteger(item.color) && item.color >= 0 && item.color < 4 &&
-        Array.isArray(item.cards) && item.cards.length > 0 &&
-        item.cards.every((card: Card) => card && typeof card.front === 'string' && typeof card.back === 'string')
-      )) return parsed as SetItem[]
-    }
-  } catch { /* Storage may be unavailable. */ }
-  return examples
-}
-
-function readProgress(): Record<string, number> {
-  try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(progressKey) || '{}')
-    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed as Record<string, number>
-  } catch { /* Storage may be unavailable. */ }
-  return {}
-}
 
 function SmallIcon({ name }: { name: 'plus' | 'edit' | 'delete' | 'close' | 'flip' | 'arrow' }) {
   const paths = {
@@ -89,11 +53,12 @@ function ModalFrame({ children, onClose, title, close }: { children: ReactNode; 
   </dialog>
 }
 
-function SetEditor({ item, t, onClose, onSave }: {
-  item?: SetItem; t: typeof schoolCopy.en; onClose: () => void; onSave: (name: string, cards: Card[]) => void
+function SetEditor({ item, t, maxCards, limitText, savingText, saving, failure, onClose, onSave }: {
+  item?: SetItem; t: typeof schoolCopy.en; maxCards: number; limitText: string; savingText: string; saving: boolean; failure: string
+  onClose: () => void; onSave: (name: string, cards: Card[]) => void
 }) {
   const [name, setName] = useState(item?.name || '')
-  const [cards, setCards] = useState<Card[]>(item ? item.cards.map(card => ({ ...card })) : [{ front: '', back: '' }])
+  const [cards, setCards] = useState<Card[]>(item ? item.cards.map(({ front, back }) => ({ front, back })) : [{ front: '', back: '' }])
   const [error, setError] = useState(false)
   function updateCard(index: number, side: keyof Card, value: string) {
     setCards(current => current.map((card, i) => i === index ? { ...card, [side]: value } : card))
@@ -103,6 +68,7 @@ function SetEditor({ item, t, onClose, onSave }: {
       event.preventDefault()
       const clean = cards.map(card => ({ front: card.front.trim(), back: card.back.trim() }))
       if (!name.trim() || clean.some(card => !card.front || !card.back)) { setError(true); return }
+      setError(false)
       onSave(name.trim(), clean)
     }}>
       <label>{t.setName}<input value={name} maxLength={80} onChange={event => setName(event.target.value)} required autoFocus/></label>
@@ -112,21 +78,24 @@ function SetEditor({ item, t, onClose, onSave }: {
         <label>{t.back}<textarea value={card.back} maxLength={2000} onChange={event => updateCard(index, 'back', event.target.value)} required rows={2}/></label>
         {cards.length > 1 && <button className="remove-card" type="button" onClick={() => setCards(current => current.filter((_, i) => i !== index))}><SmallIcon name="delete"/> {t.remove}</button>}
       </fieldset>)}</div>
-      <button className="school-outline" type="button" onClick={() => setCards(current => [...current, { front: '', back: '' }])}><SmallIcon name="plus"/> {t.add}</button>
+      <button className="school-outline" type="button" disabled={cards.length >= maxCards} onClick={() => setCards(current => [...current, { front: '', back: '' }])}><SmallIcon name="plus"/> {t.add}</button>
+      {cards.length >= maxCards && <p role="status">{limitText}</p>}
       {error && <p className="editor-error" role="alert">{t.required}</p>}
-      <div className="dialog-actions"><button className="school-outline" type="button" onClick={onClose}>{t.cancel}</button><button className="school-primary" type="submit">{t.save}</button></div>
+      {failure && <p className="editor-error" role="alert">{failure}</p>}
+      <div className="dialog-actions"><button className="school-outline" type="button" onClick={onClose}>{t.cancel}</button><button className="school-primary" type="submit" disabled={saving}>{saving ? savingText : t.save}</button></div>
     </form>
   </ModalFrame>
 }
 
-function StudySession({ item, t, initial, onProgress, onClose }: {
-  item: SetItem; t: typeof schoolCopy.en; initial: number; onProgress: (index: number) => void; onClose: () => void
+function StudySession({ item, t, failure, onProgress, onClose }: {
+  item: SetItem; t: typeof schoolCopy.en; failure: string; onProgress: (index: number) => void; onClose: () => void
 }) {
-  const [index, setIndex] = useState(Math.max(0, Math.min(initial, item.cards.length)))
+  const [index, setIndex] = useState(Math.max(0, Math.min(item.progress, item.cards.length)))
   const [flipped, setFlipped] = useState(false)
   const complete = index >= item.cards.length
   function move(next: number) { setIndex(next); setFlipped(false); onProgress(next) }
   return <ModalFrame title={item.name} close={t.close} onClose={onClose}>
+    {failure && <p className="editor-error" role="alert">{failure}</p>}
     {complete ? <div className="study-done"><p>{t.done}</p><button className="school-primary" onClick={() => move(0)}>{t.again}</button></div> : <>
       <div className="study-progress"><span>{index + 1} / {item.cards.length}</span><progress value={index + 1} max={item.cards.length}/></div>
       <button className={`study-card ${flipped ? 'turned' : ''}`} onClick={() => setFlipped(!flipped)} aria-label={t.flip}>
@@ -140,63 +109,93 @@ function StudySession({ item, t, initial, onProgress, onClose }: {
   </ModalFrame>
 }
 
-export default function SchoolCase({ language }: { language: Language }) {
+export default function SchoolCase({ language, onSessionExpired }: { language: Language; onSessionExpired: () => void }) {
   const t = schoolCopy[language]
-  const [sets, setSets] = useState<SetItem[]>(readSets)
-  const [progress, setProgress] = useState<Record<string, number>>(readProgress)
+  const s = statusCopy[language]
+  const [data, setData] = useState<SchoolCaseData | null>(null)
+  const [loadFailed, setLoadFailed] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [failure, setFailure] = useState<'' | 'actionError' | 'limitReached'>('')
   const [modal, setModal] = useState<Modal>(null)
-  function saveSets(next: SetItem[]) {
-    setSets(next)
-    try { localStorage.setItem(storageKey, JSON.stringify(next)) } catch { /* Storage may be unavailable. */ }
+  // Requests run one after another so an older response never replaces a newer one.
+  const queue = useRef<Promise<unknown>>(Promise.resolve())
+  const expire = useRef(onSessionExpired)
+  expire.current = onSessionExpired
+
+  const load = useCallback(() => {
+    setLoadFailed(false)
+    api.getSchoolCase().then(setData).catch(error => {
+      if (error instanceof SessionExpiredError || (error instanceof ApiError && error.status === 401)) expire.current()
+      else setLoadFailed(true)
+    })
+  }, [])
+  useEffect(load, [load])
+
+  function run(action: () => Promise<SchoolCaseData>) {
+    const result = queue.current.then(async () => {
+      setFailure('')
+      try {
+        setData(await action())
+        return true
+      } catch (error) {
+        if (error instanceof SessionExpiredError || (error instanceof ApiError && error.status === 401)) expire.current()
+        else setFailure(error instanceof ApiError && error.status === 409 ? 'limitReached' : 'actionError')
+        return false
+      }
+    })
+    queue.current = result
+    return result
   }
-  function saveProgress(next: Record<string, number>) {
-    setProgress(next)
-    try { localStorage.setItem(progressKey, JSON.stringify(next)) } catch { /* Storage may be unavailable. */ }
+  async function change(action: () => Promise<SchoolCaseData>) {
+    setSaving(true)
+    if (await run(action)) setModal(null)
+    setSaving(false)
   }
-  function saveSet(name: string, cards: Card[]) {
-    if (modal?.type !== 'edit') return
-    const item = modal.item
-    if (item) {
-      saveSets(sets.map(set => set.id === item.id ? { ...set, name, cards } : set))
-      const next = { ...progress }; delete next[item.id]; saveProgress(next)
-    } else {
-      saveSets([...sets, { id: crypto.randomUUID(), name, cards, color: sets.length % 4 }])
-    }
-    setModal(null)
-  }
-  function deleteSet(item: SetItem) {
-    saveSets(sets.filter(set => set.id !== item.id))
-    const next = { ...progress }; delete next[item.id]; saveProgress(next)
-    setModal(null)
-  }
+  function open(next: Modal) { setFailure(''); setModal(next) }
+  function close() { if (!saving) open(null) }
+
+  if (!data) return <main className="school-page"><div className="page-width school-content"><div className="school-empty">
+    <p role="status">{loadFailed ? s.loadError : s.loading}</p>
+    {loadFailed && <button className="school-primary" onClick={load}>{s.retry}</button>}
+  </div></div></main>
+
+  const { sets, cardCount, limit } = data
+  const full = cardCount >= limit
+  const error = failure ? s[failure] : ''
+  const create = <button className="school-primary" disabled={full} onClick={() => open({ type: 'edit' })}><SmallIcon name="plus"/> {t.create}</button>
+  const editing = modal?.type === 'edit' ? modal.item : undefined
+
   return <main className="school-page">
     <div className="page-width school-content">
       <div className="school-heading">
         <div><div className="school-kicker"><span/> CLL</div><h1>{t.title}</h1><p>{t.intro}</p></div>
-        <button className="school-primary" onClick={() => setModal({ type: 'edit' })}><SmallIcon name="plus"/> {t.create}</button>
+        {create}
       </div>
-      <div className="shelf-heading"><h2>{t.sets}</h2><span>{sets.length}</span></div>
+      <div className="shelf-heading"><h2>{t.sets}</h2><span>{sets.length}</span><span>{cardCount} / {limit} {t.cards}</span></div>
+      {full && <p role="status">{s.limitReached}</p>}
       {sets.length ? <div className="school-grid">{sets.map(item => <article className="deck-tile" key={item.id}>
-        <button className={`deck-open deck-color-${item.color}`} onClick={() => setModal({ type: 'study', item })} aria-label={`${t.study}: ${item.name}`}>
+        <button className={`deck-open deck-color-${item.color}`} onClick={() => open({ type: 'study', item })} aria-label={`${t.study}: ${item.name}`}>
           <DeckArt color={item.color}/>
           <strong>{item.name}</strong><small>{item.cards.length} {t.cards}</small>
         </button>
         <div className="deck-actions">
-          <button onClick={() => setModal({ type: 'edit', item })}><SmallIcon name="edit"/> {t.edit}</button>
-          <button onClick={() => setModal({ type: 'delete', item })}><SmallIcon name="delete"/> {t.remove}</button>
+          <button onClick={() => open({ type: 'edit', item })}><SmallIcon name="edit"/> {t.edit}</button>
+          <button onClick={() => open({ type: 'delete', item })}><SmallIcon name="delete"/> {t.remove}</button>
         </div>
       </article>)}</div> : <div className="school-empty">
-        <img src="/logo.png" alt="" width="120" height="120"/><h2>{t.empty}</h2><p>{t.emptyText}</p>
-        <button className="school-primary" onClick={() => setModal({ type: 'edit' })}><SmallIcon name="plus"/> {t.create}</button>
+        <img src="./public/case-empty.png" alt="" width="120" height="120"/><h2>{t.empty}</h2><p>{t.emptyText}</p>
+        {create}
       </div>}
-      <p className="local-note">{t.local}</p>
     </div>
-    {modal?.type === 'edit' && <SetEditor key={modal.item?.id || 'new'} item={modal.item} t={t} onClose={() => setModal(null)} onSave={saveSet}/>}
-    {modal?.type === 'delete' && <ModalFrame title={t.deleteTitle} close={t.close} onClose={() => setModal(null)}>
+    {modal?.type === 'edit' && <SetEditor key={editing?.id || 'new'} item={editing} t={t} maxCards={limit - cardCount + (editing?.cards.length || 0)}
+      limitText={s.limitReached} savingText={s.saving} saving={saving} failure={error} onClose={close}
+      onSave={(name, cards) => change(() => editing ? api.updateSet(editing.id, name, cards) : api.createSet(name, cards))}/>}
+    {modal?.type === 'delete' && <ModalFrame title={t.deleteTitle} close={t.close} onClose={close}>
       <p className="delete-description">{t.deleteText} <strong>{modal.item.name}</strong></p>
-      <div className="dialog-actions"><button className="school-outline" onClick={() => setModal(null)}>{t.cancel}</button><button className="school-danger" onClick={() => deleteSet(modal.item)}>{t.remove}</button></div>
+      {error && <p className="editor-error" role="alert">{error}</p>}
+      <div className="dialog-actions"><button className="school-outline" onClick={close}>{t.cancel}</button><button className="school-danger" disabled={saving} onClick={() => change(() => api.removeSet(modal.item.id))}>{t.remove}</button></div>
     </ModalFrame>}
-    {modal?.type === 'study' && <StudySession key={modal.item.id} item={modal.item} t={t} initial={progress[modal.item.id] || 0}
-      onProgress={index => saveProgress({ ...progress, [modal.item.id]: index })} onClose={() => setModal(null)}/>}
+    {modal?.type === 'study' && <StudySession key={modal.item.id} item={sets.find(set => set.id === modal.item.id) || modal.item} t={t} failure={error}
+      onProgress={index => { run(() => api.saveProgress(modal.item.id, index)) }} onClose={close}/>}
   </main>
 }

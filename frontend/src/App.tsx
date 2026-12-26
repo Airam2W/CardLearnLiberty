@@ -3,11 +3,14 @@ import { copy, languages, type Language } from "./i18n/translations";
 import pencilCase from "./assets/pencil-case.svg";
 import SchoolCase from "./pages/SchoolCase/SchoolCase";
 import { schoolCopy } from "./pages/SchoolCase/schoolCopy";
+import { statusCopy } from "./pages/SchoolCase/schoolStatusCopy";
 import {
   fetchCurrentUser,
   loginUser,
   logoutUser,
   registerUser,
+  SessionExpiredError,
+  hasSession,
   type AuthUser,
 } from "./services/authApi";
 import "./styles/App.css";
@@ -123,10 +126,17 @@ function App() {
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [googlePending, setGooglePending] = useState(false);
-  const [schoolOpen, setSchoolOpen] = useState(
-    () => window.location.hash === "#/school-case",
-  );
+  const [schoolOpen, setSchoolOpen] = useState(() => {
+    // With a saved session, open School Case right away.
+    if (hasSession() && ["", "#", "#home"].includes(window.location.hash))
+      window.history.replaceState(null, "", "#/school-case");
+    return window.location.hash === "#/school-case";
+  });
+  const [checking, setChecking] = useState(true);
+  const [checkFailed, setCheckFailed] = useState(false);
+  const [expired, setExpired] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+  const status = statusCopy[language];
   const t = copy[language];
 
   useEffect(() => {
@@ -136,8 +146,18 @@ function App() {
   useEffect(() => {
     fetchCurrentUser()
       .then(setUser)
-      .catch(() => setUser(null));
+      .catch((error) => {
+        if (error instanceof SessionExpiredError) {
+          setExpired(true);
+          openAuth("login");
+        } else setCheckFailed(true);
+      })
+      .finally(() => setChecking(false));
   }, []);
+
+  useEffect(() => {
+    if (schoolOpen && !checking && !checkFailed && !user) openAuth("login");
+  }, [schoolOpen, checking, checkFailed, user]);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -171,8 +191,14 @@ function App() {
 
   function handleLogout() {
     logoutUser();
+    setSchoolOpen(false);
     setUser(null);
-    if (schoolOpen) window.location.hash = "#home";
+    window.location.hash = "#home";
+  }
+
+  function handleSessionExpired() {
+    setExpired(true);
+    setUser(null);
   }
 
   async function handleAuthSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -192,6 +218,8 @@ function App() {
           : await loginUser({ email, password });
 
       setUser(loggedUser);
+      setExpired(false);
+      setCheckFailed(false);
       setAuth(null);
       window.location.hash = "#/school-case";
     } catch (err) {
@@ -277,7 +305,39 @@ function App() {
       </header>
 
       {schoolOpen ? (
-        <SchoolCase language={language} />
+        user ? (
+          <SchoolCase
+            key={user.id}
+            language={language}
+            onSessionExpired={handleSessionExpired}
+          />
+        ) : (
+          <main className="school-page">
+            <div className="page-width school-content">
+              <div className="school-empty">
+                <p role="status">
+                  {checking
+                    ? status.loading
+                    : checkFailed
+                      ? status.loadError
+                      : status.loginRequired}
+                </p>
+                {!checking && (
+                  <button
+                    className="school-primary"
+                    onClick={() =>
+                      checkFailed
+                        ? window.location.reload()
+                        : openAuth("login")
+                    }
+                  >
+                    {checkFailed ? status.retry : status.login}
+                  </button>
+                )}
+              </div>
+            </div>
+          </main>
+        )
       ) : (
         <>
           <main id="home">
@@ -402,6 +462,11 @@ function App() {
             <Brand />
             <h2>{auth === "login" ? t.loginTitle : t.registerTitle}</h2>
             <p>{auth === "login" ? t.loginDesc : t.registerDesc}</p>
+            {expired && (
+              <p className="form-note" role="alert">
+                {status.expired}
+              </p>
+            )}
             <form key={auth} onSubmit={handleAuthSubmit}>
               {auth === "register" && (
                 <label>

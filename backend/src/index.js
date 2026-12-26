@@ -3,18 +3,24 @@ import express from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
 import authRoutes from './routes/auth.js';
+import schoolCaseRoutes from './routes/schoolCase.js';
 
 const app = express();
 
+// An origin has no path: https://user.github.io/repo/ becomes https://user.github.io
+const clientOrigin = new URL(process.env.CLIENT_URL || 'http://localhost:5173').origin;
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin: clientOrigin,
     credentials: true
   })
 );
 app.use(express.json());
 
+
 app.use('/api/auth', authRoutes);
+app.use('/api/school-case', schoolCaseRoutes);
 
 const PORT = process.env.PORT || 5000;
 

@@ -12,6 +12,6 @@ export default function authMiddleware(req, res, next) {
     req.user = { id: decoded.id };
     return next();
   } catch (error) {
-    return res.status(401).json({ message: 'Token inválido o expirado' });
+    return res.status(401).json({ code: 'SESSION_EXPIRED', message: 'Token inválido o expirado' });
   }
 }

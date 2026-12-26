@@ -80,7 +80,7 @@ router.get('/me', authMiddleware, async (req, res) => {
     if (!user) {
       return res.status(404).json({ message: 'Usuario no encontrado' });
     }
-    return res.json({ user });
+    return res.json({ user: { id: user._id, name: user.name, email: user.email } });
   } catch (error) {
     return res.status(500).json({ message: 'Error al obtener sesión' });
   }
