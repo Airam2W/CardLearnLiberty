@@ -77,6 +77,17 @@
 .dialog-content form { display: grid; gap: 12px; margin-top: 20px; }
 .dialog-content form label { display: grid; gap: 5px; font-size: 14px; font-weight: 700; }
 .dialog-content input { border: 1px solid #c5cdd6; background: white; border-radius: 10px; padding: 10px 12px; min-width: 0; color: var(--ink); }
+.main-nav:empty { display: none; }
+.password-control { display: grid; gap: 5px; }
+.password-field { position: relative; display: block; }
+.password-field input { width: 100%; min-height: 44px; padding-right: 50px; }
+.password-toggle { position: absolute; right: 2px; top: 2px; bottom: 2px; width: 42px; display: grid; place-items: center; border: 0; border-radius: 8px; color: #526174; background: transparent; }
+.password-toggle:hover { background: #edf1f5; }
+.password-toggle:focus-visible { outline-offset: -3px; }
+@media (max-width: 760px) {
+  .password-toggle { width: 44px; }
+  .auth-dialog, .school-dialog { max-height: calc(100dvh - 24px); }
+}
 .form-note { font-size: 14px; background: #eef3f6; border-radius: 10px; padding: 10px; }
 .auth-switch { margin-top: 18px; }
 .auth-switch button { border: 0; background: none; color: var(--navy); font-weight: 750; padding: 0; }

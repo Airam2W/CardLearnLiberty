@@ -113,10 +113,6 @@ function ModalFrame({
       aria-label={title}
       onCancel={(event) => {
         event.preventDefault();
-        onClose();
-      }}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
       }}
     >
       <div className="school-dialog-inner">
@@ -525,7 +521,7 @@ export default function SchoolCase({
         ) : (
           <div className="school-empty">
             <img
-              src="./public/case-empty.png"
+              src="./src/assets/case-empty.png"
               alt=""
               width="120"
               height="120"

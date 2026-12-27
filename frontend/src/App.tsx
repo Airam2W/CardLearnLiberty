@@ -4,6 +4,7 @@ import pencilCase from "./assets/pencil-case.svg";
 import SchoolCase from "./pages/SchoolCase/SchoolCase";
 import { schoolCopy } from "./pages/SchoolCase/schoolCopy";
 import { statusCopy } from "./pages/SchoolCase/schoolStatusCopy";
+import PasswordField from "./components/PasswordField";
 import {
   fetchCurrentUser,
   loginUser,
@@ -83,7 +84,7 @@ function Brand() {
     <span className="brand">
       <img
         className="brand-mark"
-        src="./public/icon.png"
+        src="./src/assets/icon.png"
         width={42}
         height={42}
         alt=""
@@ -233,29 +234,20 @@ function App() {
     <div className="site-shell">
       <header className="site-header">
         <div className="header-inner">
-          <a
-            className="brand-link"
-            href="#home"
-            aria-label="CardLearnLiberty Home"
-          >
-            <Brand />
-          </a>
+          {user ? (
+            <span className="brand-link"><Brand /></span>
+          ) : (
+            <a className="brand-link" href="#home" aria-label="CardLearnLiberty Home">
+              <Brand />
+            </a>
+          )}
           <nav className="main-nav" aria-label="CLL">
-            {schoolOpen ? (
-              <a href="#home">{schoolCopy[language].home}</a>
-            ) : (
+            {!schoolOpen && !user && (
               <>
                 <a href="#features">{t.features}</a>
                 <a href="#how">{t.how}</a>
               </>
             )}
-            <a
-              className={schoolOpen ? "nav-current" : ""}
-              href="#/school-case"
-              aria-current={schoolOpen ? "page" : undefined}
-            >
-              {schoolCopy[language].school}
-            </a>
           </nav>
           <div className="header-actions">
             <label className="language-picker">
@@ -446,9 +438,7 @@ function App() {
         ref={dialog}
         className="auth-dialog"
         onClose={() => setAuth(null)}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) setAuth(null);
-        }}
+        onCancel={(event) => event.preventDefault()}
       >
         {auth && (
           <div className="dialog-content">
@@ -489,19 +479,13 @@ function App() {
                   disabled={authLoading}
                 />
               </label>
-              <label>
-                {t.password}
-                <input
-                  name="password"
-                  type="password"
-                  minLength={6}
-                  autoComplete={
-                    auth === "login" ? "current-password" : "new-password"
-                  }
-                  required
-                  disabled={authLoading}
-                />
-              </label>
+              <PasswordField
+                label={t.password}
+                showLabel={t.showPassword}
+                hideLabel={t.hidePassword}
+                autoComplete={auth === "login" ? "current-password" : "new-password"}
+                disabled={authLoading}
+              />
               <button
                 className="button button-primary"
                 type="submit"

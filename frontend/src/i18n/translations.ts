@@ -21,7 +21,7 @@ const en = {
   footer: 'Flashcards for everyday study.',
   loginTitle: 'Welcome back', registerTitle: 'Create your account',
   loginDesc: 'Log in to continue to your study sets.', registerDesc: 'Create your CLL account to start studying.',
-  name: 'Name', email: 'Email', password: 'Password', switchLogin: 'Already have an account?', switchRegister: 'New to CLL?',
+  name: 'Name', email: 'Email', password: 'Password', showPassword: 'Show password', hidePassword: 'Hide password', switchLogin: 'Already have an account?', switchRegister: 'New to CLL?',
   pending: 'Account access will be available when authentication is connected.', close: 'Close', language: 'Language',
 }
 
@@ -41,7 +41,7 @@ export const copy = {
     footer: '매일 공부하는 플래시카드.',
     loginTitle: '다시 만나서 반가워요', registerTitle: '계정 만들기',
     loginDesc: '로그인하고 학습 세트로 이동하세요.', registerDesc: 'CLL 계정을 만들고 학습을 시작하세요.',
-    name: '이름', email: '이메일', password: '비밀번호', switchLogin: '이미 계정이 있나요?', switchRegister: 'CLL이 처음인가요?',
+    name: '이름', email: '이메일', password: '비밀번호', showPassword: '비밀번호 표시', hidePassword: '비밀번호 숨기기', switchLogin: '이미 계정이 있나요?', switchRegister: 'CLL이 처음인가요?',
     pending: '인증 기능이 연결되면 계정을 이용할 수 있습니다.', close: '닫기', language: '언어',
   },
   es: {
@@ -58,7 +58,7 @@ export const copy = {
     footer: 'Tarjetas para estudiar cada día.',
     loginTitle: 'Te damos la bienvenida', registerTitle: 'Crea tu cuenta',
     loginDesc: 'Inicia sesión para ver tus conjuntos.', registerDesc: 'Crea tu cuenta de CLL para estudiar.',
-    name: 'Nombre', email: 'Correo electrónico', password: 'Contraseña', switchLogin: '¿Ya tienes una cuenta?', switchRegister: '¿Primera vez en CLL?',
+    name: 'Nombre', email: 'Correo electrónico', password: 'Contraseña', showPassword: 'Mostrar contraseña', hidePassword: 'Ocultar contraseña', switchLogin: '¿Ya tienes una cuenta?', switchRegister: '¿Primera vez en CLL?',
     pending: 'El acceso estará disponible cuando se conecte la autenticación.', close: 'Cerrar', language: 'Idioma',
   },
   ja: {
@@ -75,7 +75,7 @@ export const copy = {
     footer: '毎日の学習にフラッシュカードを。',
     loginTitle: 'おかえりなさい', registerTitle: 'アカウントを作成',
     loginDesc: 'ログインして学習セットに進みましょう。', registerDesc: 'CLLアカウントを作成して学習を始めましょう。',
-    name: '名前', email: 'メール', password: 'パスワード', switchLogin: 'アカウントをお持ちですか？', switchRegister: 'CLLは初めてですか？',
+    name: '名前', email: 'メール', password: 'パスワード', showPassword: 'パスワードを表示', hidePassword: 'パスワードを非表示', switchLogin: 'アカウントをお持ちですか？', switchRegister: 'CLLは初めてですか？',
     pending: '認証機能の接続後にアカウントを利用できます。', close: '閉じる', language: '言語',
   },
 } satisfies Record<Language, typeof en>
