@@ -1,5 +1,6 @@
 import type { Card, FaceOptions, StudySettings } from "../../services/schoolCaseApi";
 
+
 export const defaultSettings: StudySettings = {
   mix: "random", hardBase: "smart", voice: false,
   controls: "buttons", first: "front", mascot: "none",
@@ -66,4 +67,19 @@ export async function imageData(file: File): Promise<string> {
     }
     throw new Error("Image too large");
   } finally { bitmap.close(); }
+}
+
+export function readFace(card: Card, side: "front" | "back", enabled: boolean) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const options = faceOptions(side === "front" ? card.frontOptions : card.backOptions);
+  if (!enabled || options.kind !== "text" || !options.speak || !card[side].trim()) return;
+  const utterance = new SpeechSynthesisUtterance(card[side]);
+  utterance.lang = options.language === "auto" ? spokenLanguage(card[side]) : options.language;
+  const base = utterance.lang.toLowerCase().split("-")[0];
+  const voices = window.speechSynthesis.getVoices();
+  const voice = voices.find(v => v.lang.toLowerCase() === utterance.lang.toLowerCase()) ||
+    voices.find(v => v.lang.toLowerCase().split("-")[0] === base);
+  if (voice) utterance.voice = voice;
+  window.speechSynthesis.speak(utterance);
 }

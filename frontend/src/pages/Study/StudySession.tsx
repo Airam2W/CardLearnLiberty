@@ -4,7 +4,8 @@ import type { Card, SetItem, StudySettings } from "../../services/schoolCaseApi"
 import { schoolCopy } from "../SchoolCase/schoolCopy";
 import { studyCopy } from "./studyCopy";
 import { defaultSettings, studyOrder } from "./studyData";
-import { CardFace, readFace } from "./CardFace";
+import { CardFace } from "./CardFace";
+import { readFace } from "./studyData";
 import "./Study.css";
 
 export type StudyUpdate = {
