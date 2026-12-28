@@ -17,12 +17,44 @@ function validateSet(input) {
   const cards = input.cards.map(card => {
     const front = typeof card?.front === 'string' ? card.front.trim() : '';
     const back = typeof card?.back === 'string' ? card.back.trim() : '';
-    if (!front || !back || front.length > 2000 || back.length > 2000) {
-      throw new SchoolCaseError('Both sides of each card are required and must be at most 2000 characters.', 400);
+    const frontOptions = validateFace(card?.frontOptions, front);
+    const backOptions = validateFace(card?.backOptions, back);
+    if (front.length > 2000 || back.length > 2000) {
+      throw new SchoolCaseError('Text must be at most 2000 characters.', 400);
     }
-    return { front, back };
+    return { id: card.id, front: frontOptions.kind === 'text' ? front : '',
+      back: backOptions.kind === 'text' ? back : '', frontOptions, backOptions };
   });
   return { name, cards };
+}
+
+function validateFace(options, text) {
+  const kind = options?.kind === 'image' ? 'image' : 'text';
+  const image = typeof options?.image === 'string' ? options.image : '';
+  if (kind === 'image' ? !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(image) || image.length > 450000 : !text) {
+    throw new SchoolCaseError('Each side needs text or a supported image.', 400);
+  }
+  const language = typeof options?.language === 'string' && /^(auto|[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8}){0,3})$/.test(options.language)
+    ? options.language : 'auto';
+  return {
+    kind, image: kind === 'image' ? image : '', language,
+    speak: kind === 'text' && options?.speak === true,
+    bold: options?.bold === true, italic: options?.italic === true,
+    underline: options?.underline === true,
+    color: /^#[0-9a-fA-F]{6}$/.test(options?.color) ? options.color : '#263d59',
+  };
+}
+
+function studySettings(input) {
+  if (!input || !['random', 'smart', 'hard'].includes(input.mix) ||
+    !['random', 'smart'].includes(input.hardBase) ||
+    !['swipe', 'buttons'].includes(input.controls) ||
+    !['front', 'back'].includes(input.first) || input.mascot !== 'none' ||
+    typeof input.voice !== 'boolean') {
+    throw new SchoolCaseError('Invalid study settings.', 400);
+  }
+  return { mix: input.mix, hardBase: input.hardBase, controls: input.controls,
+    first: input.first, mascot: input.mascot, voice: input.voice };
 }
 
 function countCards(sets) {
@@ -38,7 +70,10 @@ function checkLimit(sets) {
 function present(doc) {
   const sets = (doc?.sets || []).map(set => ({
     id: String(set._id), name: set.name, color: set.color, progress: set.progress || 0,
-    cards: set.cards.map(card => ({ id: String(card._id), front: card.front, back: card.back })),
+    studySettings: set.studySettings?.toObject(),
+    cards: set.cards.map(card => ({ id: String(card._id), front: card.front, back: card.back,
+      frontOptions: card.frontOptions?.toObject(), backOptions: card.backOptions?.toObject(),
+      remembered: card.remembered || 0, practice: card.practice || 0 })),
   }));
   return { sets, cardCount: countCards(sets), limit: FLASHCARD_LIMIT };
 }
@@ -85,7 +120,7 @@ function findSet(doc, setId) {
 export async function createStudySet(ownerId, input) {
   const data = validateSet(input);
   return changeSchoolCase(ownerId, doc => {
-    doc.sets.push({ ...data, color: doc.sets.length % 4 });
+    doc.sets.push({ ...data, cards: data.cards.map(({ id: _id, ...card }) => card), color: doc.sets.length % 4 });
   }, true);
 }
 
@@ -94,7 +129,11 @@ export async function updateStudySet(ownerId, setId, input) {
   return changeSchoolCase(ownerId, doc => {
     const set = findSet(doc, setId);
     set.name = data.name;
-    set.cards = data.cards;
+    const previous = new Map(set.cards.map(card => [String(card._id), card]));
+    set.cards = data.cards.map(({ id, ...card }) => {
+      const existing = previous.get(id);
+      return existing ? { ...card, _id: existing._id, remembered: existing.remembered, practice: existing.practice } : card;
+    });
     set.progress = 0;
   });
 }
@@ -107,12 +146,21 @@ export async function deleteStudySet(ownerId, setId) {
 
 export async function saveProgress(ownerId, setId, input) {
   const index = input?.index;
-  if (!Number.isInteger(index) || index < 0) {
+  if (index !== undefined && (!Number.isInteger(index) || index < 0)) {
     throw new SchoolCaseError('Invalid progress.', 400);
   }
   return changeSchoolCase(ownerId, doc => {
     const set = findSet(doc, setId);
-    if (index > set.cards.length) throw new SchoolCaseError('Invalid progress.', 400);
-    set.progress = index;
+    if (index !== undefined) {
+      if (index > set.cards.length * 3) throw new SchoolCaseError('Invalid progress.', 400);
+      set.progress = index;
+    }
+    if (input?.settings) set.studySettings = studySettings(input.settings);
+    if (input?.result) {
+      const card = set.cards.find(item => String(item._id) === input.result.cardId);
+      if (!card || typeof input.result.remembered !== 'boolean') throw new SchoolCaseError('Invalid study result.', 400);
+      if (input.result.remembered) card.remembered += 1;
+      else card.practice += 1;
+    }
   });
 }

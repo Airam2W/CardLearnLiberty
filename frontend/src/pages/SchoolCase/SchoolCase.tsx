@@ -16,6 +16,9 @@ import type {
   SetItem,
 } from "../../services/schoolCaseApi";
 import "./SchoolCase.css";
+import EMPTYCASE from "../../assets/case-empty.png";
+import { CardEditor } from "../Study/CardEditor";
+import StudySession from "../Study/StudySession";
 
 type Modal =
   | { type: "edit"; item?: SetItem }
@@ -132,225 +135,39 @@ function ModalFrame({
 }
 
 function SetEditor({
-  item,
-  t,
-  maxCards,
-  limitText,
-  savingText,
-  saving,
-  failure,
-  onClose,
-  onSave,
+  item, t, language, maxCards, limitText, savingText, saving, failure, onClose, onSave,
 }: {
-  item?: SetItem;
-  t: typeof schoolCopy.en;
-  maxCards: number;
-  limitText: string;
-  savingText: string;
-  saving: boolean;
-  failure: string;
-  onClose: () => void;
-  onSave: (name: string, cards: Card[]) => void;
+  item?: SetItem; t: typeof schoolCopy.en; language: Language; maxCards: number;
+  limitText: string; savingText: string; saving: boolean; failure: string;
+  onClose: () => void; onSave: (name: string, cards: Card[]) => void;
 }) {
   const [name, setName] = useState(item?.name || "");
-  const [cards, setCards] = useState<Card[]>(
-    item
-      ? item.cards.map(({ front, back }) => ({ front, back }))
-      : [{ front: "", back: "" }],
-  );
+  const [cards, setCards] = useState<Card[]>(item ? item.cards.map(card => ({ ...card })) : [{ front: "", back: "" }]);
   const [error, setError] = useState(false);
-  function updateCard(index: number, side: keyof Card, value: string) {
-    setCards((current) =>
-      current.map((card, i) =>
-        i === index ? { ...card, [side]: value } : card,
-      ),
-    );
-  }
-  return (
-    <ModalFrame
-      title={item ? t.editTitle : t.createTitle}
-      close={t.close}
-      onClose={onClose}
-    >
-      <form
-        className="set-editor"
-        onSubmit={(event) => {
-          event.preventDefault();
-          const clean = cards.map((card) => ({
-            front: card.front.trim(),
-            back: card.back.trim(),
-          }));
-          if (!name.trim() || clean.some((card) => !card.front || !card.back)) {
-            setError(true);
-            return;
-          }
-          setError(false);
-          onSave(name.trim(), clean);
-        }}
-      >
-        <label>
-          {t.setName}
-          <input
-            value={name}
-            maxLength={80}
-            onChange={(event) => setName(event.target.value)}
-            required
-            autoFocus
-          />
-        </label>
-        <div className="editor-cards">
-          {cards.map((card, index) => (
-            <fieldset key={index}>
-              <legend>
-                {t.card} {index + 1}
-              </legend>
-              <label>
-                {t.front}
-                <textarea
-                  value={card.front}
-                  maxLength={2000}
-                  onChange={(event) =>
-                    updateCard(index, "front", event.target.value)
-                  }
-                  required
-                  rows={2}
-                />
-              </label>
-              <label>
-                {t.back}
-                <textarea
-                  value={card.back}
-                  maxLength={2000}
-                  onChange={(event) =>
-                    updateCard(index, "back", event.target.value)
-                  }
-                  required
-                  rows={2}
-                />
-              </label>
-              {cards.length > 1 && (
-                <button
-                  className="remove-card"
-                  type="button"
-                  onClick={() =>
-                    setCards((current) => current.filter((_, i) => i !== index))
-                  }
-                >
-                  <SmallIcon name="delete" /> {t.remove}
-                </button>
-              )}
-            </fieldset>
-          ))}
-        </div>
-        <button
-          className="school-outline"
-          type="button"
-          disabled={cards.length >= maxCards}
-          onClick={() =>
-            setCards((current) => [...current, { front: "", back: "" }])
-          }
-        >
-          <SmallIcon name="plus" /> {t.add}
-        </button>
-        {cards.length >= maxCards && <p role="status">{limitText}</p>}
-        {error && (
-          <p className="editor-error" role="alert">
-            {t.required}
-          </p>
-        )}
-        {failure && (
-          <p className="editor-error" role="alert">
-            {failure}
-          </p>
-        )}
-        <div className="dialog-actions">
-          <button className="school-outline" type="button" onClick={onClose}>
-            {t.cancel}
-          </button>
-          <button className="school-primary" type="submit" disabled={saving}>
-            {saving ? savingText : t.save}
-          </button>
-        </div>
-      </form>
-    </ModalFrame>
-  );
-}
-
-function StudySession({
-  item,
-  t,
-  failure,
-  onProgress,
-  onClose,
-}: {
-  item: SetItem;
-  t: typeof schoolCopy.en;
-  failure: string;
-  onProgress: (index: number) => void;
-  onClose: () => void;
-}) {
-  const [index, setIndex] = useState(
-    Math.max(0, Math.min(item.progress, item.cards.length)),
-  );
-  const [flipped, setFlipped] = useState(false);
-  const complete = index >= item.cards.length;
-  function move(next: number) {
-    setIndex(next);
-    setFlipped(false);
-    onProgress(next);
-  }
-  return (
-    <ModalFrame title={item.name} close={t.close} onClose={onClose}>
-      {failure && (
-        <p className="editor-error" role="alert">
-          {failure}
-        </p>
-      )}
-      {complete ? (
-        <div className="study-done">
-          <p>{t.done}</p>
-          <button className="school-primary" onClick={() => move(0)}>
-            {t.again}
-          </button>
-        </div>
-      ) : (
-        <>
-          <div className="study-progress">
-            <span>
-              {index + 1} / {item.cards.length}
-            </span>
-            <progress value={index + 1} max={item.cards.length} />
-          </div>
-          <button
-            className={`study-card ${flipped ? "turned" : ""}`}
-            onClick={() => setFlipped(!flipped)}
-            aria-label={t.flip}
-          >
-            <small>{flipped ? t.back : t.front}</small>
-            <strong>
-              {flipped ? item.cards[index].back : item.cards[index].front}
-            </strong>
-            <span>
-              <SmallIcon name="flip" /> {t.flip}
-            </span>
-          </button>
-          <div className="dialog-actions">
-            <button
-              className="school-outline"
-              disabled={index === 0}
-              onClick={() => move(index - 1)}
-            >
-              {t.previous}
-            </button>
-            <button className="school-primary" onClick={() => move(index + 1)}>
-              {index + 1 === item.cards.length ? t.finish : t.next}{" "}
-              <SmallIcon name="arrow" />
-            </button>
-          </div>
-        </>
-      )}
-    </ModalFrame>
-  );
+  return <ModalFrame title={item ? t.editTitle : t.createTitle} close={t.close} onClose={onClose}>
+    <form className="set-editor" onSubmit={event => {
+      event.preventDefault();
+      const clean = cards.map(card => ({ ...card, front: card.front.trim(), back: card.back.trim() }));
+      const valid = clean.every(card => (card.frontOptions?.kind === "image" ? !!card.frontOptions.image : !!card.front) &&
+        (card.backOptions?.kind === "image" ? !!card.backOptions.image : !!card.back));
+      if (!name.trim() || !valid) { setError(true); return; }
+      setError(false); onSave(name.trim(), clean);
+    }}>
+      <label>{t.setName}<input value={name} maxLength={80} onChange={event => setName(event.target.value)} required autoFocus/></label>
+      <div className="editor-cards">{cards.map((card, index) => <CardEditor key={card.id || index} card={card} index={index} language={language}
+        onChange={next => setCards(current => current.map((entry, i) => i === index ? next : entry))}
+        onRemove={cards.length > 1 ? () => setCards(current => current.filter((_, i) => i !== index)) : undefined}/>)}</div>
+      <button className="school-outline" type="button" disabled={cards.length >= maxCards}
+        onClick={() => setCards(current => [...current, { front: "", back: "" }])}><SmallIcon name="plus"/> {t.add}</button>
+      {cards.length >= maxCards && <p role="status">{limitText}</p>}
+      {error && <p className="editor-error" role="alert">{t.required}</p>}
+      {failure && <p className="editor-error" role="alert">{failure}</p>}
+      <div className="dialog-actions">
+        <button className="school-outline" type="button" onClick={onClose}>{t.cancel}</button>
+        <button className="school-primary" type="submit" disabled={saving}>{saving ? savingText : t.save}</button>
+      </div>
+    </form>
+  </ModalFrame>;
 }
 
 export default function SchoolCase({
@@ -521,7 +338,7 @@ export default function SchoolCase({
         ) : (
           <div className="school-empty">
             <img
-              src="./src/assets/case-empty.png"
+              src={EMPTYCASE}
               alt=""
               width="120"
               height="120"
@@ -537,6 +354,7 @@ export default function SchoolCase({
           key={editing?.id || "new"}
           item={editing}
           t={t}
+          language={language}
           maxCards={limit - cardCount + (editing?.cards.length || 0)}
           limitText={s.limitReached}
           savingText={s.saving}
@@ -580,11 +398,9 @@ export default function SchoolCase({
         <StudySession
           key={modal.item.id}
           item={sets.find((set) => set.id === modal.item.id) || modal.item}
-          t={t}
+          language={language}
           failure={error}
-          onProgress={(index) => {
-            run(() => api.saveProgress(modal.item.id, index));
-          }}
+          onState={(update) => run(() => api.saveStudyState(modal.item.id, update))}
           onClose={close}
         />
       )}

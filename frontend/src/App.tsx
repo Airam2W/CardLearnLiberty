@@ -79,12 +79,14 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   );
 }
 
+import IconCLL from "./assets/icon.png";
+
 function Brand() {
   return (
     <span className="brand">
       <img
         className="brand-mark"
-        src="./src/assets/icon.png"
+        src={IconCLL}
         width={42}
         height={42}
         alt=""
