@@ -23,5 +23,8 @@ router.post('/sets', handle((ownerId, req) => service.createStudySet(ownerId, re
 router.put('/sets/:setId', handle((ownerId, req) => service.updateStudySet(ownerId, req.params.setId, req.body)));
 router.delete('/sets/:setId', handle((ownerId, req) => service.deleteStudySet(ownerId, req.params.setId)));
 router.patch('/sets/:setId/progress', handle((ownerId, req) => service.saveProgress(ownerId, req.params.setId, req.body)));
+router.post('/sets/:setId/share', handle((ownerId, req) => service.createShare(ownerId, req.params.setId), 201));
+router.get('/shares/:shareId', handle((_ownerId, req) => service.getShare(req.params.shareId)));
+router.post('/shares/:shareId/clone', handle((ownerId, req) => service.cloneShare(ownerId, req.params.shareId), 201));
 
 export default router;

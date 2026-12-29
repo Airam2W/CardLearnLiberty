@@ -31,13 +31,39 @@ function shuffle<T>(items: T[]): T[] {
 export function studyOrder(cards: Card[], settings: StudySettings): Card[] {
   const base = settings.mix === "hard" ? settings.hardBase : settings.mix;
   const ordered = shuffle(cards);
-  if (base === "smart") {
-    const difficulty = (card: Card) => {
-      const errors = card.practice || 0;
-      const total = errors + (card.remembered || 0);
-      return total ? errors / total : 0.5;
+  const difficulty = (card: Card) => {
+    const errors = card.practice || 0;
+    const total = errors + (card.remembered || 0);
+    return total ? errors / total : 0.5;
+  };
+  if (base === "forgotten") {
+    const lastSeen = (card: Card) => {
+      const time = card.lastReviewedAt ? Date.parse(card.lastReviewedAt) : 0;
+      return Number.isFinite(time) ? time : 0;
     };
-    ordered.sort((a, b) => difficulty(a) - difficulty(b));
+    return ordered.sort((a, b) => lastSeen(a) - lastSeen(b));
+  }
+  if (base === "weak") {
+    const withErrors = ordered.filter(card => (card.practice || 0) > 0);
+    const candidates = withErrors.length ? withErrors : ordered;
+    const count = Math.max(1, Math.floor(cards.length * 0.25));
+    const weakest = [...candidates].sort((a, b) =>
+      difficulty(b) - difficulty(a) || (b.practice || 0) - (a.practice || 0)).slice(0, count);
+    return shuffle(weakest);
+  }
+  if (base === "sandwich") {
+    const easiest = [...ordered].sort((a, b) => difficulty(a) - difficulty(b));
+    if (easiest.length <= 2) return easiest;
+    const warmup = easiest.length >= 6 ? 3 : easiest.length >= 4 ? 2 : 1;
+    const finish = Math.min(2, easiest.length - warmup - 1);
+    return [
+      ...easiest.slice(0, warmup),
+      ...easiest.slice(warmup + finish).reverse(),
+      ...easiest.slice(warmup, warmup + finish),
+    ];
+  }
+  if (base === "smart") {
+    ordered.sort((a, b) => difficulty(b) - difficulty(a));
   }
   if (settings.mix !== "hard") return ordered;
   const repeats = ordered.flatMap(card => Array.from({ length: Math.min(2, card.practice || 0) }, () => card));

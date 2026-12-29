@@ -146,8 +146,11 @@ export default function StudySession({ item, language, failure, onState, onClose
       </header>
       {failure && <p className="editor-error" role="alert">{failure}</p>}
       {!order ? <div className="study-settings">
-        <Choices label={t.mix} value={settings.mix} choices={choice(["random", "smart", "hard"] as const, { random: t.random, smart: t.smart, hard: t.hard })}
+        <Choices label={t.mix} value={settings.mix} choices={choice(["random", "smart", "hard", "sandwich", "weak", "forgotten"] as const, {
+          random: t.random, smart: t.smart, hard: t.hard, sandwich: t.sandwich, weak: t.weak, forgotten: t.forgotten,
+        })}
           onChange={mix => patch({ mix })}/>
+        <p className="mix-help" aria-live="polite">{t.mixHelp[settings.mix]}</p>
         {settings.mix === "hard" && <Choices label={t.hardBase} value={settings.hardBase}
           choices={choice(["random", "smart"] as const, { random: t.random, smart: t.smart })} onChange={hardBase => patch({ hardBase })}/>}
         <label className="study-check"><input type="checkbox" checked={settings.voice} onChange={event => patch({ voice: event.target.checked })}/>{t.voice}</label>

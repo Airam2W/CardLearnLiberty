@@ -15,6 +15,7 @@
 .study-header h2 { font-size: clamp(24px, 4vw, 38px); line-height: 1.2; letter-spacing: -.04em; }
 .study-close { width: 44px; height: 44px; flex: none; border: 1px solid #ccd6e0; border-radius: 10px; background: white; color: #263d59; font-size: 25px; }
 .study-settings { display: grid; gap: 18px; padding-top: 20px; }
+.mix-help { margin: -10px 0 0; color: #586b7e; font-size: 13px; line-height: 1.5; }
 .study-choice { border: 0; padding: 0; margin: 0; min-width: 0; }
 .study-choice legend, .mascot-select, .study-check { font-size: 15px; font-weight: 700; color: #34465b; }
 .study-choice > div, .face-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }

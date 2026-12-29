@@ -27,10 +27,15 @@ const cardSchema = new mongoose.Schema({
   backOptions: { type: faceOptionsSchema, default: () => ({}) },
   remembered: { type: Number, default: 0, min: 0 },
   practice: { type: Number, default: 0, min: 0 },
+  lastReviewedAt: { type: Date, default: null },
+  reviews: { type: [new mongoose.Schema({
+    at: { type: Date, default: Date.now },
+    remembered: { type: Boolean, required: true },
+  }, { _id: false })], default: [] },
 });
 
 const studySettingsSchema = new mongoose.Schema({
-  mix: { type: String, enum: ['random', 'smart', 'hard'], default: 'random' },
+  mix: { type: String, enum: ['random', 'smart', 'hard', 'sandwich', 'weak', 'forgotten'], default: 'random' },
   hardBase: { type: String, enum: ['random', 'smart'], default: 'smart' },
   voice: { type: Boolean, default: false },
   controls: { type: String, enum: ['swipe', 'buttons'], default: 'buttons' },

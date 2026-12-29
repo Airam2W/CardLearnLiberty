@@ -21,17 +21,22 @@ import { CardEditor } from "../Study/CardEditor";
 import StudySession from "../Study/StudySession";
 import { trimFaceRuns } from "../Study/RichTextEditor";
 import { speechLanguage } from "../Study/studyData";
+import { PerformancePanel } from "./PerformancePanel";
+import { SharePanel, ImportPanel, clearShareParam } from "./SharingPanels";
+import { schoolToolsCopy } from "./schoolToolsCopy";
 
 type Modal =
   | { type: "edit"; item?: SetItem }
   | { type: "delete"; item: SetItem }
   | { type: "study"; item: SetItem }
+  | { type: "performance" | "share"; item: SetItem }
+  | { type: "import"; shareId?: string }
   | null;
 
 function SmallIcon({
   name,
 }: {
-  name: "plus" | "edit" | "delete" | "close" | "flip" | "arrow";
+  name: "plus" | "edit" | "delete" | "close" | "flip" | "arrow" | "stats" | "share" | "import";
 }) {
   const paths = {
     plus: <path d="M12 5v14M5 12h14" />,
@@ -51,6 +56,9 @@ function SmallIcon({
       <path d="M20 9a8 8 0 0 0-14-4L3 8m0-5v5h5M4 15a8 8 0 0 0 14 4l3-3m0 5v-5h-5" />
     ),
     arrow: <path d="M4 12h15m-6-6 6 6-6 6" />,
+    stats: <path d="M4 20h16M7 16v-5m5 5V5m5 11V8" />,
+    share: <><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 11 6-4m-6 6 6 4"/></>,
+    import: <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />,
   };
   return (
     <svg
@@ -187,13 +195,17 @@ export default function SchoolCase({
 }) {
   const t = schoolCopy[language];
   const s = statusCopy[language];
+  const tools = schoolToolsCopy[language];
   const [data, setData] = useState<SchoolCaseData | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [failure, setFailure] = useState<"" | "actionError" | "limitReached">(
     "",
   );
-  const [modal, setModal] = useState<Modal>(null);
+  const [modal, setModal] = useState<Modal>(() => {
+    const shareId = new URLSearchParams(window.location.search).get("share");
+    return shareId ? { type: "import", shareId } : null;
+  });
   // Requests run one after another so an older response never replaces a newer one.
   const queue = useRef<Promise<unknown>>(Promise.resolve());
   const expire = useRef(onSessionExpired);
@@ -255,7 +267,10 @@ export default function SchoolCase({
   }
   async function change(action: () => Promise<SchoolCaseData>) {
     setSaving(true);
-    if (await run(action)) setModal(null);
+    if (await run(action)) {
+      if (modal?.type === "import") clearShareParam();
+      setModal(null);
+    }
     setSaving(false);
   }
   function open(next: Modal) {
@@ -263,7 +278,10 @@ export default function SchoolCase({
     setModal(next);
   }
   function close() {
-    if (!saving) open(null);
+    if (!saving) {
+      if (modal?.type === "import") clearShareParam();
+      open(null);
+    }
   }
 
   if (!data)
@@ -307,7 +325,12 @@ export default function SchoolCase({
             <h1>{t.title}</h1>
             <p>{t.intro}</p>
           </div>
-          {create}
+          <div className="school-heading-actions">
+            <button className="school-outline" onClick={() => open({ type: "import" })}>
+              <SmallIcon name="import" /> {tools.import}
+            </button>
+            {create}
+          </div>
         </div>
         <div className="shelf-heading">
           <h2>{t.sets}</h2>
@@ -333,6 +356,10 @@ export default function SchoolCase({
                   </small>
                 </button>
                 <div className="deck-actions">
+                  <button title={tools.performance} aria-label={tools.performance + ": " + item.name}
+                    onClick={() => open({ type: "performance", item })}><SmallIcon name="stats" /></button>
+                  <button title={tools.share} aria-label={tools.share + ": " + item.name}
+                    onClick={() => open({ type: "share", item })}><SmallIcon name="share" /></button>
                   <button onClick={() => open({ type: "edit", item })}>
                     <SmallIcon name="edit" /> {t.edit}
                   </button>
@@ -400,6 +427,22 @@ export default function SchoolCase({
               {t.remove}
             </button>
           </div>
+        </ModalFrame>
+      )}
+      {modal?.type === "performance" && (
+        <ModalFrame title={tools.performance} close={t.close} onClose={close}>
+          <PerformancePanel item={modal.item} language={language} />
+        </ModalFrame>
+      )}
+      {modal?.type === "share" && (
+        <ModalFrame title={tools.share} close={t.close} onClose={close}>
+          <SharePanel item={modal.item} language={language} />
+        </ModalFrame>
+      )}
+      {modal?.type === "import" && (
+        <ModalFrame title={tools.import} close={t.close} onClose={close}>
+          <ImportPanel language={language} initialId={modal.shareId} remaining={limit - cardCount}
+            saving={saving} failure={error} onClone={id => void change(() => api.cloneShare(id))} />
         </ModalFrame>
       )}
       {modal?.type === "study" && (

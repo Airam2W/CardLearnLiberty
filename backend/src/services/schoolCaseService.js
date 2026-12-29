@@ -1,5 +1,7 @@
 import mongoose from 'mongoose';
+import { randomUUID } from 'node:crypto';
 import SchoolCase from '../models/SchoolCase.js';
+import SharedFlashcard from '../models/SharedFlashcard.js';
 import { FLASHCARD_LIMIT } from '../config/schoolCase.js';
 
 export class SchoolCaseError extends Error {
@@ -56,7 +58,7 @@ function validateFace(options, text) {
 }
 
 function studySettings(input) {
-  if (!input || !['random', 'smart', 'hard'].includes(input.mix) ||
+  if (!input || !['random', 'smart', 'hard', 'sandwich', 'weak', 'forgotten'].includes(input.mix) ||
     !['random', 'smart'].includes(input.hardBase) ||
     !['swipe', 'buttons'].includes(input.controls) ||
     !['front', 'back'].includes(input.first) || input.mascot !== 'none' ||
@@ -86,7 +88,8 @@ function present(doc) {
     })),
     cards: set.cards.map(card => ({ id: String(card._id), front: card.front, back: card.back,
       frontOptions: card.frontOptions?.toObject(), backOptions: card.backOptions?.toObject(),
-      remembered: card.remembered || 0, practice: card.practice || 0 })),
+      remembered: card.remembered || 0, practice: card.practice || 0, lastReviewedAt: card.lastReviewedAt || null,
+      reviews: (card.reviews || []).map(review => ({ at: review.at, remembered: review.remembered })) })),
   }));
   return { sets, cardCount: countCards(sets), limit: FLASHCARD_LIMIT };
 }
@@ -130,10 +133,11 @@ function findSet(doc, setId) {
   return set;
 }
 
-export async function createStudySet(ownerId, input) {
+export async function createStudySet(ownerId, input, color) {
   const data = validateSet(input);
   return changeSchoolCase(ownerId, doc => {
-    doc.sets.push({ ...data, cards: data.cards.map(({ id: _id, ...card }) => card), color: doc.sets.length % 4 });
+    doc.sets.push({ ...data, cards: data.cards.map(({ id: _id, ...card }) => card),
+      color: Number.isInteger(color) && color >= 0 && color < 4 ? color : doc.sets.length % 4 });
   }, true);
 }
 
@@ -145,7 +149,8 @@ export async function updateStudySet(ownerId, setId, input) {
     const previous = new Map(set.cards.map(card => [String(card._id), card]));
     set.cards = data.cards.map(({ id, ...card }) => {
       const existing = previous.get(id);
-      return existing ? { ...card, _id: existing._id, remembered: existing.remembered, practice: existing.practice } : card;
+      return existing ? { ...card, _id: existing._id, remembered: existing.remembered, practice: existing.practice,
+        lastReviewedAt: existing.lastReviewedAt, reviews: existing.reviews } : card;
     });
     set.progress = 0;
   });
@@ -174,6 +179,9 @@ export async function saveProgress(ownerId, setId, input) {
       if (!card || typeof input.result.remembered !== 'boolean') throw new SchoolCaseError('Invalid study result.', 400);
       if (input.result.remembered) card.remembered += 1;
       else card.practice += 1;
+      card.lastReviewedAt = new Date();
+      card.reviews.push({ at: card.lastReviewedAt, remembered: input.result.remembered });
+      if (card.reviews.length > 200) card.reviews.splice(0, card.reviews.length - 200);
     }
     if (input?.summary) {
       const { sessionId, learned, total } = input.summary;
@@ -188,4 +196,31 @@ export async function saveProgress(ownerId, setId, input) {
       }
     }
   });
+}
+
+export async function createShare(ownerId, setId) {
+  const doc = await SchoolCase.findOne({ ownerId });
+  const set = doc && findSet(doc, setId);
+  if (!set) throw new SchoolCaseError('Study set not found.', 404);
+  const snapshot = {
+    name: set.name, color: set.color,
+    cards: set.cards.map(card => ({
+      front: card.front, back: card.back,
+      frontOptions: card.frontOptions?.toObject(), backOptions: card.backOptions?.toObject(),
+    })),
+  };
+  const shareId = randomUUID();
+  await SharedFlashcard.create({ shareId, snapshot });
+  return { shareId };
+}
+
+export async function getShare(shareId) {
+  const share = await SharedFlashcard.findOne({ shareId }).lean();
+  if (!share) throw new SchoolCaseError('Shared flashcard not found.', 404);
+  return share.snapshot;
+}
+
+export async function cloneShare(ownerId, shareId) {
+  const snapshot = await getShare(shareId);
+  return createStudySet(ownerId, snapshot, snapshot.color);
 }

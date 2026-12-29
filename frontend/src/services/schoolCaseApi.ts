@@ -7,13 +7,14 @@ export type FaceOptions = {
   runs?: TextRun[];
 };
 export type StudySettings = {
-  mix: 'random' | 'smart' | 'hard'; hardBase: 'random' | 'smart'; voice: boolean;
+  mix: 'random' | 'smart' | 'hard' | 'sandwich' | 'weak' | 'forgotten'; hardBase: 'random' | 'smart'; voice: boolean;
   controls: 'swipe' | 'buttons'; first: 'front' | 'back'; mascot: 'none';
 };
 export type SessionSummary = { sessionId: string; learned: number; total: number; completedAt?: string };
 export type Card = {
   id?: string; front: string; back: string; frontOptions?: FaceOptions; backOptions?: FaceOptions;
-  remembered?: number; practice?: number;
+  remembered?: number; practice?: number; lastReviewedAt?: string | null;
+  reviews?: { at: string; remembered: boolean }[];
 };
 export type SetItem = { id: string; name: string; color: number; progress: number; cards: Card[]; studySettings?: StudySettings; sessionResults?: SessionSummary[] };
 export type SchoolCaseData = { sets: SetItem[]; cardCount: number; limit: number };
@@ -30,3 +31,8 @@ export const saveStudyState = (id: string, state: {
   index?: number; settings?: StudySettings; result?: { cardId: string; remembered: boolean };
   summary?: SessionSummary;
 }) => request<SchoolCaseData>(`${setPath(id)}/progress`, 'PATCH', state);
+
+export type SharedSet = { name: string; color: number; cards: Card[] };
+export const createShare = (id: string) => request<{ shareId: string }>(`${setPath(id)}/share`, 'POST');
+export const getShare = (id: string) => request<SharedSet>(`${base}/shares/${encodeURIComponent(id)}`);
+export const cloneShare = (id: string) => request<SchoolCaseData>(`${base}/shares/${encodeURIComponent(id)}/clone`, 'POST');
