@@ -1,9 +1,10 @@
-import { useId, useState } from "react";
+import { useState } from "react";
 import type { Card, FaceOptions } from "../../services/schoolCaseApi";
 import type { Language } from "../../i18n/translations";
 import { schoolCopy } from "../SchoolCase/schoolCopy";
 import { studyCopy } from "./studyCopy";
-import { faceOptions, imageData } from "./studyData";
+import { faceOptions, imageData, speechLanguage } from "./studyData";
+import { RichTextEditor } from "./RichTextEditor";
 
 export function CardEditor({ card, index, language, onChange, onRemove }: {
   card: Card; index: number; language: Language; onChange: (card: Card) => void; onRemove?: () => void;
@@ -21,9 +22,9 @@ function FaceEditor({ card, side, language, onChange }: {
   card: Card; side: "front" | "back"; language: Language; onChange: (card: Card) => void;
 }) {
   const t = studyCopy[language];
-  const languageListId = useId();
   const optionsKey = side === "front" ? "frontOptions" : "backOptions";
   const options = faceOptions(card[optionsKey]);
+  options.language = speechLanguage(card[optionsKey]?.language, language);
   const [imageError, setImageError] = useState(false);
   const [loading, setLoading] = useState(false);
   function update(patch: Partial<FaceOptions>) {
@@ -37,19 +38,15 @@ function FaceEditor({ card, side, language, onChange }: {
         onClick={() => update({ kind, speak: kind === "image" ? false : options.speak })}>{t[kind]}</button>)}
     </div>
     {options.kind === "text" ? <>
-      <textarea aria-label={t[side]} value={card[side]} maxLength={2000} required rows={2}
-        onChange={event => onChange({ ...card, [side]: event.target.value })}/>
-      <div className="face-tools">
-        {(["bold", "italic", "underline"] as const).map(style => <button key={style} type="button"
-          className="school-outline" aria-pressed={options[style]} onClick={() => update({ [style]: !options[style] })}>{t[style]}</button>)}
-        <label className="color-control">{t.color}<input type="color" value={options.color} onChange={event => update({ color: event.target.value })}/></label>
-      </div>
+      <RichTextEditor text={card[side]} options={options} language={language} sideLabel={t[side]}
+        onChange={(text, runs) => onChange({ ...card, [side]: text, [optionsKey]: { ...options, runs } })}/>
       <label className="speech-language">{t.language}
-        <input value={options.language} list={languageListId} pattern="auto|[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8}){0,3}"
-          required onChange={event => update({ language: event.target.value })}/>
-        <datalist id={languageListId}>
-          {["auto", "en-US", "ko-KR", "es-ES", "ja-JP", "fr-FR", "de-DE", "zh-CN"].map(lang => <option key={lang} value={lang}/>)}
-        </datalist>
+        <select value={options.language} onChange={event => update({ language: event.target.value })}>
+          <option value="es-ES">Español</option>
+          <option value="ko-KR">한국어</option>
+          <option value="en-US">English</option>
+          <option value="ja-JP">日本語</option>
+        </select>
       </label>
       <label className="check-label"><input type="checkbox" checked={options.speak} onChange={event => update({ speak: event.target.checked })}/>{t.speak}</label>
     </> : <>

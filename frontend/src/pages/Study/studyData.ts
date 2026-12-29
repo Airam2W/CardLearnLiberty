@@ -1,4 +1,5 @@
 import type { Card, FaceOptions, StudySettings } from "../../services/schoolCaseApi";
+import type { Language } from "../../i18n/translations";
 
 
 export const defaultSettings: StudySettings = {
@@ -8,17 +9,14 @@ export const defaultSettings: StudySettings = {
 
 export function faceOptions(options?: FaceOptions): FaceOptions {
   return {
-    kind: "text", image: "", language: "auto", speak: false, bold: false,
+    kind: "text", image: "", language: "en-US", speak: false, bold: false,
     italic: false, underline: false, color: "#263d59", ...options,
   };
 }
 
-export function spokenLanguage(text: string): string {
-  if (/[\uAC00-\uD7AF\u1100-\u11FF]/u.test(text)) return "ko-KR";
-  if (/[\u3040-\u30FF]/u.test(text)) return "ja-JP";
-  if (/[\u4E00-\u9FFF]/u.test(text)) return "zh-CN";
-  if (/[ñ¿¡áéíóúü]/i.test(text) || /\b(el|la|los|las|una|que|para|hola)\b/i.test(text)) return "es-ES";
-  return "en-US";
+export function speechLanguage(value: string | undefined, uiLanguage: Language): string {
+  const defaults: Record<Language, string> = { es: "es-ES", ko: "ko-KR", en: "en-US", ja: "ja-JP" };
+  return value && ["es-ES", "ko-KR", "en-US", "ja-JP"].includes(value) ? value : defaults[uiLanguage];
 }
 
 function shuffle<T>(items: T[]): T[] {
@@ -75,7 +73,7 @@ export function readFace(card: Card, side: "front" | "back", enabled: boolean) {
   const options = faceOptions(side === "front" ? card.frontOptions : card.backOptions);
   if (!enabled || options.kind !== "text" || !options.speak || !card[side].trim()) return;
   const utterance = new SpeechSynthesisUtterance(card[side]);
-  utterance.lang = options.language === "auto" ? spokenLanguage(card[side]) : options.language;
+  utterance.lang = speechLanguage(options.language, "en");
   const base = utterance.lang.toLowerCase().split("-")[0];
   const voices = window.speechSynthesis.getVoices();
   const voice = voices.find(v => v.lang.toLowerCase() === utterance.lang.toLowerCase()) ||

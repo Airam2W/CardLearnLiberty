@@ -1,14 +1,23 @@
 import mongoose from 'mongoose';
 
+const textRunSchema = new mongoose.Schema({
+  text: { type: String, required: true, maxlength: 2000 },
+  bold: { type: Boolean, default: false },
+  italic: { type: Boolean, default: false },
+  underline: { type: Boolean, default: false },
+  color: { type: String, default: '#263d59' },
+}, { _id: false });
+
 const faceOptionsSchema = new mongoose.Schema({
   kind: { type: String, enum: ['text', 'image'], default: 'text' },
   image: { type: String, default: '' },
-  language: { type: String, default: 'auto', maxlength: 35 },
+  language: { type: String, enum: ['en-US', 'es-ES', 'ko-KR', 'ja-JP', 'auto'], default: 'en-US' },
   speak: { type: Boolean, default: false },
   bold: { type: Boolean, default: false },
   italic: { type: Boolean, default: false },
   underline: { type: Boolean, default: false },
   color: { type: String, default: '#263d59' },
+  runs: { type: [textRunSchema], default: undefined },
 }, { _id: false });
 
 const cardSchema = new mongoose.Schema({
@@ -29,12 +38,20 @@ const studySettingsSchema = new mongoose.Schema({
   mascot: { type: String, enum: ['none'], default: 'none' },
 }, { _id: false });
 
+const sessionResultSchema = new mongoose.Schema({
+  sessionId: { type: String, required: true, maxlength: 80 },
+  learned: { type: Number, required: true, min: 0 },
+  total: { type: Number, required: true, min: 1 },
+  completedAt: { type: Date, default: Date.now },
+}, { _id: false });
+
 const setSchema = new mongoose.Schema({
   name: { type: String, required: true, trim: true, maxlength: 80 },
   color: { type: Number, required: true, min: 0, max: 3 },
   cards: { type: [cardSchema], required: true, default: [] },
   progress: { type: Number, default: 0, min: 0 },
   studySettings: { type: studySettingsSchema, default: () => ({}) },
+  sessionResults: { type: [sessionResultSchema], default: [] },
 });
 
 const schoolCaseSchema = new mongoose.Schema({

@@ -19,6 +19,8 @@ import "./SchoolCase.css";
 import EMPTYCASE from "../../assets/case-empty.png";
 import { CardEditor } from "../Study/CardEditor";
 import StudySession from "../Study/StudySession";
+import { trimFaceRuns } from "../Study/RichTextEditor";
+import { speechLanguage } from "../Study/studyData";
 
 type Modal =
   | { type: "edit"; item?: SetItem }
@@ -147,7 +149,13 @@ function SetEditor({
   return <ModalFrame title={item ? t.editTitle : t.createTitle} close={t.close} onClose={onClose}>
     <form className="set-editor" onSubmit={event => {
       event.preventDefault();
-      const clean = cards.map(card => ({ ...card, front: card.front.trim(), back: card.back.trim() }));
+      const clean = cards.map(card => {
+        const front = trimFaceRuns(card.front, card.frontOptions);
+        const back = trimFaceRuns(card.back, card.backOptions);
+        return { ...card, front: front.text, back: back.text,
+          frontOptions: front.options ? { ...front.options, language: speechLanguage(front.options.language, language) } : undefined,
+          backOptions: back.options ? { ...back.options, language: speechLanguage(back.options.language, language) } : undefined };
+      });
       const valid = clean.every(card => (card.frontOptions?.kind === "image" ? !!card.frontOptions.image : !!card.front) &&
         (card.backOptions?.kind === "image" ? !!card.backOptions.image : !!card.back));
       if (!name.trim() || !valid) { setError(true); return; }

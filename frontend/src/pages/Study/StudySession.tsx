@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import type { Language } from "../../i18n/translations";
-import type { Card, SetItem, StudySettings } from "../../services/schoolCaseApi";
+import type { Card, SessionSummary, SetItem, StudySettings } from "../../services/schoolCaseApi";
 import { schoolCopy } from "../SchoolCase/schoolCopy";
 import { studyCopy } from "./studyCopy";
 import { defaultSettings, studyOrder } from "./studyData";
 import { CardFace } from "./CardFace";
 import { readFace } from "./studyData";
+import { SessionResults } from "./SessionResults";
 import "./Study.css";
 
 export type StudyUpdate = {
   index?: number; settings?: StudySettings; result?: { cardId: string; remembered: boolean };
+  summary?: SessionSummary;
 };
 
 function Choices<T extends string>({ label, value, choices, onChange }: {
@@ -35,6 +37,8 @@ export default function StudySession({ item, language, failure, onState, onClose
   const [order, setOrder] = useState<Card[] | null>(null);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const [ratings, setRatings] = useState<Record<string, boolean>>({});
+  const sessionId = useRef("");
   const [offset, setOffset] = useState(0);
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);
@@ -43,6 +47,7 @@ export default function StudySession({ item, language, failure, onState, onClose
   const suppressClick = useRef(false);
   const card = order?.[index];
   const side = flipped ? (settings.first === "front" ? "back" : "front") : settings.first;
+  const reverseSide = settings.first === "front" ? "back" : "front";
 
   useEffect(() => {
     const element = dialog.current;
@@ -59,18 +64,19 @@ export default function StudySession({ item, language, failure, onState, onClose
     if (card) cardButton.current?.focus({ preventScroll: true });
   }, [card, index]);
 
-  async function start() {
+  async function start(cards: Card[] = item.cards) {
     if (busyRef.current) return;
     busyRef.current = true; setBusy(true);
     try {
       if (await onState({ settings, index: 0 })) {
-        const nextOrder = studyOrder(item.cards, settings);
+        const nextOrder = studyOrder(cards, settings);
         const counts = new Map<string, number>();
         for (const entry of nextOrder) {
           if (entry.id) counts.set(entry.id, (counts.get(entry.id) || 0) + 1);
         }
         repeats.current = new Map([...counts].map(([id, count]) => [id, count - 1]));
-        setOrder(nextOrder); setIndex(0); setFlipped(false);
+        sessionId.current = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+        setRatings({}); setOrder(nextOrder); setIndex(0); setFlipped(false);
       }
     } finally { busyRef.current = false; setBusy(false); }
   }
@@ -79,9 +85,16 @@ export default function StudySession({ item, language, failure, onState, onClose
     if (!card?.id || busyRef.current) return;
     busyRef.current = true; setBusy(true);
     try {
-      if (await onState({ index: index + 1, result: { cardId: card.id, remembered } })) {
-        const count = repeats.current.get(card.id) || 0;
-        if (settings.mix === "hard" && !remembered && count < 2) {
+      const count = repeats.current.get(card.id) || 0;
+      const willRepeat = settings.mix === "hard" && !remembered && count < 2;
+      const nextRatings = { ...ratings, [card.id]: remembered };
+      const values = Object.values(nextRatings);
+      const summary = order && index + 1 >= order.length && !willRepeat ? {
+        sessionId: sessionId.current, learned: values.filter(Boolean).length, total: values.length,
+      } : undefined;
+      if (await onState({ index: index + 1, result: { cardId: card.id, remembered }, summary })) {
+        setRatings(nextRatings);
+        if (willRepeat) {
           repeats.current.set(card.id, count + 1);
           setOrder(current => current ? [...current, card] : current);
         }
@@ -128,7 +141,7 @@ export default function StudySession({ item, language, failure, onState, onClose
     onCancel={event => event.preventDefault()}>
     <div className="study-layout">
       <header className="study-header">
-        <div><small>{item.name}</small><h2>{order ? s.study : t.settings}</h2></div>
+        <div><small>{item.name}</small><h2>{order && !card ? t.results : order ? s.study : t.settings}</h2></div>
         <button className="study-close" aria-label={t.exit} onClick={onClose}>×</button>
       </header>
       {failure && <p className="editor-error" role="alert">{failure}</p>}
@@ -144,10 +157,14 @@ export default function StudySession({ item, language, failure, onState, onClose
           onChange={first => patch({ first })}/>
         <label className="mascot-select">{t.mascot}<select value={settings.mascot} onChange={() => {}}><option value="none">{t.none}</option></select></label>
         <button className="school-primary study-start" disabled={busy} onClick={() => void start()}>{t.start}</button>
-      </div> : !card ? <div className="study-done"><h3>{t.done}</h3>
-        <button className="school-primary" onClick={() => { setOrder(null); setIndex(0); setFlipped(false); }}>{t.again}</button>
-        <button className="school-outline" onClick={onClose}>{s.close}</button>
-      </div> : <>
+      </div> : !card ? <SessionResults language={language} learned={Object.values(ratings).filter(Boolean).length}
+        total={Object.keys(ratings).length} busy={busy}
+        onRepeat={() => void start()}
+        onSettings={() => { setOrder(null); setIndex(0); setFlipped(false); }}
+        onMissed={() => {
+          const missed = item.cards.filter(entry => entry.id && ratings[entry.id] === false);
+          void start(missed.length ? missed : item.cards);
+        }}/> : <>
         <div className="study-progress"><span>{index + 1} / {order.length}</span><progress value={index + 1} max={order.length}/></div>
         <div className="study-stage">
           <div className={`drag-label ${offset < 0 ? "drag-practice" : "drag-learned"}`} style={{ opacity: Math.min(1, Math.abs(offset) / 100) }} aria-hidden="true">
@@ -161,8 +178,15 @@ export default function StudySession({ item, language, failure, onState, onClose
             onClick={() => {
               if (suppressClick.current) { suppressClick.current = false; return; }
               setFlipped(value => !value);
-            }} aria-label={t.flip}>
-            <small>{t[side]}</small><CardFace card={card} side={side} imageAlt={t.imageAlt}/><span>{t.flip}</span>
+            }} aria-label={`${t.flip} · ${card[side] || t.imageAlt}`}>
+            <span className="flip-inner">
+              <span className="flip-face flip-front" aria-hidden={flipped}>
+                <small>{t[settings.first]}</small><CardFace card={card} side={settings.first} imageAlt={t.imageAlt}/><span>{t.flip}</span>
+              </span>
+              <span className="flip-face flip-back" aria-hidden={!flipped}>
+                <small>{t[reverseSide]}</small><CardFace card={card} side={reverseSide} imageAlt={t.imageAlt}/><span>{t.flip}</span>
+              </span>
+            </span>
           </button>
         </div>
         {settings.controls === "buttons" && <div className="study-responses">

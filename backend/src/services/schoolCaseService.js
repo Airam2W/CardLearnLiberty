@@ -34,10 +34,20 @@ function validateFace(options, text) {
   if (kind === 'image' ? !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(image) || image.length > 450000 : !text) {
     throw new SchoolCaseError('Each side needs text or a supported image.', 400);
   }
-  const language = typeof options?.language === 'string' && /^(auto|[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8}){0,3})$/.test(options.language)
-    ? options.language : 'auto';
+  const language = ['en-US', 'es-ES', 'ko-KR', 'ja-JP'].includes(options?.language)
+    ? options.language : 'en-US';
+  const runs = Array.isArray(options?.runs) && options.runs.length <= 2000
+    ? options.runs.filter(run => typeof run?.text === 'string' && run.text.length > 0)
+      .map(run => ({
+        text: run.text, bold: run.bold === true, italic: run.italic === true,
+        underline: run.underline === true,
+        color: /^#[0-9a-fA-F]{6}$/.test(run.color) ? run.color : '#263d59',
+      })) : undefined;
+  if (runs && runs.map(run => run.text).join('') !== text) {
+    throw new SchoolCaseError('Text formatting does not match the card text.', 400);
+  }
   return {
-    kind, image: kind === 'image' ? image : '', language,
+    kind, image: kind === 'image' ? image : '', language, ...(kind === 'text' && runs ? { runs } : {}),
     speak: kind === 'text' && options?.speak === true,
     bold: options?.bold === true, italic: options?.italic === true,
     underline: options?.underline === true,
@@ -71,6 +81,9 @@ function present(doc) {
   const sets = (doc?.sets || []).map(set => ({
     id: String(set._id), name: set.name, color: set.color, progress: set.progress || 0,
     studySettings: set.studySettings?.toObject(),
+    sessionResults: (set.sessionResults || []).map(result => ({
+      sessionId: result.sessionId, learned: result.learned, total: result.total, completedAt: result.completedAt,
+    })),
     cards: set.cards.map(card => ({ id: String(card._id), front: card.front, back: card.back,
       frontOptions: card.frontOptions?.toObject(), backOptions: card.backOptions?.toObject(),
       remembered: card.remembered || 0, practice: card.practice || 0 })),
@@ -161,6 +174,18 @@ export async function saveProgress(ownerId, setId, input) {
       if (!card || typeof input.result.remembered !== 'boolean') throw new SchoolCaseError('Invalid study result.', 400);
       if (input.result.remembered) card.remembered += 1;
       else card.practice += 1;
+    }
+    if (input?.summary) {
+      const { sessionId, learned, total } = input.summary;
+      if (typeof sessionId !== 'string' || !sessionId || sessionId.length > 80 ||
+        !Number.isInteger(learned) || !Number.isInteger(total) ||
+        total < 1 || total > set.cards.length || learned < 0 || learned > total) {
+        throw new SchoolCaseError('Invalid session result.', 400);
+      }
+      if (!set.sessionResults.some(result => result.sessionId === sessionId)) {
+        set.sessionResults.push({ sessionId, learned, total });
+        if (set.sessionResults.length > 100) set.sessionResults.splice(0, set.sessionResults.length - 100);
+      }
     }
   });
 }

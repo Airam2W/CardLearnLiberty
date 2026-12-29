@@ -10,6 +10,9 @@ const en = {
   language: "Text language", speak: "Read this text aloud", bold: "Bold", italic: "Italic",
   underline: "Underline", color: "Text color", hint: "Space to flip · ← practice · → learned",
   imageAlt: "Card image", settingsError: "Could not save study settings. Try again.",
+  results: "Session results", learnedRate: "Learned", repeatAll: "One more round",
+  changeSettings: "Change settings", repeatMissed: "Practice missed cards",
+  cardsLabel: "cards",
 };
 export const studyCopy = {
   en,
@@ -23,6 +26,9 @@ export const studyCopy = {
     language: "Idioma del texto", speak: "Leer este texto", bold: "Negrita", italic: "Cursiva",
     underline: "Subrayado", color: "Color del texto", hint: "Espacio para girar · ← practicar · → aprendida",
     imageAlt: "Imagen de la tarjeta", settingsError: "No se pudo guardar la configuración. Inténtalo de nuevo.",
+    results: "Resultados del repaso", learnedRate: "Aprendidas", repeatAll: "¡Otra ronda!",
+    changeSettings: "Cambiar configuración", repeatMissed: "¡Practicar las falladas!",
+    cardsLabel: "tarjetas",
   },
   ko: {
     settings: "학습 설정", mix: "카드 순서", random: "무작위", smart: "스마트", hard: "고난도",
@@ -34,6 +40,9 @@ export const studyCopy = {
     language: "텍스트 언어", speak: "이 텍스트 읽기", bold: "굵게", italic: "기울임",
     underline: "밑줄", color: "글자 색", hint: "스페이스로 뒤집기 · ← 연습 · → 완료",
     imageAlt: "카드 이미지", settingsError: "학습 설정을 저장하지 못했습니다. 다시 시도하세요.",
+    results: "학습 결과", learnedRate: "학습 완료", repeatAll: "한 번 더!",
+    changeSettings: "설정 변경", repeatMissed: "틀린 카드 연습",
+    cardsLabel: "장",
   },
   ja: {
     settings: "学習設定", mix: "カードの順序", random: "ランダム", smart: "スマート", hard: "ハード",
@@ -45,5 +54,8 @@ export const studyCopy = {
     language: "文章の言語", speak: "この文章を読み上げる", bold: "太字", italic: "斜体",
     underline: "下線", color: "文字色", hint: "スペースで反転 · ← 練習 · → 覚えた",
     imageAlt: "カード画像", settingsError: "設定を保存できませんでした。再試行してください。",
+    results: "学習結果", learnedRate: "覚えたカード", repeatAll: "もう一周！",
+    changeSettings: "設定を変更", repeatMissed: "間違えたカードを練習",
+    cardsLabel: "枚",
   },
 } satisfies Record<Language, typeof en>;
