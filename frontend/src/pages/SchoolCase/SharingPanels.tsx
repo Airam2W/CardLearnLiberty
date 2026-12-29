@@ -6,29 +6,7 @@ import * as api from "../../services/schoolCaseApi";
 import type { SetItem, SharedSet } from "../../services/schoolCaseApi";
 import { schoolToolsCopy } from "./schoolToolsCopy";
 import "./SchoolTools.css";
-
-const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-function parseId(value: string): string | null {
-  const raw = value.trim();
-  if (uuid.test(raw)) return raw;
-  try {
-    const url = new URL(raw);
-    const id = url.searchParams.get("share");
-    return (url.protocol === "https:" || url.protocol === "http:") && id && uuid.test(id) ? id : null;
-  } catch { return null; }
-}
-function shareUrl(id: string) {
-  const url = new URL(window.location.pathname, window.location.origin);
-  url.searchParams.set("share", id);
-  url.hash = "/school-case";
-  return url.toString();
-}
-export function clearShareParam() {
-  const url = new URL(window.location.href);
-  if (!url.searchParams.has("share")) return;
-  url.searchParams.delete("share");
-  window.history.replaceState(window.history.state, "", url);
-}
+import { parseId, shareUrl } from "./sharingUtils";
 
 export function SharePanel({ item, language }: { item: SetItem; language: Language }) {
   const t = schoolToolsCopy[language];
@@ -86,8 +64,8 @@ export function ImportPanel({ language, initialId, remaining, saving, failure, o
   const t = schoolToolsCopy[language];
   const [value, setValue] = useState(initialId || "");
   const [preview, setPreview] = useState<{ id: string; set: SharedSet } | null>(null);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(() => initialId && !parseId(initialId) ? t.invalid : "");
+  const [loading, setLoading] = useState(() => Boolean(initialId && parseId(initialId)));
   const [camera, setCamera] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
   const serial = useRef(0);
@@ -107,11 +85,19 @@ export function ImportPanel({ language, initialId, remaining, saving, failure, o
     }
   }
   useEffect(() => {
-    if (initialId) void inspect(initialId);
-    return () => { serial.current++; };
-    // The initial link is inspected when this modal opens.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialId]);
+    const id = initialId ? parseId(initialId) : null;
+    if (!id) return;
+    let ignore = false;
+    const request = serial.current;
+    api.getShare(id).then(set => {
+      if (!ignore && request === serial.current) setPreview({ id, set });
+    }).catch(() => {
+      if (!ignore && request === serial.current) setError(t.error);
+    }).finally(() => {
+      if (!ignore && request === serial.current) setLoading(false);
+    });
+    return () => { ignore = true; };
+  }, [initialId, t.error]);
   useEffect(() => {
     if (!camera) return;
     let cancelled = false;

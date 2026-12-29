@@ -55,18 +55,6 @@ function populate(root: HTMLElement, runs: TextRun[]) {
   }
 }
 
-export function trimFaceRuns(text: string, options?: FaceOptions): { text: string; options?: FaceOptions } {
-  if (!options?.runs) return { text: text.trim(), options };
-  const runs = options.runs.map(run => ({ ...run }));
-  while (runs.length && !runs[0].text.trimStart()) runs.shift();
-  while (runs.length && !runs[runs.length - 1].text.trimEnd()) runs.pop();
-  if (runs.length) {
-    runs[0].text = runs[0].text.trimStart();
-    runs[runs.length - 1].text = runs[runs.length - 1].text.trimEnd();
-  }
-  return { text: runs.map(run => run.text).join(""), options: { ...options, runs } };
-}
-
 export function RichTextEditor({ text, options, language, sideLabel, onChange }: {
   text: string; options: FaceOptions; language: Language; sideLabel: string;
   onChange: (text: string, runs: TextRun[]) => void;

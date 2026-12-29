@@ -25,7 +25,10 @@ export function PerformancePanel({ item, language }: { item: SetItem; language: 
   for (const review of reviews) {
     const time = new Date(review.at).getTime();
     const bucket = days.find(d => time >= d.start.getTime() && time < d.end.getTime());
-    if (bucket) review.remembered ? bucket.learned++ : bucket.practice++;
+    if (bucket) {
+      if (review.remembered) bucket.learned++;
+      else bucket.practice++;
+    }
   }
   const max = Math.max(1, ...days.map(d => d.learned + d.practice));
   const label = (i: number, front: string) => front || t.card + " " + (i + 1);

@@ -19,10 +19,11 @@ import "./SchoolCase.css";
 import EMPTYCASE from "../../assets/case-empty.png";
 import { CardEditor } from "../Study/CardEditor";
 import StudySession from "../Study/StudySession";
-import { trimFaceRuns } from "../Study/RichTextEditor";
+import { trimFaceRuns } from "../Study/richTextUtils";
 import { speechLanguage } from "../Study/studyData";
 import { PerformancePanel } from "./PerformancePanel";
-import { SharePanel, ImportPanel, clearShareParam } from "./SharingPanels";
+import { SharePanel, ImportPanel } from "./SharingPanels";
+import { clearShareParam } from "./sharingUtils";
 import { schoolToolsCopy } from "./schoolToolsCopy";
 
 type Modal =
