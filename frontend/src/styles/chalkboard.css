@@ -1,0 +1,1080 @@
+/* Korean classroom chalkboard, aluminum frame and paper surfaces. */
+.site-shell {
+  --board: #183e35;
+  --board-deep: #12332b;
+  --chalk: #f2f3e8;
+  --chalk-muted: #c4d6cc;
+  --metal: #a7b3b6;
+  --paper: #faf9f2;
+  --ink: #f2f3e8;
+  --navy: #263d59;
+  --muted: #c4d6cc;
+  --border: #a7b3b6;
+  min-height: 100vh;
+  color: var(--chalk);
+  background-color: var(--board);
+  background-image: radial-gradient(ellipse at 16% 12%, #41695950, transparent 47%),
+    radial-gradient(ellipse at 84% 67%, #76918420, transparent 40%),
+    repeating-linear-gradient(107deg, #ffffff03 0 1px, transparent 1px 5px),
+    linear-gradient(125deg, #214b40, #173b32 65%, #20463b);
+  background-attachment: fixed;
+}
+
+.site-header,
+.site-footer {
+  color: var(--chalk);
+  background: linear-gradient(110deg, #244b40, #193c33);
+  border: 0;
+}
+
+.site-header {
+  border-bottom: 5px solid transparent;
+  border-image: linear-gradient(#e0e5e5, #879597, #c5cecf) 1;
+}
+
+.site-footer {
+  border-top: 4px solid #a7b3b6;
+}
+
+.site-shell .brand,
+.site-shell .brand-end,
+.site-shell .main-nav a,
+.site-shell .header-login,
+.site-shell .user-greeting {
+  color: var(--chalk);
+}
+
+.site-shell .brand-mark {
+  border-radius: 9px;
+  background: #f8f8f1;
+}
+
+.site-shell .language-picker {
+  background: #244a40;
+  border-color: #769387;
+  color: var(--chalk);
+}
+
+.site-shell .language-picker select {
+  color: var(--chalk);
+}
+
+.site-shell .language-picker option {
+  background: #fff;
+  color: #263d59;
+}
+
+.site-shell .main-nav a:hover,
+.site-shell .header-login:hover {
+  color: white;
+}
+
+.site-shell .hero-copy h1,
+.site-shell .hero-copy h1 span,
+.site-shell .school-heading h1 {
+  color: var(--chalk);
+}
+
+.site-shell .hero-copy h1 span {
+  text-decoration: underline;
+  text-decoration-color: #a9cbb4;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+}
+
+.site-shell .hero-intro,
+.site-shell .eyebrow,
+.site-shell .section-heading p,
+.site-shell .step p,
+.site-shell .site-footer p,
+.site-shell .school-heading p,
+.site-shell .school-kicker,
+.site-shell .local-note {
+  color: var(--chalk-muted);
+}
+
+.site-shell .eyebrow-dot,
+.site-shell .scene-dot,
+.site-shell .school-kicker span {
+  background: #d99891;
+}
+
+.site-shell .button-primary,
+.site-shell .school-primary {
+  background: #263d59;
+  color: #fff;
+  border-color: #8197ad;
+}
+
+.site-shell .button-primary:hover,
+.site-shell .school-primary:hover {
+  background: #334f70;
+}
+
+.site-shell .button-secondary,
+.site-shell .school-outline {
+  background: var(--paper);
+  color: #263d59;
+  border-color: #c0c9c7;
+}
+
+.board-illustration {
+  position: relative;
+  padding: 22px 7px 7px;
+  min-width: 0;
+}
+
+.board-note,
+.board-paper-label {
+  background: repeating-linear-gradient(0deg, #fbf7e8 0 20px, #d8d9c4 20px 21px);
+  color: #365346;
+  box-shadow: 1px 4px 8px #0b241d55;
+  font-family: "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+
+.board-note {
+  position: absolute;
+  top: 0;
+  right: 7%;
+  z-index: 1;
+  padding: 12px 15px 7px;
+  transform: rotate(4deg);
+  font-size: 13px;
+  font-weight: 650;
+  pointer-events: none;
+}
+
+.board-note::before,
+.board-paper-label::before {
+  content: "";
+  position: absolute;
+  width: 37px;
+  height: 12px;
+  left: 50%;
+  top: -6px;
+  transform: translateX(-50%) rotate(-7deg);
+  background: #a8ccdfc9;
+}
+
+.board-note i {
+  display: block;
+  width: 80%;
+  height: 2px;
+  background: #9cb69c;
+  transform: rotate(-2deg);
+}
+
+.site-shell .desk-scene {
+  border: 5px solid #aeb9bb;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px #647b75, 0 8px 18px #0c261e55, inset 0 0 0 1px #e6ebeb;
+}
+
+.site-shell .features-section {
+  position: relative;
+  background: #12382f66;
+  border-block: 3px solid #91a29f;
+  padding-block: 45px;
+}
+
+.board-paper-label {
+  position: absolute;
+  right: max(5%, calc((100% - 1180px) / 2));
+  top: 13px;
+  padding: 5px 13px;
+  font-size: 12px;
+  transform: rotate(3deg);
+}
+
+.site-shell .section-line {
+  background: #b4d3bb;
+}
+
+.site-shell .feature-card,
+.site-shell .deck-tile,
+.site-shell .school-empty {
+  background: var(--paper);
+  color: #263d59;
+  border-color: #c6ceca;
+  box-shadow: 0 4px 9px #0b251d40;
+}
+
+.site-shell .feature-card {
+  position: relative;
+  border-radius: 5px 5px 12px 12px;
+}
+
+.site-shell .feature-card::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 20px;
+  width: 35px;
+  height: 12px;
+  background: #a6cbe1d9;
+  transform: rotate(-5deg);
+}
+
+.site-shell .feature-card:nth-child(2)::before {
+  background: #acd1afdc;
+}
+
+.site-shell .feature-card:nth-child(3)::before {
+  background: #e6aaa6dc;
+}
+
+.site-shell .feature-card p,
+.site-shell .deck-open small,
+.site-shell .school-empty p {
+  color: #53616a;
+}
+
+.site-shell .step {
+  border-color: #9eb6a7;
+}
+
+.site-shell .step-number {
+  color: #e0b0aa;
+}
+
+.site-shell .school-page {
+  background: transparent;
+}
+
+.site-shell .school-heading {
+  border-bottom: 3px solid #9aaba7;
+}
+
+.site-shell .shelf-heading span {
+  background: #31574a;
+  color: var(--chalk);
+}
+
+.site-shell .deck-open {
+  background: var(--paper);
+}
+
+.site-shell .deck-open strong {
+  color: #263d59;
+}
+
+.site-shell .deck-actions {
+  background: #f0f1e8;
+}
+
+.site-shell .school-dialog,
+.site-shell .auth-dialog,
+.site-shell .study-dialog {
+  color: #263d59;
+  background: var(--paper);
+  border: 4px solid #a7b3b6;
+  box-shadow: 0 0 0 1px #728780, 0 18px 50px #071c1666;
+}
+
+.site-shell .school-dialog h2,
+.site-shell .study-header h2,
+.site-shell .dialog-content h2 {
+  color: #23483d;
+}
+
+.site-shell .study-header,
+.site-shell .card-editor .face-editor+.face-editor {
+  border-color: #a7b3b6;
+}
+
+.site-shell .study-focus {
+  background: #21483c;
+  color: var(--chalk);
+}
+
+.site-shell .study-focus .study-header h2,
+.site-shell .study-focus .study-header small,
+.site-shell .study-focus .keyboard-hint {
+  color: var(--chalk);
+}
+
+.site-shell .study-focus .study-progress {
+  color: var(--chalk-muted);
+}
+
+.site-shell .study-focus .study-card {
+  color: #263d59;
+}
+
+.site-shell .study-focus .result-score h3,
+.site-shell .study-focus .score-ring strong {
+  color: #263d59;
+}
+
+.site-shell .study-focus .result-score p {
+  color: #53616a;
+}
+
+.site-shell .auth-dialog::backdrop,
+.site-shell .school-dialog::backdrop,
+.site-shell .study-dialog::backdrop {
+  background: #102c2390;
+  backdrop-filter: blur(2px);
+}
+
+.site-shell :focus-visible {
+  outline-color: #b9d9bb;
+}
+
+@media (max-width: 760px) {
+  .board-illustration {
+    padding-top: 20px;
+  }
+
+  .board-note {
+    font-size: 11px;
+    padding: 8px 10px 5px;
+  }
+
+  .site-shell .features-section {
+    padding-block: 37px 30px;
+  }
+
+  .board-paper-label {
+    top: 8px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .site-shell *,
+  .site-shell *::before,
+  .site-shell *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.chalk-writing {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  margin-top: 25px;
+  color: #d6dfcd;
+  opacity: .82;
+  font-size: 17px;
+  font-family: "Nanum Pen Script", "Malgun Gothic", "Noto Sans KR", cursive;
+  letter-spacing: .08em;
+  text-shadow: 1px 0 1px #e8eee16b;
+}
+
+.chalk-writing span:nth-child(3) {
+  transform: rotate(-4deg);
+}
+
+.chalk-writing i {
+  width: 14px;
+  height: 1px;
+  background: #d6dfcd;
+  transform: rotate(-9deg);
+}
+
+@media (max-width: 760px) {
+  .chalk-writing {
+    margin-top: 14px;
+    font-size: 14px;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-direction: row-reverse;
+  }
+
+}
+
+/* Handwritten headings and taped paper on the continuous board. */
+.site-shell {
+  --hand: "Patrick Hand", "Nanum Pen Script", "Klee One", cursive;
+}
+
+.site-shell:lang(ko) {
+  --hand: "Nanum Pen Script", "Patrick Hand", cursive;
+}
+
+.site-shell:lang(ja) {
+  --hand: "Klee One", "Patrick Hand", cursive;
+}
+
+.site-shell .hero-copy h1,
+.site-shell .school-heading h1,
+.site-shell .section-heading h2,
+.site-shell .how-section h2,
+.site-shell .feature-card h3,
+.site-shell .step h3,
+.site-shell .school-dialog h2,
+.site-shell .study-header h2,
+.site-shell .dialog-content h2,
+.site-shell .chalk-writing,
+.site-shell .board-note,
+.site-shell .board-paper-label,
+.site-shell .school-kicker em {
+  font-family: var(--hand);
+  font-weight: 400;
+  letter-spacing: .01em;
+}
+
+.site-shell .hero-copy h1 {
+  font-size: clamp(42px, 5vw, 76px);
+  line-height: 1.13;
+}
+
+.site-shell .section-heading h2,
+.site-shell .how-section h2,
+.site-shell .school-heading h1 {
+  width: fit-content;
+  text-decoration: underline;
+  text-decoration-color: #a9cbb4;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
+
+.site-shell .features-section {
+  background: transparent;
+  border: 0;
+}
+
+.site-shell .site-footer {
+  background: transparent;
+  border-top: 2px solid #91a29f;
+}
+
+.site-shell .step {
+  position: relative;
+  padding: 21px 18px 18px;
+  background: repeating-linear-gradient(0deg, #faf9f2 0 25px, #dce2d8 25px 26px);
+  border: 1px solid #c6ceca;
+  border-radius: 5px 5px 10px 10px;
+  color: #263d59;
+  box-shadow: 1px 4px 9px #0b251d40;
+}
+
+.site-shell .step::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 18px;
+  width: 38px;
+  height: 12px;
+  background: #a6cbe1d9;
+  transform: rotate(-5deg);
+}
+
+.site-shell .step:nth-child(2)::before {
+  background: #acd1afdc;
+}
+
+.site-shell .step:nth-child(3)::before {
+  background: #e6aaa6dc;
+}
+
+.site-shell .step p {
+  color: #53616a;
+}
+
+.site-shell .step-number {
+  color: #954e50;
+  font-family: var(--hand);
+  font-size: 18px;
+}
+
+.site-shell .step h3,
+.site-shell .feature-card h3 {
+  text-decoration: underline;
+  text-decoration-color: #a1bfa8;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.site-shell .button-primary,
+.site-shell .button-secondary,
+.site-shell .school-primary,
+.site-shell .school-outline,
+.site-shell .language-picker,
+.site-shell .header-login,
+.site-shell .main-nav a {
+  background: #faf9f2;
+  color: #263d59;
+  border: 1px solid #c0c9c7;
+  border-radius: 5px 5px 9px 9px;
+  box-shadow: 0 2px 0 #a8b5ac, 0 3px 6px #0b251d30;
+}
+
+.site-shell .header-login,
+.site-shell .main-nav a {
+  padding: 8px 11px;
+}
+
+.site-shell .button-primary,
+.site-shell .school-primary {
+  border-bottom: 3px solid #718aa3;
+  font-weight: 750;
+}
+
+.site-shell .button-primary:hover,
+.site-shell .school-primary:hover,
+.site-shell .button-secondary:hover,
+.site-shell .school-outline:hover,
+.site-shell .main-nav a:hover,
+.site-shell .header-login:hover {
+  background: #e6eee6;
+  color: #263d59;
+}
+
+.site-shell .language-picker select {
+  color: #263d59;
+}
+
+.site-shell .sample-card,
+.site-shell .sample-card strong,
+.site-shell .sample-card small,
+.site-shell .sample-card .sample-top {
+  color: #111;
+}
+
+.site-shell .school-kicker em {
+  color: var(--chalk-muted);
+}
+
+.chalk-writing span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.chalk-writing i {
+  display: inline-block;
+}
+
+@media (max-width: 760px) {
+  .site-shell .hero-copy h1 {
+    font-size: clamp(38px, 8vw, 56px);
+  }
+
+  .site-shell .main-nav a {
+    padding: 5px 8px;
+  }
+
+  .site-shell .step {
+    padding: 15px 14px;
+  }
+}
+
+/* Paper lift and matching faces. */
+.site-shell .step {
+  box-shadow: 0 3px 0 #b8c3b7, 1px 7px 12px #0b251d55;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+@media (hover: hover) {
+  .site-shell .step:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 0 #b8c3b7, 2px 11px 17px #0b251d60;
+  }
+}
+
+.site-shell .sample-card,
+.site-shell .sample-card.is-flipped {
+  background: #fff;
+}
+
+.site-shell .study-card .flip-face,
+.site-shell .study-card .flip-back {
+  background: repeating-linear-gradient(0deg, #fff 0 27px, #e4eaf0 27px 28px);
+}
+
+/* A short chalk reveal runs when the page elements mount. */
+@keyframes chalk-write {
+  from {
+    clip-path: inset(-3px 100% -12px -3px);
+  }
+
+  to {
+    clip-path: inset(-3px -3px -12px -3px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-shell .school-kicker em {
+    animation: chalk-write 1.15s steps(26, end) both;
+  }
+
+  .site-shell .hero-copy h1,
+  .site-shell .chalk-writing,
+  .site-shell .section-heading h2,
+  .site-shell .how-section h2,
+  .site-shell .school-heading h1 {
+    animation: chalk-write .7s steps(18, end) both;
+  }
+
+  .site-shell .feature-card h3,
+  .site-shell .step h3 {
+    animation: chalk-write .55s steps(12, end) .2s both;
+  }
+}
+
+/* The language menu uses paper options and a visible selection mark. */
+.language-menu {
+  position: relative;
+}
+
+.site-shell button.language-picker {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.language-options {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 155px;
+  padding: 5px;
+  display: grid;
+  gap: 3px;
+  background: #faf9f2;
+  border: 1px solid #a8b5ac;
+  border-radius: 7px;
+  box-shadow: 0 5px 14px #0b251d55;
+}
+
+.language-options button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  border: 0;
+  border-radius: 4px;
+  padding: 9px 11px;
+  background: transparent;
+  color: #263d59;
+  font-size: 14px;
+}
+
+.language-options button:hover,
+.language-options button[aria-selected="true"] {
+  background: #e2ebe0;
+}
+
+.site-shell :focus:not(:focus-visible) {
+  outline: none;
+}
+
+.site-shell :focus-visible {
+  outline: 2px solid #a6cbb1;
+  outline-offset: 2px;
+}
+
+.site-shell .auth-dialog :focus-visible,
+.site-shell .school-dialog :focus-visible,
+.site-shell .language-options :focus-visible {
+  outline-color: #587c69;
+  outline-offset: 1px;
+}
+
+/* Printed club registration sheet. */
+.site-shell .auth-dialog {
+  background: #fff;
+  color: #16191c;
+  border: 1px solid #c6ceca;
+  border-radius: 5px;
+  box-shadow: 0 3px 0 #c3cbc5, 0 16px 45px #071c1666;
+  font-family: system-ui, "Malgun Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+}
+
+.auth-dialog .dialog-content {
+  padding: 27px clamp(20px, 5vw, 34px);
+}
+
+.auth-paper-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #333;
+  margin-right: 31px;
+  color: #17191b;
+}
+
+.auth-paper-heading>span:last-child {
+  display: grid;
+  line-height: 1.25;
+}
+
+.auth-paper-heading strong {
+  font-size: 19px;
+  letter-spacing: .07em;
+}
+
+.auth-paper-heading small {
+  font-size: 12px;
+  color: #42474a;
+}
+
+.auth-paper-icon {
+  width: 30px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+
+.auth-paper-icon svg {
+  width: 28px;
+  height: 32px;
+}
+
+.site-shell .auth-dialog .dialog-content h2 {
+  font-family: inherit;
+  color: #16191c;
+  font-size: 25px;
+  font-weight: 750;
+  margin-top: 16px;
+  letter-spacing: -.035em;
+}
+
+.site-shell .auth-dialog p,
+.site-shell .auth-switch,
+.site-shell .auth-dialog form label {
+  color: #22272a;
+}
+
+.site-shell .auth-dialog form input {
+  color: #17191b;
+  background: #fff;
+  border: 1px solid #aeb6b3;
+  border-radius: 4px;
+}
+
+.site-shell .auth-dialog .button-primary {
+  background: #263d59;
+  color: white;
+  border-radius: 5px;
+  box-shadow: none;
+}
+
+.auth-dialog .close-button {
+  top: 18px;
+  right: 17px;
+  border-radius: 5px;
+  color: #303638;
+}
+
+.auth-dialog .auth-switch {
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid #d6dcd8;
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell .step {
+    transition: none;
+  }
+}
+
+/* Paper tabs in the classroom header. */
+.site-shell .header-inner {
+  padding-block: 12px;
+}
+
+.site-shell .main-nav:not(:empty),
+.site-shell .language-menu,
+.site-shell .header-auth-group {
+  position: relative;
+  background: #f4f5eb;
+  border: 1px solid #aebbb1;
+  border-radius: 5px 5px 9px 9px;
+  padding: 5px 7px;
+  box-shadow: 0 3px 0 #a4b2a7, 0 5px 8px #0b251d36;
+}
+
+.site-shell .main-nav:not(:empty) {
+  gap: 5px;
+  background: #e8f0f5;
+}
+
+.site-shell .language-menu {
+  background: #e5f0e3;
+}
+
+.site-shell .header-auth-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #f7e9e5;
+}
+
+.site-shell .main-nav:not(:empty)::before,
+.site-shell .language-menu::before,
+.site-shell .header-auth-group::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  top: -7px;
+  left: 18px;
+  width: 32px;
+  height: 12px;
+  transform: rotate(-6deg);
+  background: #a7c9dfdf;
+}
+
+.site-shell .language-menu::before {
+  left: 50%;
+  transform: translateX(-50%) rotate(4deg);
+  background: #abcfa8e8;
+}
+
+.site-shell .header-auth-group::before {
+  background: #e4aaa6e8;
+}
+
+.site-shell .main-nav a,
+.site-shell .header-auth-group button,
+.site-shell .language-menu .language-picker {
+  background: transparent;
+  color: #263d59;
+  border: 0;
+  box-shadow: none;
+  border-radius: 4px;
+  padding: 7px 9px;
+}
+
+.site-shell .header-auth-group .header-register {
+  border: 1px solid #c89e97;
+  background: #fff9f3;
+}
+
+.site-shell .main-nav a:hover,
+.site-shell .header-auth-group button:hover,
+.site-shell .language-menu .language-picker:hover {
+  background: #ffffffa8;
+}
+
+.hero-board-details {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 22px;
+}
+
+.hero-board-details .chalk-writing {
+  margin-top: 0;
+}
+
+.board-clock {
+  width: clamp(62px, 7vw, 92px);
+  flex: none;
+  filter: drop-shadow(1px 4px 3px #0b251d66);
+}
+
+.board-clock svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .site-shell .hero-copy h1,
+  .site-shell .chalk-writing,
+  .site-shell .section-heading h2,
+  .site-shell .how-section h2,
+  .site-shell .school-heading h1,
+  .site-shell .school-kicker em {
+    animation-duration: 1.15s;
+    animation-timing-function: steps(26, end);
+  }
+
+  .site-shell .feature-card h3,
+  .site-shell .step h3 {
+    animation-duration: .85s;
+    animation-timing-function: steps(18, end);
+    animation-delay: .25s;
+  }
+}
+
+/* Notebook-like scrollbar tracks and muted ink handles. */
+html,
+.site-shell dialog,
+.rich-input {
+  scrollbar-width: thin;
+  scrollbar-color: #70887b #e9eadd;
+}
+
+@supports selector(::-webkit-scrollbar) {
+
+  html,
+  .site-shell dialog,
+  .rich-input {
+    scrollbar-color: auto;
+    scrollbar-width: auto;
+  }
+}
+
+html::-webkit-scrollbar,
+.site-shell dialog::-webkit-scrollbar,
+.rich-input::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+html::-webkit-scrollbar-track,
+.site-shell dialog::-webkit-scrollbar-track,
+.rich-input::-webkit-scrollbar-track {
+  background: repeating-linear-gradient(0deg, #f2f1e6 0 19px, #ccd8ca 19px 20px);
+  border: 1px solid #c1c9bd;
+}
+
+html::-webkit-scrollbar-thumb,
+.site-shell dialog::-webkit-scrollbar-thumb,
+.rich-input::-webkit-scrollbar-thumb {
+  background: #70887b;
+  border: 3px solid #e9eadd;
+  border-radius: 8px;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+.site-shell dialog::-webkit-scrollbar-thumb:hover {
+  background: #526b5e;
+}
+
+@media (max-width: 760px) {
+  .site-shell .header-inner {
+    padding-block: 12px;
+    gap: 12px;
+  }
+
+  .site-shell .header-auth-group .header-register {
+    display: inline-flex;
+  }
+
+  .site-shell .main-nav:not(:empty) {
+    width: auto;
+    border-top: 1px solid #aebbb1;
+    margin: 0;
+    padding: 5px 7px;
+  }
+
+  .site-shell .header-actions {
+    flex-wrap: wrap;
+  }
+
+  .hero-board-details {
+    margin-top: 16px;
+    gap: 15px;
+  }
+
+  .board-clock {
+    width: 58px;
+  }
+}
+
+/* Write each visible group in reading order. */
+.site-shell .hero-copy h1,
+.site-shell .chalk-writing,
+.site-shell .section-heading h2,
+.site-shell .how-section h2,
+.site-shell .feature-card h3,
+.site-shell .step h3 {
+  animation: none;
+}
+
+.site-shell .hero-copy h1 .title-main {
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .writing-ready [data-writing] {
+    clip-path: inset(-3px 100% -12px -3px);
+  }
+
+  .writing-ready.writing-visible [data-writing] {
+    animation: chalk-write 1.15s steps(26, end) both;
+    animation-delay: calc(var(--group-delay, 0ms) + var(--write-order, 0) * 1.15s);
+  }
+
+  .site-shell .school-heading h1 {
+    animation-duration: 1.15s;
+  }
+}
+
+/* White classroom wall and paper notices. */
+.site-shell .site-header {
+  color: #20252a;
+  background: radial-gradient(ellipse at 25% 0%, #fff 0, transparent 65%),
+    repeating-linear-gradient(0deg, #f8f8f4 0 3px, #f5f5f1 3px 4px);
+  box-shadow: 0 3px 8px #0b251d35;
+}
+
+.site-shell .site-header,
+.site-shell .site-header button,
+.site-shell .site-header .brand {
+  font-family: system-ui, "Malgun Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+}
+
+.site-shell .site-header .brand,
+.site-shell .site-header .brand-end,
+.site-shell .site-header .user-greeting,
+.site-shell .site-header .header-login,
+.site-shell .site-header .main-nav a,
+.site-shell .site-header .language-picker {
+  color: #20252a;
+}
+
+.site-shell .site-header .main-nav:not(:empty),
+.site-shell .site-header .language-menu,
+.site-shell .site-header .header-auth-group {
+  box-shadow: 0 3px 0 #c5c9c2, 0 5px 8px #263d5922;
+}
+
+.site-shell .site-header .language-options {
+  color: #20252a;
+}
+
+/* Pale wood shelving below the metal rail. */
+.site-shell .site-footer {
+  border-top: 5px solid transparent;
+  border-image: linear-gradient(#e2e7e5, #889797, #c7d0ce) 1;
+  background-color: #e7cba4;
+  background-image: url("../assets/wood-grain.svg"), linear-gradient(100deg, #efd8b7, #e4c69e 55%, #efd5af);
+  background-repeat: repeat, no-repeat;
+  color: #382b20;
+  font-family: Georgia, "Noto Serif KR", "Yu Mincho", "Batang", serif;
+}
+
+.site-shell .site-footer .brand,
+.site-shell .site-footer .brand-end,
+.site-shell .site-footer p {
+  color: #382b20;
+  font-family: inherit;
+}
+
+.site-shell .site-footer .brand {
+  letter-spacing: -.035em;
+}
+
+.site-shell .site-footer .page-width {
+  min-height: 90px;
+}
+
+@media (max-width: 760px) {
+  .language-menu .language-options {
+    position: fixed;
+    top: var(--menu-top, 12px);
+    left: var(--menu-left, 12px);
+    right: auto;
+    width: var(--menu-width, min(174px, calc(100vw - 24px)));
+    min-width: 0;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+  }
+}

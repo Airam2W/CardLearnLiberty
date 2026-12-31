@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { copy, languages, type Language } from "./i18n/translations";
+import { boardCopy } from "./i18n/boardCopy";
 import pencilCase from "./assets/pencil-case.svg";
 import SchoolCase from "./pages/SchoolCase/SchoolCase";
 import { schoolCopy } from "./pages/SchoolCase/schoolCopy";
 import { statusCopy } from "./pages/SchoolCase/schoolStatusCopy";
 import PasswordField from "./components/PasswordField";
+import LanguagePicker from "./components/LanguagePicker";
+import BoardClock from "./components/BoardClock";
+import { useBoardWriting } from "./hooks/useBoardWriting";
 import {
   fetchCurrentUser,
   loginUser,
@@ -141,6 +145,8 @@ function App() {
   const dialog = useRef<HTMLDialogElement>(null);
   const status = statusCopy[language];
   const t = copy[language];
+  const board = boardCopy[language];
+  useBoardWriting(language, !schoolOpen);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -252,23 +258,7 @@ function App() {
             )}
           </nav>
           <div className="header-actions">
-            <label className="language-picker">
-              <Icon name="globe" size={18} />
-              <span className="sr-only">{t.language}</span>
-              <select
-                value={language}
-                onChange={(event) =>
-                  chooseLanguage(event.target.value as Language)
-                }
-              >
-                {Object.entries(languages).map(([key, label]) => (
-                  <option value={key} key={key}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-              <Icon name="chevron" size={14} />
-            </label>
+            <LanguagePicker value={language} label={t.language} onChange={chooseLanguage} />
             {user ? (
               <>
                 <span className="user-greeting">{user.name}</span>
@@ -278,7 +268,7 @@ function App() {
               </>
             ) : (
               !schoolOpen && (
-                <>
+                <div className="header-auth-group">
                   <button
                     className="header-login"
                     onClick={() => openAuth("login")}
@@ -291,7 +281,7 @@ function App() {
                   >
                     {t.register}
                   </button>
-                </>
+                </div>
               )
             )}
           </div>
@@ -334,15 +324,12 @@ function App() {
         )
       ) : (
         <>
-          <main id="home">
+          <main id="home" key={language}>
             <section className="hero-section page-width">
-              <div className="hero-copy">
-                <div className="eyebrow">
-                  <span className="eyebrow-dot" /> {t.badge}
-                </div>
+              <div className="hero-copy" data-writing-group>
                 <h1>
-                  {t.title}
-                  <span>{t.titleAccent}</span>
+                  <span className="title-main" data-writing>{t.title}</span>
+                  <span className="title-accent" data-writing>{t.titleAccent}</span>
                 </h1>
                 <p className="hero-intro">{t.intro}</p>
                 <div className="hero-actions">
@@ -364,8 +351,19 @@ function App() {
                     {t.explore}
                   </a>
                 </div>
+                <div className="hero-board-details">
+                  <div className="chalk-writing" data-writing aria-hidden="true">
+                    {board.words.map((word, index) => <span key={word}>{index > 0 && <i />}{word}</span>)}
+                  </div>
+                  <BoardClock language={language} />
+                </div>
               </div>
-              <div className="desk-scene">
+              <div className="board-illustration">
+                <div className="board-note" aria-hidden="true">
+                  <span>{board.review}</span>
+                  <i />
+                </div>
+                <div className="desk-scene">
                 <img
                   className="desk-art"
                   src={pencilCase}
@@ -378,7 +376,7 @@ function App() {
                 <button
                   className={`sample-card ${flipped ? "is-flipped" : ""}`}
                   onClick={() => setFlipped(!flipped)}
-                  aria-label={`${flipped ? t.back : t.front}. ${t.flip}`}
+                  aria-label={`${flipped ? board.back : board.front}. ${t.flip}`}
                 >
                   <span className="sample-top">
                     <span>
@@ -387,18 +385,20 @@ function App() {
                     <Icon name="flip" size={17} />
                   </span>
                   <strong key={String(flipped)}>
-                    {flipped ? t.back : t.front}
+                    {flipped ? board.back : board.front}
                   </strong>
                   <small>{t.flip}</small>
                 </button>
+                </div>
               </div>
             </section>
 
             <section id="features" className="features-section">
-              <div className="page-width">
+              <div className="page-width" data-writing-group>
+                <div className="board-paper-label" aria-hidden="true">{board.notes}</div>
                 <div className="section-heading">
                   <div className="section-line" />
-                  <h2>{t.section}</h2>
+                  <h2 data-writing>{t.section}</h2>
                   <p>{t.sectionIntro}</p>
                 </div>
                 <div className="feature-grid">
@@ -407,20 +407,20 @@ function App() {
                       <div className={`feature-icon feature-icon-${index}`}>
                         <Icon name={icon} size={26} />
                       </div>
-                      <h3>{t.featureTitles[index]}</h3>
+                      <h3 data-writing>{t.featureTitles[index]}</h3>
                       <p>{t.featureTexts[index]}</p>
                     </article>
                   ))}
                 </div>
               </div>
             </section>
-            <section id="how" className="how-section page-width">
-              <h2>{t.howTitle}</h2>
+            <section id="how" className="how-section page-width" data-writing-group>
+              <h2 data-writing>{t.howTitle}</h2>
               <div className="steps-grid">
                 {t.steps.map((step, index) => (
                   <article className="step" key={step}>
                     <span className="step-number">0{index + 1}</span>
-                    <h3>{step}</h3>
+                    <h3 data-writing>{step}</h3>
                     <p>{t.stepTexts[index]}</p>
                   </article>
                 ))}
@@ -451,7 +451,15 @@ function App() {
             >
               <Icon name="close" />
             </button>
-            <Brand />
+            <div className="auth-paper-heading">
+              <span className="auth-paper-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 36" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+                  <path d="M5 2h17l6 6v25H5zM22 2v7h6M9 15h4v4H9zM16 17h8M9 23h4v4H9zM16 25h8"/>
+                  <path d="m9 16 2 2 4-5" strokeLinecap="round"/>
+                </svg>
+              </span>
+              <span><strong>CLL</strong><small>{auth === "login" ? t.login : t.register}</small></span>
+            </div>
             <h2>{auth === "login" ? t.loginTitle : t.registerTitle}</h2>
             <p>{auth === "login" ? t.loginDesc : t.registerDesc}</p>
             {expired && (

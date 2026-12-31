@@ -8,6 +8,7 @@ import {
 import { schoolCopy } from "./schoolCopy";
 import { statusCopy } from "./schoolStatusCopy";
 import type { Language } from "../../i18n/translations";
+import { boardCopy } from "../../i18n/boardCopy";
 import { ApiError, SessionExpiredError } from "../../services/authApi";
 import * as api from "../../services/schoolCaseApi";
 import type {
@@ -321,9 +322,9 @@ export default function SchoolCase({
         <div className="school-heading">
           <div>
             <div className="school-kicker">
-              <span /> CLL
+              <span /> CLL <em key={language} aria-hidden="true">{boardCopy[language].study}</em>
             </div>
-            <h1>{t.title}</h1>
+            <h1 key={language}>{t.title}</h1>
             <p>{t.intro}</p>
           </div>
           <div className="school-heading-actions">
