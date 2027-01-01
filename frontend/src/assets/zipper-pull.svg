@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 88" fill="none">
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2=".8">
+      <stop stop-color="#f4f7f7"/><stop offset=".25" stop-color="#b5c2cb"/>
+      <stop offset=".52" stop-color="#e3e9eb"/><stop offset=".8" stop-color="#8799a7"/><stop offset="1" stop-color="#c9d3d9"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#718594"/><stop offset=".5" stop-color="#e3e9eb"/><stop offset="1" stop-color="#637887"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(12 24 44)">
+    <path d="M10 9Q13 3 24 3t14 6l2 14-7 10H15L8 23Z" fill="url(#metal)" stroke="#667d8c" stroke-width="1.6"/>
+    <path d="M11 20q13 6 27 0l-5 10H16Z" fill="#8b9eab" stroke="#687d8a"/>
+    <path d="M19 11q5-5 10 0l1 15-5 6-7-5Z" fill="url(#edge)" stroke="#637b8b" stroke-width="1.4"/>
+    <path fill="url(#metal)" fill-rule="evenodd" stroke="#697f8d" stroke-width="1.6"
+      d="M18 26q6-5 12 0l5 39q2 15-10 19T11 73q-2-6 0-13Zm7 37q-7 0-8 8t6 9q7 0 9-8t-7-9Z"/>
+    <path d="m18 33-5 26m17-23 3 24" stroke="#f8fbfb" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

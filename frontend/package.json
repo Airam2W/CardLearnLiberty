@@ -14,6 +14,7 @@
     "@fontsource/klee-one": "^6.0.1",
     "@fontsource/nanum-pen-script": "^6.0.1",
     "@fontsource/patrick-hand": "^6.0.2",
+    "@fontsource/yomogi": "^6.0.1",
     "jsqr": "^1.4.0",
     "qrcode.react": "^4.2.0",
     "react": "^19.3.1",

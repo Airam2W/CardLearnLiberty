@@ -239,7 +239,7 @@ function App() {
   }
 
   return (
-    <div className="site-shell">
+    <div className={schoolOpen ? "site-shell is-school" : "site-shell is-home"}>
       <header className="site-header">
         <div className="header-inner">
           {user ? (

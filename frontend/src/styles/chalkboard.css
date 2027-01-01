@@ -1,5 +1,5 @@
 /* Korean classroom chalkboard, aluminum frame and paper surfaces. */
-.site-shell {
+.site-shell.is-home {
   --board: #183e35;
   --board-deep: #12332b;
   --chalk: #f2f3e8;
@@ -20,99 +20,99 @@
   background-attachment: fixed;
 }
 
-.site-header,
-.site-footer {
+.site-shell.is-home .site-header,
+.site-shell.is-home .site-footer {
   color: var(--chalk);
   background: linear-gradient(110deg, #244b40, #193c33);
   border: 0;
 }
 
-.site-header {
+.site-shell.is-home .site-header {
   border-bottom: 5px solid transparent;
   border-image: linear-gradient(#e0e5e5, #879597, #c5cecf) 1;
 }
 
-.site-footer {
+.site-shell.is-home .site-footer {
   border-top: 4px solid #a7b3b6;
 }
 
-.site-shell .brand,
-.site-shell .brand-end,
-.site-shell .main-nav a,
-.site-shell .header-login,
-.site-shell .user-greeting {
+.site-shell.is-home .brand,
+.site-shell.is-home .brand-end,
+.site-shell.is-home .main-nav a,
+.site-shell.is-home .header-login,
+.site-shell.is-home .user-greeting {
   color: var(--chalk);
 }
 
-.site-shell .brand-mark {
+.site-shell.is-home .brand-mark {
   border-radius: 9px;
   background: #f8f8f1;
 }
 
-.site-shell .language-picker {
+.site-shell.is-home .language-picker {
   background: #244a40;
   border-color: #769387;
   color: var(--chalk);
 }
 
-.site-shell .language-picker select {
+.site-shell.is-home .language-picker select {
   color: var(--chalk);
 }
 
-.site-shell .language-picker option {
+.site-shell.is-home .language-picker option {
   background: #fff;
   color: #263d59;
 }
 
-.site-shell .main-nav a:hover,
-.site-shell .header-login:hover {
+.site-shell.is-home .main-nav a:hover,
+.site-shell.is-home .header-login:hover {
   color: white;
 }
 
-.site-shell .hero-copy h1,
-.site-shell .hero-copy h1 span,
-.site-shell .school-heading h1 {
+.site-shell.is-home .hero-copy h1,
+.site-shell.is-home .hero-copy h1 span,
+.site-shell.is-home .school-heading h1 {
   color: var(--chalk);
 }
 
-.site-shell .hero-copy h1 span {
+.site-shell.is-home .hero-copy h1 span {
   text-decoration: underline;
   text-decoration-color: #a9cbb4;
   text-decoration-thickness: 3px;
   text-underline-offset: 8px;
 }
 
-.site-shell .hero-intro,
-.site-shell .eyebrow,
-.site-shell .section-heading p,
-.site-shell .step p,
-.site-shell .site-footer p,
-.site-shell .school-heading p,
-.site-shell .school-kicker,
-.site-shell .local-note {
+.site-shell.is-home .hero-intro,
+.site-shell.is-home .eyebrow,
+.site-shell.is-home .section-heading p,
+.site-shell.is-home .step p,
+.site-shell.is-home .site-footer p,
+.site-shell.is-home .school-heading p,
+.site-shell.is-home .school-kicker,
+.site-shell.is-home .local-note {
   color: var(--chalk-muted);
 }
 
-.site-shell .eyebrow-dot,
-.site-shell .scene-dot,
-.site-shell .school-kicker span {
+.site-shell.is-home .eyebrow-dot,
+.site-shell.is-home .scene-dot,
+.site-shell.is-home .school-kicker span {
   background: #d99891;
 }
 
-.site-shell .button-primary,
-.site-shell .school-primary {
+.site-shell.is-home .button-primary,
+.site-shell.is-home .school-primary {
   background: #263d59;
   color: #fff;
   border-color: #8197ad;
 }
 
-.site-shell .button-primary:hover,
-.site-shell .school-primary:hover {
+.site-shell.is-home .button-primary:hover,
+.site-shell.is-home .school-primary:hover {
   background: #334f70;
 }
 
-.site-shell .button-secondary,
-.site-shell .school-outline {
+.site-shell.is-home .button-secondary,
+.site-shell.is-home .school-outline {
   background: var(--paper);
   color: #263d59;
   border-color: #c0c9c7;
@@ -164,13 +164,13 @@
   transform: rotate(-2deg);
 }
 
-.site-shell .desk-scene {
+.site-shell.is-home .desk-scene {
   border: 5px solid #aeb9bb;
   border-radius: 12px;
   box-shadow: 0 0 0 1px #647b75, 0 8px 18px #0c261e55, inset 0 0 0 1px #e6ebeb;
 }
 
-.site-shell .features-section {
+.site-shell.is-home .features-section {
   position: relative;
   background: #12382f66;
   border-block: 3px solid #91a29f;
@@ -186,25 +186,25 @@
   transform: rotate(3deg);
 }
 
-.site-shell .section-line {
+.site-shell.is-home .section-line {
   background: #b4d3bb;
 }
 
-.site-shell .feature-card,
-.site-shell .deck-tile,
-.site-shell .school-empty {
+.site-shell.is-home .feature-card,
+.site-shell.is-home .deck-tile,
+.site-shell.is-home .school-empty {
   background: var(--paper);
   color: #263d59;
   border-color: #c6ceca;
   box-shadow: 0 4px 9px #0b251d40;
 }
 
-.site-shell .feature-card {
+.site-shell.is-home .feature-card {
   position: relative;
   border-radius: 5px 5px 12px 12px;
 }
 
-.site-shell .feature-card::before {
+.site-shell.is-home .feature-card::before {
   content: "";
   position: absolute;
   top: -6px;
@@ -215,104 +215,104 @@
   transform: rotate(-5deg);
 }
 
-.site-shell .feature-card:nth-child(2)::before {
+.site-shell.is-home .feature-card:nth-child(2)::before {
   background: #acd1afdc;
 }
 
-.site-shell .feature-card:nth-child(3)::before {
+.site-shell.is-home .feature-card:nth-child(3)::before {
   background: #e6aaa6dc;
 }
 
-.site-shell .feature-card p,
-.site-shell .deck-open small,
-.site-shell .school-empty p {
+.site-shell.is-home .feature-card p,
+.site-shell.is-home .deck-open small,
+.site-shell.is-home .school-empty p {
   color: #53616a;
 }
 
-.site-shell .step {
+.site-shell.is-home .step {
   border-color: #9eb6a7;
 }
 
-.site-shell .step-number {
+.site-shell.is-home .step-number {
   color: #e0b0aa;
 }
 
-.site-shell .school-page {
+.site-shell.is-home .school-page {
   background: transparent;
 }
 
-.site-shell .school-heading {
+.site-shell.is-home .school-heading {
   border-bottom: 3px solid #9aaba7;
 }
 
-.site-shell .shelf-heading span {
+.site-shell.is-home .shelf-heading span {
   background: #31574a;
   color: var(--chalk);
 }
 
-.site-shell .deck-open {
+.site-shell.is-home .deck-open {
   background: var(--paper);
 }
 
-.site-shell .deck-open strong {
+.site-shell.is-home .deck-open strong {
   color: #263d59;
 }
 
-.site-shell .deck-actions {
+.site-shell.is-home .deck-actions {
   background: #f0f1e8;
 }
 
-.site-shell .school-dialog,
+.site-shell.is-home .school-dialog,
 .site-shell .auth-dialog,
-.site-shell .study-dialog {
+.site-shell.is-home .study-dialog {
   color: #263d59;
   background: var(--paper);
   border: 4px solid #a7b3b6;
   box-shadow: 0 0 0 1px #728780, 0 18px 50px #071c1666;
 }
 
-.site-shell .school-dialog h2,
-.site-shell .study-header h2,
-.site-shell .dialog-content h2 {
+.site-shell.is-home .school-dialog h2,
+.site-shell.is-home .study-header h2,
+.site-shell.is-home .dialog-content h2 {
   color: #23483d;
 }
 
-.site-shell .study-header,
-.site-shell .card-editor .face-editor+.face-editor {
+.site-shell.is-home .study-header,
+.site-shell.is-home .card-editor .face-editor+.face-editor {
   border-color: #a7b3b6;
 }
 
-.site-shell .study-focus {
+.site-shell.is-home .study-focus {
   background: #21483c;
   color: var(--chalk);
 }
 
-.site-shell .study-focus .study-header h2,
-.site-shell .study-focus .study-header small,
-.site-shell .study-focus .keyboard-hint {
+.site-shell.is-home .study-focus .study-header h2,
+.site-shell.is-home .study-focus .study-header small,
+.site-shell.is-home .study-focus .keyboard-hint {
   color: var(--chalk);
 }
 
-.site-shell .study-focus .study-progress {
+.site-shell.is-home .study-focus .study-progress {
   color: var(--chalk-muted);
 }
 
-.site-shell .study-focus .study-card {
+.site-shell.is-home .study-focus .study-card {
   color: #263d59;
 }
 
-.site-shell .study-focus .result-score h3,
-.site-shell .study-focus .score-ring strong {
+.site-shell.is-home .study-focus .result-score h3,
+.site-shell.is-home .study-focus .score-ring strong {
   color: #263d59;
 }
 
-.site-shell .study-focus .result-score p {
+.site-shell.is-home .study-focus .result-score p {
   color: #53616a;
 }
 
 .site-shell .auth-dialog::backdrop,
-.site-shell .school-dialog::backdrop,
-.site-shell .study-dialog::backdrop {
+.site-shell.is-home .school-dialog::backdrop,
+.site-shell.is-home .study-dialog::backdrop {
   background: #102c2390;
   backdrop-filter: blur(2px);
 }
@@ -331,7 +331,7 @@
     padding: 8px 10px 5px;
   }
 
-  .site-shell .features-section {
+  .site-shell.is-home .features-section {
     padding-block: 37px 30px;
   }
 
@@ -343,9 +343,9 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-  .site-shell *,
-  .site-shell *::before,
-  .site-shell *::after {
+  .site-shell.is-home *,
+  .site-shell.is-home *::before,
+  .site-shell.is-home *::after {
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
@@ -391,44 +391,44 @@
 }
 
 /* Handwritten headings and taped paper on the continuous board. */
-.site-shell {
+.site-shell.is-home {
   --hand: "Patrick Hand", "Nanum Pen Script", "Klee One", cursive;
 }
 
-.site-shell:lang(ko) {
+.site-shell.is-home:lang(ko) {
   --hand: "Nanum Pen Script", "Patrick Hand", cursive;
 }
 
-.site-shell:lang(ja) {
+.site-shell.is-home:lang(ja) {
   --hand: "Klee One", "Patrick Hand", cursive;
 }
 
-.site-shell .hero-copy h1,
-.site-shell .school-heading h1,
-.site-shell .section-heading h2,
-.site-shell .how-section h2,
-.site-shell .feature-card h3,
-.site-shell .step h3,
-.site-shell .school-dialog h2,
-.site-shell .study-header h2,
-.site-shell .dialog-content h2,
-.site-shell .chalk-writing,
-.site-shell .board-note,
-.site-shell .board-paper-label,
-.site-shell .school-kicker em {
+.site-shell.is-home .hero-copy h1,
+.site-shell.is-home .school-heading h1,
+.site-shell.is-home .section-heading h2,
+.site-shell.is-home .how-section h2,
+.site-shell.is-home .feature-card h3,
+.site-shell.is-home .step h3,
+.site-shell.is-home .school-dialog h2,
+.site-shell.is-home .study-header h2,
+.site-shell.is-home .dialog-content h2,
+.site-shell.is-home .chalk-writing,
+.site-shell.is-home .board-note,
+.site-shell.is-home .board-paper-label,
+.site-shell.is-home .school-kicker em {
   font-family: var(--hand);
   font-weight: 400;
   letter-spacing: .01em;
 }
 
-.site-shell .hero-copy h1 {
+.site-shell.is-home .hero-copy h1 {
   font-size: clamp(42px, 5vw, 76px);
   line-height: 1.13;
 }
 
-.site-shell .section-heading h2,
-.site-shell .how-section h2,
-.site-shell .school-heading h1 {
+.site-shell.is-home .section-heading h2,
+.site-shell.is-home .how-section h2,
+.site-shell.is-home .school-heading h1 {
   width: fit-content;
   text-decoration: underline;
   text-decoration-color: #a9cbb4;
@@ -436,17 +436,17 @@
   text-underline-offset: 7px;
 }
 
-.site-shell .features-section {
+.site-shell.is-home .features-section {
   background: transparent;
   border: 0;
 }
 
-.site-shell .site-footer {
+.site-shell.is-home .site-footer {
   background: transparent;
   border-top: 2px solid #91a29f;
 }
 
-.site-shell .step {
+.site-shell.is-home .step {
   position: relative;
   padding: 21px 18px 18px;
   background: repeating-linear-gradient(0deg, #faf9f2 0 25px, #dce2d8 25px 26px);
@@ -456,7 +456,7 @@
   box-shadow: 1px 4px 9px #0b251d40;
 }
 
-.site-shell .step::before {
+.site-shell.is-home .step::before {
   content: "";
   position: absolute;
   top: -6px;
@@ -467,39 +467,39 @@
   transform: rotate(-5deg);
 }
 
-.site-shell .step:nth-child(2)::before {
+.site-shell.is-home .step:nth-child(2)::before {
   background: #acd1afdc;
 }
 
-.site-shell .step:nth-child(3)::before {
+.site-shell.is-home .step:nth-child(3)::before {
   background: #e6aaa6dc;
 }
 
-.site-shell .step p {
+.site-shell.is-home .step p {
   color: #53616a;
 }
 
-.site-shell .step-number {
+.site-shell.is-home .step-number {
   color: #954e50;
   font-family: var(--hand);
   font-size: 18px;
 }
 
-.site-shell .step h3,
-.site-shell .feature-card h3 {
+.site-shell.is-home .step h3,
+.site-shell.is-home .feature-card h3 {
   text-decoration: underline;
   text-decoration-color: #a1bfa8;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
 
-.site-shell .button-primary,
-.site-shell .button-secondary,
-.site-shell .school-primary,
-.site-shell .school-outline,
-.site-shell .language-picker,
-.site-shell .header-login,
-.site-shell .main-nav a {
+.site-shell.is-home .button-primary,
+.site-shell.is-home .button-secondary,
+.site-shell.is-home .school-primary,
+.site-shell.is-home .school-outline,
+.site-shell.is-home .language-picker,
+.site-shell.is-home .header-login,
+.site-shell.is-home .main-nav a {
   background: #faf9f2;
   color: #263d59;
   border: 1px solid #c0c9c7;
@@ -507,39 +507,39 @@
   box-shadow: 0 2px 0 #a8b5ac, 0 3px 6px #0b251d30;
 }
 
-.site-shell .header-login,
-.site-shell .main-nav a {
+.site-shell.is-home .header-login,
+.site-shell.is-home .main-nav a {
   padding: 8px 11px;
 }
 
-.site-shell .button-primary,
-.site-shell .school-primary {
+.site-shell.is-home .button-primary,
+.site-shell.is-home .school-primary {
   border-bottom: 3px solid #718aa3;
   font-weight: 750;
 }
 
-.site-shell .button-primary:hover,
-.site-shell .school-primary:hover,
-.site-shell .button-secondary:hover,
-.site-shell .school-outline:hover,
-.site-shell .main-nav a:hover,
-.site-shell .header-login:hover {
+.site-shell.is-home .button-primary:hover,
+.site-shell.is-home .school-primary:hover,
+.site-shell.is-home .button-secondary:hover,
+.site-shell.is-home .school-outline:hover,
+.site-shell.is-home .main-nav a:hover,
+.site-shell.is-home .header-login:hover {
   background: #e6eee6;
   color: #263d59;
 }
 
-.site-shell .language-picker select {
+.site-shell.is-home .language-picker select {
   color: #263d59;
 }
 
-.site-shell .sample-card,
-.site-shell .sample-card strong,
-.site-shell .sample-card small,
-.site-shell .sample-card .sample-top {
+.site-shell.is-home .sample-card,
+.site-shell.is-home .sample-card strong,
+.site-shell.is-home .sample-card small,
+.site-shell.is-home .sample-card .sample-top {
   color: #111;
 }
 
-.site-shell .school-kicker em {
+.site-shell.is-home .school-kicker em {
   color: var(--chalk-muted);
 }
 
@@ -554,39 +554,39 @@
 }
 
 @media (max-width: 760px) {
-  .site-shell .hero-copy h1 {
+  .site-shell.is-home .hero-copy h1 {
     font-size: clamp(38px, 8vw, 56px);
   }
 
-  .site-shell .main-nav a {
+  .site-shell.is-home .main-nav a {
     padding: 5px 8px;
   }
 
-  .site-shell .step {
+  .site-shell.is-home .step {
     padding: 15px 14px;
   }
 }
 
 /* Paper lift and matching faces. */
-.site-shell .step {
+.site-shell.is-home .step {
   box-shadow: 0 3px 0 #b8c3b7, 1px 7px 12px #0b251d55;
   transition: transform .2s ease, box-shadow .2s ease;
 }
 
 @media (hover: hover) {
-  .site-shell .step:hover {
+  .site-shell.is-home .step:hover {
     transform: translateY(-5px);
     box-shadow: 0 4px 0 #b8c3b7, 2px 11px 17px #0b251d60;
   }
 }
 
-.site-shell .sample-card,
-.site-shell .sample-card.is-flipped {
+.site-shell.is-home .sample-card,
+.site-shell.is-home .sample-card.is-flipped {
   background: #fff;
 }
 
-.site-shell .study-card .flip-face,
-.site-shell .study-card .flip-back {
+.site-shell.is-home .study-card .flip-face,
+.site-shell.is-home .study-card .flip-back {
   background: repeating-linear-gradient(0deg, #fff 0 27px, #e4eaf0 27px 28px);
 }
 
@@ -602,20 +602,20 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .site-shell .school-kicker em {
+  .site-shell.is-home .school-kicker em {
     animation: chalk-write 1.15s steps(26, end) both;
   }
 
-  .site-shell .hero-copy h1,
-  .site-shell .chalk-writing,
-  .site-shell .section-heading h2,
-  .site-shell .how-section h2,
-  .site-shell .school-heading h1 {
+  .site-shell.is-home .hero-copy h1,
+  .site-shell.is-home .chalk-writing,
+  .site-shell.is-home .section-heading h2,
+  .site-shell.is-home .how-section h2,
+  .site-shell.is-home .school-heading h1 {
     animation: chalk-write .7s steps(18, end) both;
   }
 
-  .site-shell .feature-card h3,
-  .site-shell .step h3 {
+  .site-shell.is-home .feature-card h3,
+  .site-shell.is-home .step h3 {
     animation: chalk-write .55s steps(12, end) .2s both;
   }
 }
@@ -625,7 +625,7 @@
   position: relative;
 }
 
-.site-shell button.language-picker {
+.site-shell.is-home button.language-picker {
   cursor: pointer;
   font-size: 14px;
   font-weight: 650;
@@ -675,8 +675,8 @@
 }
 
 .site-shell .auth-dialog :focus-visible,
-.site-shell .school-dialog :focus-visible,
-.site-shell .language-options :focus-visible {
+.site-shell.is-home .school-dialog :focus-visible,
+.site-shell.is-home .language-options :focus-visible {
   outline-color: #587c69;
   outline-offset: 1px;
 }
@@ -776,19 +776,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-shell .step {
+  .site-shell.is-home .step {
     transition: none;
   }
 }
 
 /* Paper tabs in the classroom header. */
-.site-shell .header-inner {
+.site-shell.is-home .header-inner {
   padding-block: 12px;
 }
 
-.site-shell .main-nav:not(:empty),
-.site-shell .language-menu,
-.site-shell .header-auth-group {
+.site-shell.is-home .main-nav:not(:empty),
+.site-shell.is-home .language-menu,
+.site-shell.is-home .header-auth-group {
   position: relative;
   background: #f4f5eb;
   border: 1px solid #aebbb1;
@@ -797,25 +797,25 @@
   box-shadow: 0 3px 0 #a4b2a7, 0 5px 8px #0b251d36;
 }
 
-.site-shell .main-nav:not(:empty) {
+.site-shell.is-home .main-nav:not(:empty) {
   gap: 5px;
   background: #e8f0f5;
 }
 
-.site-shell .language-menu {
+.site-shell.is-home .language-menu {
   background: #e5f0e3;
 }
 
-.site-shell .header-auth-group {
+.site-shell.is-home .header-auth-group {
   display: flex;
   align-items: center;
   gap: 5px;
   background: #f7e9e5;
 }
 
-.site-shell .main-nav:not(:empty)::before,
-.site-shell .language-menu::before,
-.site-shell .header-auth-group::before {
+.site-shell.is-home .main-nav:not(:empty)::before,
+.site-shell.is-home .language-menu::before,
+.site-shell.is-home .header-auth-group::before {
   content: "";
   position: absolute;
   pointer-events: none;
@@ -827,19 +827,19 @@
   background: #a7c9dfdf;
 }
 
-.site-shell .language-menu::before {
+.site-shell.is-home .language-menu::before {
   left: 50%;
   transform: translateX(-50%) rotate(4deg);
   background: #abcfa8e8;
 }
 
-.site-shell .header-auth-group::before {
+.site-shell.is-home .header-auth-group::before {
   background: #e4aaa6e8;
 }
 
-.site-shell .main-nav a,
-.site-shell .header-auth-group button,
-.site-shell .language-menu .language-picker {
+.site-shell.is-home .main-nav a,
+.site-shell.is-home .header-auth-group button,
+.site-shell.is-home .language-menu .language-picker {
   background: transparent;
   color: #263d59;
   border: 0;
@@ -848,14 +848,14 @@
   padding: 7px 9px;
 }
 
-.site-shell .header-auth-group .header-register {
+.site-shell.is-home .header-auth-group .header-register {
   border: 1px solid #c89e97;
   background: #fff9f3;
 }
 
-.site-shell .main-nav a:hover,
-.site-shell .header-auth-group button:hover,
-.site-shell .language-menu .language-picker:hover {
+.site-shell.is-home .main-nav a:hover,
+.site-shell.is-home .header-auth-group button:hover,
+.site-shell.is-home .language-menu .language-picker:hover {
   background: #ffffffa8;
 }
 
@@ -884,18 +884,18 @@
 
 @media (prefers-reduced-motion: no-preference) {
 
-  .site-shell .hero-copy h1,
-  .site-shell .chalk-writing,
-  .site-shell .section-heading h2,
-  .site-shell .how-section h2,
-  .site-shell .school-heading h1,
-  .site-shell .school-kicker em {
+  .site-shell.is-home .hero-copy h1,
+  .site-shell.is-home .chalk-writing,
+  .site-shell.is-home .section-heading h2,
+  .site-shell.is-home .how-section h2,
+  .site-shell.is-home .school-heading h1,
+  .site-shell.is-home .school-kicker em {
     animation-duration: 1.15s;
     animation-timing-function: steps(26, end);
   }
 
-  .site-shell .feature-card h3,
-  .site-shell .step h3 {
+  .site-shell.is-home .feature-card h3,
+  .site-shell.is-home .step h3 {
     animation-duration: .85s;
     animation-timing-function: steps(18, end);
     animation-delay: .25s;
@@ -904,7 +904,7 @@
 
 /* Notebook-like scrollbar tracks and muted ink handles. */
 html,
-.site-shell dialog,
+.site-shell.is-home dialog,
 .rich-input {
   scrollbar-width: thin;
   scrollbar-color: #70887b #e9eadd;
@@ -913,7 +913,7 @@ html,
 @supports selector(::-webkit-scrollbar) {
 
   html,
-  .site-shell dialog,
+  .site-shell.is-home dialog,
   .rich-input {
     scrollbar-color: auto;
     scrollbar-width: auto;
@@ -921,21 +921,21 @@ html,
 }
 
 html::-webkit-scrollbar,
-.site-shell dialog::-webkit-scrollbar,
+.site-shell.is-home dialog::-webkit-scrollbar,
 .rich-input::-webkit-scrollbar {
   width: 12px;
   height: 12px;
 }
 
 html::-webkit-scrollbar-track,
-.site-shell dialog::-webkit-scrollbar-track,
+.site-shell.is-home dialog::-webkit-scrollbar-track,
 .rich-input::-webkit-scrollbar-track {
   background: repeating-linear-gradient(0deg, #f2f1e6 0 19px, #ccd8ca 19px 20px);
   border: 1px solid #c1c9bd;
 }
 
 html::-webkit-scrollbar-thumb,
-.site-shell dialog::-webkit-scrollbar-thumb,
+.site-shell.is-home dialog::-webkit-scrollbar-thumb,
 .rich-input::-webkit-scrollbar-thumb {
   background: #70887b;
   border: 3px solid #e9eadd;
@@ -943,28 +943,28 @@ html::-webkit-scrollbar-thumb,
 }
 
 html::-webkit-scrollbar-thumb:hover,
-.site-shell dialog::-webkit-scrollbar-thumb:hover {
+.site-shell.is-home dialog::-webkit-scrollbar-thumb:hover {
   background: #526b5e;
 }
 
 @media (max-width: 760px) {
-  .site-shell .header-inner {
+  .site-shell.is-home .header-inner {
     padding-block: 12px;
     gap: 12px;
   }
 
-  .site-shell .header-auth-group .header-register {
+  .site-shell.is-home .header-auth-group .header-register {
     display: inline-flex;
   }
 
-  .site-shell .main-nav:not(:empty) {
+  .site-shell.is-home .main-nav:not(:empty) {
     width: auto;
     border-top: 1px solid #aebbb1;
     margin: 0;
     padding: 5px 7px;
   }
 
-  .site-shell .header-actions {
+  .site-shell.is-home .header-actions {
     flex-wrap: wrap;
   }
 
@@ -979,16 +979,16 @@ html::-webkit-scrollbar-thumb:hover,
 }
 
 /* Write each visible group in reading order. */
-.site-shell .hero-copy h1,
-.site-shell .chalk-writing,
-.site-shell .section-heading h2,
-.site-shell .how-section h2,
-.site-shell .feature-card h3,
-.site-shell .step h3 {
+.site-shell.is-home .hero-copy h1,
+.site-shell.is-home .chalk-writing,
+.site-shell.is-home .section-heading h2,
+.site-shell.is-home .how-section h2,
+.site-shell.is-home .feature-card h3,
+.site-shell.is-home .step h3 {
   animation: none;
 }
 
-.site-shell .hero-copy h1 .title-main {
+.site-shell.is-home .hero-copy h1 .title-main {
   text-decoration: none;
 }
 
@@ -1002,46 +1002,46 @@ html::-webkit-scrollbar-thumb:hover,
     animation-delay: calc(var(--group-delay, 0ms) + var(--write-order, 0) * 1.15s);
   }
 
-  .site-shell .school-heading h1 {
+  .site-shell.is-home .school-heading h1 {
     animation-duration: 1.15s;
   }
 }
 
 /* White classroom wall and paper notices. */
-.site-shell .site-header {
+.site-shell.is-home .site-header {
   color: #20252a;
   background: radial-gradient(ellipse at 25% 0%, #fff 0, transparent 65%),
     repeating-linear-gradient(0deg, #f8f8f4 0 3px, #f5f5f1 3px 4px);
   box-shadow: 0 3px 8px #0b251d35;
 }
 
-.site-shell .site-header,
-.site-shell .site-header button,
-.site-shell .site-header .brand {
+.site-shell.is-home .site-header,
+.site-shell.is-home .site-header button,
+.site-shell.is-home .site-header .brand {
   font-family: system-ui, "Malgun Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
 }
 
-.site-shell .site-header .brand,
-.site-shell .site-header .brand-end,
-.site-shell .site-header .user-greeting,
-.site-shell .site-header .header-login,
-.site-shell .site-header .main-nav a,
-.site-shell .site-header .language-picker {
+.site-shell.is-home .site-header .brand,
+.site-shell.is-home .site-header .brand-end,
+.site-shell.is-home .site-header .user-greeting,
+.site-shell.is-home .site-header .header-login,
+.site-shell.is-home .site-header .main-nav a,
+.site-shell.is-home .site-header .language-picker {
   color: #20252a;
 }
 
-.site-shell .site-header .main-nav:not(:empty),
-.site-shell .site-header .language-menu,
-.site-shell .site-header .header-auth-group {
+.site-shell.is-home .site-header .main-nav:not(:empty),
+.site-shell.is-home .site-header .language-menu,
+.site-shell.is-home .site-header .header-auth-group {
   box-shadow: 0 3px 0 #c5c9c2, 0 5px 8px #263d5922;
 }
 
-.site-shell .site-header .language-options {
+.site-shell.is-home .site-header .language-options {
   color: #20252a;
 }
 
 /* Pale wood shelving below the metal rail. */
-.site-shell .site-footer {
+.site-shell.is-home .site-footer {
   border-top: 5px solid transparent;
   border-image: linear-gradient(#e2e7e5, #889797, #c7d0ce) 1;
   background-color: #e7cba4;
@@ -1051,18 +1051,18 @@ html::-webkit-scrollbar-thumb:hover,
   font-family: Georgia, "Noto Serif KR", "Yu Mincho", "Batang", serif;
 }
 
-.site-shell .site-footer .brand,
-.site-shell .site-footer .brand-end,
-.site-shell .site-footer p {
+.site-shell.is-home .site-footer .brand,
+.site-shell.is-home .site-footer .brand-end,
+.site-shell.is-home .site-footer p {
   color: #382b20;
   font-family: inherit;
 }
 
-.site-shell .site-footer .brand {
+.site-shell.is-home .site-footer .brand {
   letter-spacing: -.035em;
 }
 
-.site-shell .site-footer .page-width {
+.site-shell.is-home .site-footer .page-width {
   min-height: 90px;
 }
 

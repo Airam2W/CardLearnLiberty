@@ -8,6 +8,20 @@ import { schoolToolsCopy } from "./schoolToolsCopy";
 import "./SchoolTools.css";
 import { parseId, shareUrl } from "./sharingUtils";
 
+function ToolIcon({ name }: { name: "link" | "copy" | "camera" | "image" | "preview" | "check" | "cards" }) {
+  const paths = {
+    link: <><path d="m10 13 4-4M8 16l-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 1 2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" transform="translate(1 0)"/></>,
+    copy: <><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></>,
+    camera: <><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="14" r="3"/></>,
+    image: <><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 4-6 5 7"/></>,
+    preview: <><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></>,
+    check: <path d="m4 12 5 5L20 6"/>,
+    cards: <><rect x="7" y="6" width="14" height="14" rx="2"/><path d="M17 6V4H4v13h3M10 11h8m-8 4h6"/></>,
+  };
+  return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
+}
+
 export function SharePanel({ item, language }: { item: SetItem; language: Language }) {
   const t = schoolToolsCopy[language];
   const pending = useRef<Promise<{ shareId: string }> | null>(null);
@@ -32,15 +46,20 @@ export function SharePanel({ item, language }: { item: SetItem; language: Langua
       input.current?.select();
     }
   }
-  return <div className="tools-panel">
+  return <div className="tools-panel share-panel">
     <p>{t.shareText}</p>
     {error ? <><p role="alert">{t.error}</p><button className="school-outline" onClick={() => {
       pending.current = null; setError(false); setRetry(n => n + 1);
     }}>{t.retry}</button></> : url ? <>
-      <div className="share-qr"><QRCodeSVG value={url} size={180} marginSize={4} title={t.share} /></div>
-      <label className="tools-label">{t.link}<input ref={input} value={url} readOnly onFocus={e => e.target.select()} /></label>
-      <button className="school-primary" onClick={copy}>{t.copy}</button>
-      {copied && <span role="status">{t.copied}</span>}
+      <div className="share-content">
+        <div className="share-qr"><QRCodeSVG value={url} size={156} marginSize={4} title={t.share} /></div>
+        <div className="share-link-box">
+          <label className="tools-label"><span><ToolIcon name="link"/> {t.link}</span>
+            <input ref={input} value={url} readOnly onFocus={e => e.target.select()} /></label>
+          <button className="school-primary" onClick={copy}><ToolIcon name={copied ? "check" : "copy"}/> {copied ? t.copied : t.copy}</button>
+          {copied && <span role="status" className="sr-only">{t.copied}</span>}
+        </div>
+      </div>
     </> : <p role="status">{t.loading}</p>}
   </div>;
 }
@@ -143,27 +162,30 @@ export function ImportPanel({ language, initialId, remaining, saving, failure, o
       setCamera(false); setValue(result); void inspect(result);
     } catch { setError(t.invalid); }
   }
-  return <div className="tools-panel">
+  return <div className="tools-panel import-panel">
     <p>{t.importText}</p>
     <form className="tools-form" onSubmit={e => { e.preventDefault(); setCamera(false); void inspect(value); }}>
-      <label className="tools-label">{t.link}<input value={value} onChange={e => {
+      <label className="tools-label"><span><ToolIcon name="link"/> {t.link}</span><input value={value} onChange={e => {
         serial.current++; setValue(e.target.value); setPreview(null); setLoading(false); setError("");
       }} required /></label>
-      <button className="school-outline" disabled={loading}>{loading ? t.loading : t.snapshot}</button>
+      <button className="school-outline" disabled={loading}><ToolIcon name="preview"/> {loading ? t.loading : t.preview}</button>
     </form>
     <div className="tools-actions">
-      <button className="school-outline" onClick={() => { setError(""); setCamera(c => !c); }}>{camera ? t.stop : t.scan}</button>
-      <label className="school-outline tools-file">{t.scanImage}<input type="file" accept="image/*" onChange={e => {
+      <button className="school-outline" aria-label={camera ? t.stop : t.scan}
+        onClick={() => { setError(""); setCamera(c => !c); }}><ToolIcon name="camera"/> {camera ? t.stopShort : t.camera}</button>
+      <label className="school-outline tools-file"><ToolIcon name="image"/> {t.image}<input type="file" accept="image/*" aria-label={t.scanImage} onChange={e => {
         void image(e.target.files?.[0]); e.target.value = "";
       }} /></label>
     </div>
     {camera && <video className="qr-video" ref={video} muted playsInline />}
     {error && <p className="editor-error" role="alert">{error}</p>}
     {preview && <div className="import-preview">
-      <strong>{preview.set.name}</strong><span>{preview.set.cards.length} {t.card}</span>
+      <div className="preview-icon"><ToolIcon name="cards"/></div>
+      <strong>{preview.set.name}</strong>
+      <span className="preview-count"><ToolIcon name="cards"/> {preview.set.cards.length} {t.card}</span>
       {preview.set.cards.length > remaining && <p role="alert" className="editor-error">{t.limit}</p>}
       <button className="school-primary" disabled={saving || preview.set.cards.length > remaining}
-        onClick={() => onClone(preview.id)}>{t.clone}</button>
+        onClick={() => onClone(preview.id)}><ToolIcon name="copy"/> {t.clone}</button>
     </div>}
     {failure && <p role="alert" className="editor-error">{failure}</p>}
   </div>;

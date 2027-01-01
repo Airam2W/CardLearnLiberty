@@ -12,6 +12,7 @@ const en = {
   scanImage: "Choose QR image", invalid: "This is not a valid CLL share link.",
   cameraError: "Could not open the camera. You can choose a QR image instead.",
   limit: "This set exceeds your remaining card limit.", snapshot: "Set preview",
+  camera: "Camera", image: "QR image", preview: "Preview", stopShort: "Stop",
 };
 export const schoolToolsCopy = {
   en,
@@ -27,6 +28,7 @@ export const schoolToolsCopy = {
     scanImage: "Elegir imagen QR", invalid: "El enlace de CLL no es válido.",
     cameraError: "No se pudo abrir la cámara. Puedes elegir una imagen QR.",
     limit: "Este conjunto supera tu límite disponible de tarjetas.", snapshot: "Vista previa del conjunto",
+    camera: "Cámara", image: "Imagen QR", preview: "Vista previa", stopShort: "Detener",
   },
   ko: {
     performance: "학습 성과", share: "공유", import: "가져오기", clone: "세트 복제",
@@ -40,6 +42,7 @@ export const schoolToolsCopy = {
     scanImage: "QR 이미지 선택", invalid: "유효한 CLL 공유 링크가 아닙니다.",
     cameraError: "카메라를 열 수 없어요. QR 이미지를 선택하세요.",
     limit: "남은 카드 한도를 초과합니다.", snapshot: "세트 미리 보기",
+    camera: "카메라", image: "QR 이미지", preview: "미리 보기", stopShort: "중지",
   },
   ja: {
     performance: "学習成績", share: "共有", import: "取り込み", clone: "セットを複製",
@@ -53,5 +56,6 @@ export const schoolToolsCopy = {
     scanImage: "QR画像を選択", invalid: "有効なCLL共有リンクではありません。",
     cameraError: "カメラを開けませんでした。QR画像を選択してください。",
     limit: "残りのカード上限を超えています。", snapshot: "セットのプレビュー",
+    camera: "カメラ", image: "QR画像", preview: "プレビュー", stopShort: "停止",
   },
 } satisfies Record<Language, typeof en>;

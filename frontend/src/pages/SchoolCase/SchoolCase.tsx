@@ -8,7 +8,6 @@ import {
 import { schoolCopy } from "./schoolCopy";
 import { statusCopy } from "./schoolStatusCopy";
 import type { Language } from "../../i18n/translations";
-import { boardCopy } from "../../i18n/boardCopy";
 import { ApiError, SessionExpiredError } from "../../services/authApi";
 import * as api from "../../services/schoolCaseApi";
 import type {
@@ -80,24 +79,23 @@ function SmallIcon({
 }
 
 function DeckArt({ color }: { color: number }) {
-  const accents = ["#b6d7ea", "#b9d7c3", "#e9b4b2", "#c6cdd7"];
+  const accents = ["#a6cbe1", "#b9d7c3", "#e9b4b2", "#c6cdd7"];
   return (
-    <svg className="deck-art" viewBox="0 0 240 135" aria-hidden="true">
-      <g stroke="#40546b" strokeWidth="1.6" strokeLinejoin="round">
-        <rect x="36" y="39" width="163" height="76" rx="8" fill="#a9b4c0" />
-        <rect x="36" y="33" width="163" height="76" rx="8" fill="#d2dae2" />
-        <rect x="36" y="27" width="163" height="76" rx="8" fill="#fdfefe" />
-        <path d="M47 90h140" stroke="#d4dce5" />
-        <path
-          d="M55 44h112M55 54h87M55 64h103"
-          stroke="#bdcbd7"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <path d="M151 27h20v76h-20z" fill={accents[color]} stroke="#708298" />
-        <path d="M155 32v66m12-66v66" stroke="#ffffff" strokeOpacity=".55" />
-        <circle cx="49" cy="36" r="3" fill="#879aaf" stroke="none" />
+    <svg className="deck-art" viewBox="0 0 240 140" aria-hidden="true">
+      <path d="M36 50 198 32 220 112 53 130Z" fill="#122c47" opacity=".32"/>
+      <path d="M35 48 201 29 216 111 51 128Z" fill={accents[color] || accents[0]} stroke="#718397"/>
+      <g stroke="#a9b1b4" strokeWidth="1">
+        <path d="M38 44 201 26 216 107 52 124Z" fill="#d6d9d7"/>
+        <path d="M39 41 201 23 214 103 51 121Z" fill="#e4e6e2"/>
+        <path d="M39 38 200 20 212 100 50 117Z" fill="#f0f1ec"/>
+        <path d="M40 35 199 17 210 96 49 114Z" fill="#fafaf5"/>
       </g>
+      <path d="M189 18 199 17 201 29Z" fill="#e2e5df" stroke="#c4ccc6" strokeWidth=".7"/>
+      <ellipse cx="55" cy="66" rx="4" ry="5" fill="#87969b"/>
+      <path d="M57 65C43 55 21 55 12 64c-9 10 3 21 20 22 10 1 17-3 24-9"
+        stroke="#66757b" strokeWidth="5" strokeLinecap="round" fill="none"/>
+      <path d="M57 64C43 54 21 54 12 63c-9 10 3 21 20 22 10 1 17-3 24-9"
+        stroke="#e1e6e5" strokeWidth="2" strokeLinecap="round" fill="none"/>
     </svg>
   );
 }
@@ -107,11 +105,13 @@ function ModalFrame({
   onClose,
   title,
   close,
+  variant,
 }: {
   children: ReactNode;
   onClose: () => void;
   title: string;
   close: string;
+  variant: "edit" | "delete" | "performance" | "share" | "import";
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -124,7 +124,7 @@ function ModalFrame({
   return (
     <dialog
       ref={ref}
-      className="school-dialog"
+      className={"school-dialog school-dialog-" + variant}
       aria-label={title}
       onCancel={(event) => {
         event.preventDefault();
@@ -156,7 +156,7 @@ function SetEditor({
   const [name, setName] = useState(item?.name || "");
   const [cards, setCards] = useState<Card[]>(item ? item.cards.map(card => ({ ...card })) : [{ front: "", back: "" }]);
   const [error, setError] = useState(false);
-  return <ModalFrame title={item ? t.editTitle : t.createTitle} close={t.close} onClose={onClose}>
+  return <ModalFrame variant="edit" title={item ? t.editTitle : t.createTitle} close={t.close} onClose={onClose}>
     <form className="set-editor" onSubmit={event => {
       event.preventDefault();
       const clean = cards.map(card => {
@@ -321,9 +321,6 @@ export default function SchoolCase({
       <div className="page-width school-content">
         <div className="school-heading">
           <div>
-            <div className="school-kicker">
-              <span /> CLL <em key={language} aria-hidden="true">{boardCopy[language].study}</em>
-            </div>
             <h1 key={language}>{t.title}</h1>
             <p>{t.intro}</p>
           </div>
@@ -331,7 +328,6 @@ export default function SchoolCase({
             <button className="school-outline" onClick={() => open({ type: "import" })}>
               <SmallIcon name="import" /> {tools.import}
             </button>
-            {create}
           </div>
         </div>
         <div className="shelf-heading">
@@ -351,26 +347,33 @@ export default function SchoolCase({
                   onClick={() => open({ type: "study", item })}
                   aria-label={`${t.study}: ${item.name}`}
                 >
-                  <DeckArt color={item.color} />
-                  <strong>{item.name}</strong>
-                  <small>
-                    {item.cards.length} {t.cards}
-                  </small>
+                  <div className={"deck-visual" + (item.name.length > 24 ? " long-title" : "")}>
+                    <DeckArt color={item.color} />
+                    <div className="deck-face-label">
+                      <strong>{item.name}</strong>
+                      <small>{item.cards.length} {t.cards}</small>
+                    </div>
+                  </div>
                 </button>
                 <div className="deck-actions">
                   <button title={tools.performance} aria-label={tools.performance + ": " + item.name}
                     onClick={() => open({ type: "performance", item })}><SmallIcon name="stats" /></button>
                   <button title={tools.share} aria-label={tools.share + ": " + item.name}
                     onClick={() => open({ type: "share", item })}><SmallIcon name="share" /></button>
-                  <button onClick={() => open({ type: "edit", item })}>
-                    <SmallIcon name="edit" /> {t.edit}
+                  <button title={t.edit} aria-label={t.edit + ": " + item.name} onClick={() => open({ type: "edit", item })}>
+                    <SmallIcon name="edit" /> <span className="deck-action-text">{t.edit}</span>
                   </button>
-                  <button onClick={() => open({ type: "delete", item })}>
-                    <SmallIcon name="delete" /> {t.remove}
+                  <button title={t.remove} aria-label={t.remove + ": " + item.name} onClick={() => open({ type: "delete", item })}>
+                    <SmallIcon name="delete" /> <span className="deck-action-text">{t.remove}</span>
                   </button>
                 </div>
               </article>
             ))}
+            {!full && <button className="add-deck-tile" type="button" aria-label={t.create}
+              onClick={() => open({ type: "edit" })}>
+              <span aria-hidden="true"><SmallIcon name="plus" /></span>
+              <small>{t.create}</small>
+            </button>}
           </div>
         ) : (
           <div className="school-empty">
@@ -408,7 +411,7 @@ export default function SchoolCase({
         />
       )}
       {modal?.type === "delete" && (
-        <ModalFrame title={t.deleteTitle} close={t.close} onClose={close}>
+        <ModalFrame variant="delete" title={t.deleteTitle} close={t.close} onClose={close}>
           <p className="delete-description">
             {t.deleteText} <strong>{modal.item.name}</strong>
           </p>
@@ -432,17 +435,17 @@ export default function SchoolCase({
         </ModalFrame>
       )}
       {modal?.type === "performance" && (
-        <ModalFrame title={tools.performance} close={t.close} onClose={close}>
+        <ModalFrame variant="performance" title={tools.performance} close={t.close} onClose={close}>
           <PerformancePanel item={modal.item} language={language} />
         </ModalFrame>
       )}
       {modal?.type === "share" && (
-        <ModalFrame title={tools.share} close={t.close} onClose={close}>
+        <ModalFrame variant="share" title={tools.share} close={t.close} onClose={close}>
           <SharePanel item={modal.item} language={language} />
         </ModalFrame>
       )}
       {modal?.type === "import" && (
-        <ModalFrame title={tools.import} close={t.close} onClose={close}>
+        <ModalFrame variant="import" title={tools.import} close={t.close} onClose={close}>
           <ImportPanel language={language} initialId={modal.shareId} remaining={limit - cardCount}
             saving={saving} failure={error} onClone={id => void change(() => api.cloneShare(id))} />
         </ModalFrame>

@@ -1,0 +1,407 @@
+/* School Case is a separate environment from the chalkboard Home. */
+.site-shell.is-school {
+  --case-blue: #304a70;
+  --case-dark: #1d3152;
+  --case-ink: #233550;
+  --case-paper: #faf9f2;
+  --case-pencil: "Patrick Hand", "Nanum Pen Script", "Klee One", cursive;
+  background: #263d60;
+  color: #edf2f8;
+}
+.site-shell.is-school:lang(ko) { --case-pencil: "Nanum Pen Script", "Patrick Hand", cursive; }
+.site-shell.is-school:lang(ja) { --case-pencil: "Klee One", "Patrick Hand", cursive; }
+.site-shell.is-school .site-header {
+  color: #392a20;
+  background: url("../assets/wood-grain.svg") repeat, linear-gradient(100deg, #efd8b7, #e4c69e 55%, #efd5af);
+  border-bottom: 5px solid #89999c;
+  border-image: none;
+  box-shadow: 0 3px 7px #14233a66;
+}
+.site-shell.is-school .school-header-inner,
+.site-shell.is-school .header-inner {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(110px, .75fr) minmax(100px, .75fr) auto;
+  align-items: center; gap: 18px; min-height: 84px; padding-block: 12px;
+}
+.is-school .header-inner > .brand-link { grid-column: 1; justify-self: start; }
+.is-school .header-actions { display: contents; }
+.is-school .main-nav:empty { display: none; }
+.is-school .language-menu { grid-column: 2; justify-self: center; position: relative; }
+.is-school .user-greeting { grid-column: 3; justify-self: center; }
+.is-school .header-inner .header-login { grid-column: 4; justify-self: end; }
+.site-shell.is-school .site-header .brand,
+.site-shell.is-school .site-header .brand-end {
+  font-family: Georgia, "Noto Serif KR", "Yu Mincho", "Batang", serif;
+  color: #382a20; letter-spacing: -.035em;
+}
+.is-school .language-menu::before { display: none; }
+.site-shell.is-school .language-menu {
+  padding: 3px; border: 1px solid #8799ac; border-radius: 7px;
+  background: linear-gradient(90deg, #e9ebea 0 22%, #9ec7df 22% 77%, #e9ebea 77%);
+  box-shadow: 0 3px 0 #899ba8, 1px 5px 8px #5a402f40;
+}
+.site-shell.is-school .language-menu .language-picker {
+  color: #263c56; background: transparent; border: 0; box-shadow: none;
+  padding: 7px 10px; font-weight: 700;
+}
+.site-shell.is-school .language-options { background: #faf9f2; color: #263c56; }
+.site-shell.is-school .user-greeting {
+  position: relative; padding: 8px 19px; max-width: 100%; overflow-wrap: anywhere;
+  background: #faf8ec; color: #39424a; border: 1px solid #d3cbb6;
+  box-shadow: 1px 3px 6px #61492e40; transform: rotate(-2deg);
+  font: 20px/1.25 var(--case-pencil);
+}
+.is-school .user-greeting::before {
+  content: ""; position: absolute; width: 28px; height: 10px; left: 50%; top: -5px;
+  transform: translateX(-50%) rotate(5deg); background: #e5a9a1d9;
+}
+.site-shell.is-school .header-inner .header-login {
+  color: #382a20; background: #fff4df; border: 1px solid #ba9b75;
+  box-shadow: 0 2px 0 #bd9c73; border-radius: 6px;
+}
+
+/* Woven lining, piping and zipper around the case. */
+.site-shell.is-school .school-page {
+  position: relative; isolation: isolate; min-height: calc(100vh - 90px);
+  margin: 10px; padding: clamp(28px, 4vw, 58px) clamp(16px, 2.5vw, 36px);
+  border: 5px solid #8194a9; border-radius: 24px;
+  background-color: var(--case-blue);
+  background-image: repeating-linear-gradient(45deg, #ffffff08 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, #101e380e 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 45% 15%, #526d91, #304a70 55%, #243b5e);
+  box-shadow: inset 0 0 0 3px #192d4c, inset 0 0 28px #101d37a0, 0 3px 9px #14233a66;
+}
+.is-school .school-page::before {
+  content: ""; position: absolute; inset: 7px; border: 2px dashed #a8b8c9a0;
+  border-radius: 15px; pointer-events: none; z-index: -1;
+}
+.site-shell.is-school .school-content { animation: none; }
+.site-shell.is-school .school-heading { border-color: #8298b4; }
+.site-shell.is-school .school-heading h1,
+.site-shell.is-school .school-kicker, .site-shell.is-school .school-kicker em {
+  color: #f0f3f6; font-family: var(--case-pencil); animation: none;
+}
+.site-shell.is-school .school-heading p, .site-shell.is-school .local-note { color: #d7e2ee; }
+.site-shell.is-school .school-heading h1 { text-decoration-color: #a8c8e1; }
+.site-shell.is-school .school-empty { color: var(--case-ink); background: var(--case-paper); }
+
+/* The front of each ring-bound stack stays clear for the title. */
+.site-shell.is-school .deck-tile {
+  overflow: visible; background: transparent; border: 0; border-radius: 0;
+  box-shadow: none; transform: none;
+}
+.site-shell.is-school .deck-open {
+  display: block; padding: 0; width: 100%; background: transparent; text-align: center;
+}
+.is-school .deck-visual { position: relative; width: 100%;  }
+.site-shell.is-school .deck-art {
+  width: 100%; height: auto; aspect-ratio: 240 / 140; background: none; border: 0;
+  filter: drop-shadow(2px 5px 4px #12243e60);
+}
+.site-shell.is-school .deck-open:hover .deck-art g { transform: none; }
+.is-school .deck-face-label {
+  position: absolute; left: 29%; right: 16%; top: 31%;
+  height: 33%; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  transform: rotate(-6deg); color: var(--case-ink); pointer-events: none;
+}
+.site-shell.is-school .deck-face-label strong {
+  margin: 0; max-width: 100%; overflow: hidden; display: -webkit-box;
+  -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  font: 400 clamp(16px, 1.8vw, 25px)/1.05 var(--case-pencil);
+}
+.site-shell.is-school .deck-face-label small { margin: 3px 0 0; color: #586779; font-size: clamp(10px, 1vw, 13px); }
+.site-shell.is-school .deck-actions {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 5px;
+  background: transparent; border: 0; padding: 5px 0 10px;
+}
+.site-shell.is-school .deck-actions button, .site-shell.is-school .school-primary,
+.site-shell.is-school .school-outline {
+  background: #dce8f0; color: #253c5a; border: 1px solid #8da6b9;
+  border-radius: 4px; box-shadow: 0 2px 0 #748da4, 0 3px 5px #14243a40;
+  font-weight: 700;
+}
+.site-shell.is-school .deck-actions button {
+  border: 1px dashed #7792aa; padding: 6px 8px; font-size: 12px;
+}
+.site-shell.is-school .school-primary { background: #b9d6e9; }
+.site-shell.is-school .deck-actions button:hover, .site-shell.is-school .school-outline:hover,
+.site-shell.is-school .school-primary:hover { background: #edf4f8; color: #253c5a; }
+.site-shell.is-school .deck-actions button:last-child:hover { background: #f3d9d6; color: #874649; }
+.site-shell.is-school .school-dialog, .site-shell.is-school .study-dialog {
+  background: #faf9f2; color: #263d59; border-color: #879bb2;
+}
+.site-shell.is-school .school-dialog h2, .site-shell.is-school .study-header h2 {
+  color: #263d59; font-family: var(--case-pencil); animation: none;
+}
+.site-shell.is-school .study-focus { background: var(--case-blue); color: #edf2f8; }
+.site-shell.is-school .study-focus .study-header h2 { color: #edf2f8; }
+@media (max-width: 760px) {
+  .site-shell.is-school .header-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 9px 7px;
+    padding-block: 12px;
+  }
+  .is-school .header-inner > .brand-link { grid-column: 1 / 3; grid-row: 1; }
+  .is-school .header-inner .header-login { grid-column: 3; grid-row: 1; }
+  .is-school .language-menu { grid-column: 1; grid-row: 2; justify-self: start; }
+  .is-school .user-greeting { grid-column: 2 / 4; grid-row: 2; justify-self: center; }
+  .site-shell.is-school .school-page { margin: 6px; border-radius: 16px; padding: 24px 12px; }
+  .is-school .school-page::before { inset: 4px; border-radius: 10px; }
+  .site-shell.is-school .deck-face-label strong { font-size: clamp(13px, 3.6vw, 19px); }
+  .site-shell.is-school .deck-actions button { padding: 5px; }
+}
+
+/* Keep the case lining behind the whole viewport and its outer edge. */
+html:has(.is-school), body:has(.is-school) { background: #263d60; }
+.site-shell.is-school { min-height: 100dvh; display: flow-root; }
+.site-shell.is-school .header-inner .header-login { padding: 10px 16px; }
+.site-shell.is-school .language-menu {
+  border-color: #648d72;
+  background: linear-gradient(90deg, #c7dfcb 0 19%, #91bc9c 19% 80%, #c7dfcb 80%);
+  box-shadow: inset 0 1px 0 #e4f0df, 0 3px 0 #76977d, 1px 5px 8px #5a402f40;
+}
+.site-shell.is-school .school-empty { background: #eaf3fb; border-color: #a9c4d9; }
+.site-shell.is-school .add-deck-tile {
+  display: grid; align-content: center; justify-items: center; gap: 8px;
+  min-height: 125px; margin: 10px 2px 20px; padding: 12px;
+  border: 2px dashed #93abc2; border-radius: 13px;
+  background: #20395755; color: #e2edf6;
+}
+.is-school .add-deck-tile span {
+  display: grid; place-items: center; width: 38px; height: 38px;
+  border: 1px dashed #b8cde0; border-radius: 8px; background: #b6cee21a;
+}
+.is-school .add-deck-tile small { font-size: 12px; }
+.is-school .add-deck-tile:hover { background: #496584; }
+
+/* Padded zipper binding around each case dialog. */
+.site-shell.is-school .school-dialog, .site-shell.is-school .study-dialog {
+  border: 8px solid transparent;
+  border-radius: 19px;
+  background: linear-gradient(#faf9f2, #faf9f2) padding-box,
+    repeating-linear-gradient(90deg, #a4b1bd 0 3px, #506887 3px 6px, #c1c9cf 6px 8px) border-box;
+  box-shadow: 0 0 0 2px #263c5b, 0 16px 45px #14233a66;
+  scrollbar-color: #7089a3 #dce5eb;
+  scrollbar-width: thin;
+}
+.site-shell.is-school .study-focus {
+  background: linear-gradient(#304a70, #304a70) padding-box,
+    repeating-linear-gradient(90deg, #a4b1bd 0 3px, #506887 3px 6px, #c1c9cf 6px 8px) border-box;
+}
+.site-shell.is-school .school-dialog-inner, .site-shell.is-school .study-layout {
+  position: relative;
+  box-shadow: inset 0 0 0 1px #a0b2c3, inset 0 0 0 4px #faf9f2;
+  border-radius: 9px;
+}
+.site-shell.is-school .study-focus .study-layout { box-shadow: inset 0 0 0 1px #8199b5; }
+.site-shell.is-school .school-dialog::-webkit-scrollbar,
+.site-shell.is-school .study-dialog::-webkit-scrollbar { width: 10px; }
+.site-shell.is-school .school-dialog::-webkit-scrollbar-track,
+.site-shell.is-school .study-dialog::-webkit-scrollbar-track {
+  background: repeating-linear-gradient(0deg, #dce5eb 0 5px, #a4b4c2 5px 7px);
+  border-radius: 8px;
+}
+.site-shell.is-school .school-dialog::-webkit-scrollbar-thumb,
+.site-shell.is-school .study-dialog::-webkit-scrollbar-thumb {
+  background: #7089a3; border: 2px solid #dce5eb; border-radius: 8px;
+}
+.site-shell.is-school .school-dialog h2, .site-shell.is-school .study-header {
+  border-bottom-color: #b4c2cf;
+}
+.site-shell.is-school .editor-cards fieldset {
+  background: #eef3f6; border: 1px dashed #a6b9ca;
+}
+.site-shell.is-school .tools-panel { gap: 16px; color: #46566a; }
+.is-school .share-content { display: flex; align-items: center; gap: 16px; }
+.is-school .share-qr { flex: none; border: 1px dashed #a0b2c3; border-radius: 8px; padding: 5px; }
+.is-school .share-link-box { min-width: 0; display: grid; gap: 10px; }
+.is-school .tools-label > span, .is-school .tools-panel button,
+.is-school .tools-file { display: inline-flex; align-items: center; gap: 7px; }
+.is-school .tools-label > span { display: flex; }
+.is-school .tools-panel button { justify-content: center; }
+.is-school .tools-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.is-school .tools-actions > * { justify-content: center; padding: 10px 7px; }
+.is-school .tools-form { gap: 9px; }
+.is-school .import-preview { border: 1px dashed #a6b9ca; background: #eaf2f8; }
+@media (max-width: 480px) {
+  .is-school .share-content { flex-direction: column; align-items: stretch; }
+  .is-school .share-qr { align-self: center; }
+  .site-shell.is-school .study-focus { border-radius: 0; }
+}
+
+html:has(.is-school) { scrollbar-width: thin; scrollbar-color: #7089a3 #dce5eb; }
+html:has(.is-school)::-webkit-scrollbar-track {
+  background: repeating-linear-gradient(0deg, #dce5eb 0 5px, #a4b4c2 5px 7px);
+}
+html:has(.is-school)::-webkit-scrollbar-thumb {
+  background: #7089a3; border: 2px solid #dce5eb; border-radius: 8px;
+}
+.site-shell.is-school .school-dialog h2 {
+  border-bottom: 1px dashed #a6b9ca; padding-bottom: 8px;
+}
+.site-shell.is-school .school-dialog .school-close { color: #365273; }
+
+/* White eraser with a short green paper sleeve. */
+.site-shell.is-school .language-menu {
+  background: linear-gradient(#fff, #e5e9e7);
+  border-color: #a0ada6;
+  box-shadow: inset 0 1px 0 #fff, 0 3px 0 #9ca9a1, 1px 5px 8px #5a402f40;
+}
+.site-shell.is-school .language-menu::before {
+  display: block; content: ""; position: absolute; top: 0px; bottom: 0px; left: 29%;
+  width: 43%; height: auto; transform: none; background: linear-gradient(#a5c9a6, #79a982);
+  border-inline: 1px solid #719979; pointer-events: none;
+}
+.site-shell.is-school .language-menu .language-picker { position: relative; z-index: 1; }
+
+/* Fabric binding and metal zipper pulls. */
+.site-shell.is-school .school-page {
+  border-color: #526d8f;
+  box-shadow: inset 0 0 0 3px #192d4c, inset 0 0 28px #101d37a0, 0 3px 9px #14233a66;
+}
+.site-shell.is-school .school-page::after,
+.site-shell.is-school .school-dialog::after,
+.site-shell.is-school .study-dialog::after {
+  content: ""; position: absolute; z-index: 3; pointer-events: none;
+  width: 31px; height: 57px; background: url("../assets/zipper-pull.svg") center / contain no-repeat;
+  filter: drop-shadow(1px 3px 2px #15263d65);
+}
+.site-shell.is-school .school-page::after { top: 8px; right: 5px; transform: rotate(-20deg); }
+.site-shell.is-school .school-dialog, .site-shell.is-school .study-dialog {
+  position: fixed; overflow: visible;
+  background: linear-gradient(#faf9f2, #faf9f2) padding-box,
+    repeating-linear-gradient(45deg, #526d8f 0 2px, #344f74 2px 4px, #7189a5 4px 5px) border-box;
+}
+.site-shell.is-school .study-focus {
+  background: linear-gradient(#304a70, #304a70) padding-box,
+    repeating-linear-gradient(45deg, #526d8f 0 2px, #344f74 2px 4px, #7189a5 4px 5px) border-box;
+}
+.site-shell.is-school .school-dialog-inner, .site-shell.is-school .study-layout {
+  max-height: calc(100dvh - 48px); overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: #7089a3 #dce5eb;
+}
+.site-shell.is-school .school-dialog-inner::before, .site-shell.is-school .study-layout::before {
+  content: ""; position: absolute; inset: 4px; border: 1px dashed #9aafc3;
+  border-radius: 7px; pointer-events: none;
+}
+.site-shell.is-school .school-dialog::after, .site-shell.is-school .study-dialog::after {
+  top: -28px; right: 65px; transform: rotate(-28deg);
+}
+.site-shell.is-school .school-dialog-share::after { right: auto; left: 26px; transform: rotate(22deg); }
+.site-shell.is-school .school-dialog-import::after { top: auto; bottom: -27px; right: 12px; transform: rotate(155deg); }
+.site-shell.is-school .school-dialog-performance::after { top: auto; bottom: -27px; left: 16px; right: auto; transform: rotate(160deg); }
+.site-shell.is-school .school-dialog-delete::after { right: 35px; transform: rotate(-12deg); }
+.site-shell.is-school .school-dialog-inner::-webkit-scrollbar,
+.site-shell.is-school .study-layout::-webkit-scrollbar { width: 9px; }
+.site-shell.is-school .school-dialog-inner::-webkit-scrollbar-track,
+.site-shell.is-school .study-layout::-webkit-scrollbar-track {
+  background: repeating-linear-gradient(0deg, #dce5eb 0 5px, #a4b4c2 5px 7px);
+}
+.site-shell.is-school .school-dialog-inner::-webkit-scrollbar-thumb,
+.site-shell.is-school .study-layout::-webkit-scrollbar-thumb { background: #7089a3; border-radius: 8px; }
+
+/* A clearer, centered clone preview. */
+.is-school .import-preview {
+  justify-items: center; text-align: center; padding: 18px 12px; gap: 8px;
+  border-radius: 12px; background: #eaf2f8;
+}
+.is-school .preview-icon {
+  width: 38px; height: 38px; display: grid; place-items: center;
+  border: 1px solid #a5bbce; border-radius: 10px; color: #365778; background: #dbeaf4;
+}
+.is-school .import-preview strong { color: #263d59; font-size: 18px; }
+.is-school .preview-count { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: #52677c; }
+.is-school .import-preview button { justify-self: center; }
+.site-shell.is-school .add-deck-tile span { width: 64px; height: 64px; }
+.site-shell.is-school .add-deck-tile span svg { width: 36px; height: 36px; }
+.site-shell.is-school:lang(ja) .school-heading h1 {
+  font-family: "Yomogi", "Klee One", sans-serif;
+  font-weight: 400; letter-spacing: .045em; text-shadow: 0 1px 0 #d7e2ee;
+}
+@media (max-width: 600px) {
+  .site-shell.is-school .school-dialog::after, .site-shell.is-school .study-dialog::after {
+    width: 23px; height: 42px;
+  }
+  .site-shell.is-school .study-focus::after { top: 0; right: 12px; }
+  .site-shell.is-school .study-focus .study-layout { max-height: calc(100dvh - 16px); }
+}
+
+/* Eraser sleeve width and position can be adjusted here. */
+.site-shell.is-school .language-menu::before { width: 55%; left: 22.5%; }
+.site-shell.is-school .school-dialog-performance::after {
+  top: -34px; bottom: auto; left: 50%; right: auto;
+  transform: translateX(-50%) rotate(-55deg);
+}
+/* Avoid a dotted outline underneath the independently scrolling content. */
+.site-shell.is-school .school-dialog-inner::before,
+.site-shell.is-school .study-layout::before { content: none; }
+
+@media (max-width: 760px) {
+  .site-shell.is-school .deck-face-label { top: 29%; height: 39%; }
+  .site-shell.is-school .deck-face-label small { font-size: clamp(8px, 2vw, 9px); }
+  .site-shell.is-school .deck-face-label strong { max-height: 100%; }
+  .site-shell.is-school .deck-action-text { display: none; }
+  .site-shell.is-school .deck-actions { gap: 4px; }
+  .site-shell.is-school .deck-actions button {
+    min-width: 36px; min-height: 36px; padding: 6px;
+  }
+}
+/* Round the track underneath the thumb, and remove native arrow buttons. */
+.site-shell.is-school .school-dialog-inner::-webkit-scrollbar-track,
+.site-shell.is-school .study-layout::-webkit-scrollbar-track {
+  border-radius: 12px; background: #dce5eb;
+  box-shadow: inset 0 0 0 1px #a4b4c2;
+}
+.site-shell.is-school .school-dialog-inner::-webkit-scrollbar-button,
+.site-shell.is-school .study-layout::-webkit-scrollbar-button {
+  display: none; width: 0; height: 0;
+}
+.site-shell.is-school .school-dialog-inner::-webkit-scrollbar-thumb,
+.site-shell.is-school .study-layout::-webkit-scrollbar-thumb {
+  border: 2px solid #dce5eb; border-radius: 12px;
+}
+@supports selector(::-webkit-scrollbar) {
+  .site-shell.is-school .school-dialog-inner, .site-shell.is-school .study-layout {
+    scrollbar-width: auto; scrollbar-color: auto;
+  }
+  .site-shell.is-school .school-dialog-inner::-webkit-scrollbar,
+  .site-shell.is-school .study-layout::-webkit-scrollbar { width: 9px; }
+}
+@media (max-width: 760px) {
+  .site-shell.is-school .deck-face-label {
+    position: absolute; top: 29%; left: 29%; right: 16%; height: 33%;
+    padding: 0; transform: rotate(-6deg); color: #233550;
+  }
+  .site-shell.is-school .deck-face-label strong {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; overflow-wrap: anywhere; max-height: 100%;
+    font: 400 clamp(12px, 3.5vw, 18px)/1.05 var(--case-pencil);
+  }
+  .site-shell.is-school .long-title .deck-face-label strong { font-size: clamp(10px, 3vw, 15px); }
+  .site-shell.is-school .deck-actions {
+    display: flex; justify-content: center; flex-wrap: nowrap; gap: 3px; padding: 3px 0 7px;
+  }
+  .site-shell.is-school .deck-actions button {
+    width: 26px; height: 26px; min-width: 0; min-height: 0; padding: 4px;
+    box-shadow: 0 1px 0 #748da4;
+  }
+  .site-shell.is-school .deck-actions button svg { width: 14px; height: 14px; }
+}
+.site-shell.is-school .deck-face-label strong {
+  overflow: visible; display: block; line-height: 1.3;
+  padding-bottom: .15em;
+}
+.site-shell.is-school .deck-face-label small {
+  background: transparent; border: 0; box-shadow: none;
+}
+
+/* Removal label sewn into the case lining. */
+.site-shell.is-school .school-dialog-delete .school-danger {
+  background: #a84f55; color: #fff9f5;
+  border: 1px dashed #f0b9b5; border-radius: 5px;
+  padding: 11px 18px;
+  box-shadow: 0 3px 0 #78383f, 0 5px 8px #442c3440;
+}
+.site-shell.is-school .school-dialog-delete .school-danger:hover {
+  background: #913f48; box-shadow: 0 3px 0 #683039, 0 5px 8px #442c3440;
+}
+.site-shell.is-school .school-dialog-delete .school-danger:disabled { opacity: .55; }
