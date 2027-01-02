@@ -4,7 +4,7 @@ import type { Language } from "../../i18n/translations";
 
 export const defaultSettings: StudySettings = {
   mix: "random", hardBase: "smart", voice: false,
-  controls: "buttons", first: "front", mascot: "none",
+  controls: "buttons", first: "front", mascot: "none", layout: "vertical",
 };
 
 export function faceOptions(options?: FaceOptions): FaceOptions {

@@ -1,8 +1,8 @@
 import { useLayoutEffect, useId, useRef, useState } from "react";
 import { languages, type Language } from "../i18n/translations";
 
-export default function LanguagePicker({ value, label, onChange }: {
-  value: Language; label: string; onChange: (value: Language) => void;
+export default function LanguagePicker({ value, label, onChange, caseStyle = false }: {
+  value: Language; label: string; onChange: (value: Language) => void; caseStyle?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -63,9 +63,9 @@ export default function LanguagePicker({ value, label, onChange }: {
     <button ref={trigger} type="button" className="language-picker" aria-label={label + ": " + languages[value]}
       aria-haspopup="listbox" aria-expanded={open} aria-controls={open ? id : undefined}
       onClick={() => setOpen(current => !current)}>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+      {!caseStyle && <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
         <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/>
-      </svg>
+      </svg>}
       <span>{languages[value]}</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <path d="m6 9 6 6 6-6"/>

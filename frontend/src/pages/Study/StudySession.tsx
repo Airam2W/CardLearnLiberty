@@ -1,13 +1,18 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import type { Language } from "../../i18n/translations";
 import type { Card, SessionSummary, SetItem, StudySettings } from "../../services/schoolCaseApi";
-import { schoolCopy } from "../SchoolCase/schoolCopy";
 import { studyCopy } from "./studyCopy";
 import { defaultSettings, studyOrder } from "./studyData";
 import { CardFace } from "./CardFace";
 import { readFace } from "./studyData";
 import { SessionResults } from "./SessionResults";
+import { StudyIcon } from "./StudyIcon";
+import { readStudyLayout, rememberStudyLayout } from "./studyLayoutPreference";
 import "./Study.css";
+
+function rotatedStudyView() {
+  return window.matchMedia("(max-width: 760px) and (orientation: portrait)").matches;
+}
 
 export type StudyUpdate = {
   index?: number; settings?: StudySettings; result?: { cardId: string; remembered: boolean };
@@ -30,10 +35,12 @@ export default function StudySession({ item, language, failure, onState, onClose
   onState: (update: StudyUpdate) => Promise<boolean>; onClose: () => void;
 }) {
   const t = studyCopy[language];
-  const s = schoolCopy[language];
   const dialog = useRef<HTMLDialogElement>(null);
   const cardButton = useRef<HTMLButtonElement>(null);
-  const [settings, setSettings] = useState<StudySettings>({ ...defaultSettings, ...item.studySettings });
+  const [settings, setSettings] = useState<StudySettings>(() => ({
+    ...defaultSettings, ...item.studySettings,
+    layout: readStudyLayout(item.id, item.studySettings?.layout),
+  }));
   const [order, setOrder] = useState<Card[] | null>(null);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -45,6 +52,7 @@ export default function StudySession({ item, language, failure, onState, onClose
   const repeats = useRef(new Map<string, number>());
   const drag = useRef<number | null>(null);
   const suppressClick = useRef(false);
+  const layoutSave = useRef<Promise<boolean>>(Promise.resolve(true));
   const card = order?.[index];
   const side = flipped ? (settings.first === "front" ? "back" : "front") : settings.first;
   const reverseSide = settings.first === "front" ? "back" : "front";
@@ -107,7 +115,10 @@ export default function StudySession({ item, language, failure, onState, onClose
     function keydown(event: KeyboardEvent) {
       const target = event.target as HTMLElement;
       if (!card || event.repeat || busyRef.current || /INPUT|TEXTAREA|SELECT/.test(target.tagName)) return;
-      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      if (settings.layout === "horizontal" && rotatedStudyView() &&
+        (event.key === "ArrowUp" || event.key === "ArrowDown")) {
+        event.preventDefault(); void answer(event.key === "ArrowDown");
+      } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault(); void answer(event.key === "ArrowRight");
       } else if (event.code === "Space" && (target.tagName !== "BUTTON" || target.classList.contains("study-card"))) {
         event.preventDefault(); setFlipped(value => !value);
@@ -120,16 +131,18 @@ export default function StudySession({ item, language, failure, onState, onClose
   function pointerDown(event: PointerEvent<HTMLButtonElement>) {
     suppressClick.current = false;
     if (settings.controls !== "swipe" || busy || event.button !== 0) return;
-    drag.current = event.clientX;
+    drag.current = settings.layout === "horizontal" && rotatedStudyView() ? event.clientY : event.clientX;
     event.currentTarget.setPointerCapture(event.pointerId);
   }
   function pointerMove(event: PointerEvent<HTMLButtonElement>) {
     if (drag.current === null) return;
-    setOffset(event.clientX - drag.current);
+    const coordinate = settings.layout === "horizontal" && rotatedStudyView() ? event.clientY : event.clientX;
+    setOffset(coordinate - drag.current);
   }
   function pointerUp(event: PointerEvent<HTMLButtonElement>) {
     if (drag.current === null) return;
-    const distance = event.clientX - drag.current;
+    const coordinate = settings.layout === "horizontal" && rotatedStudyView() ? event.clientY : event.clientX;
+    const distance = coordinate - drag.current;
     drag.current = null; setOffset(0);
     if (Math.abs(distance) > 12) suppressClick.current = true;
     if (Math.abs(distance) >= 70) void answer(distance > 0);
@@ -137,12 +150,18 @@ export default function StudySession({ item, language, failure, onState, onClose
   function patch(values: Partial<StudySettings>) { setSettings(current => ({ ...current, ...values })); }
   const choice = <T extends string>(values: readonly T[], labels: Record<T, string>) => values.map(value => ({ value, label: labels[value] }));
 
-  return <dialog ref={dialog} className={`study-dialog ${order ? "study-focus" : ""}`} aria-label={item.name}
+  return <dialog ref={dialog} className={`study-dialog ${card ? "study-focus study-active" : ""} ${order && !card ? "study-results-dialog" : ""} ${settings.layout === "horizontal" ? "study-horizontal" : ""}`} aria-label={item.name}
     onCancel={event => event.preventDefault()}>
     <div className="study-layout">
       <header className="study-header">
-        <div><small>{item.name}</small><h2>{order && !card ? t.results : order ? s.study : t.settings}</h2></div>
-        <button className="study-close" aria-label={t.exit} onClick={onClose}>×</button>
+        {card && order ? <div className="active-progress">
+          <span className="progress-count">{index + 1}/{order.length}</span>
+          <progress aria-label={t.cardsLabel} value={index + 1} max={order.length}/>
+        </div> : <div><small>{item.name}</small><h2>{order ? t.results : t.settings}</h2></div>}
+        <button className="study-close" aria-label={t.exit} onClick={async () => {
+          await layoutSave.current;
+          onClose();
+        }}>×</button>
       </header>
       {failure && <p className="editor-error" role="alert">{failure}</p>}
       {!order ? <div className="study-settings">
@@ -158,6 +177,17 @@ export default function StudySession({ item, language, failure, onState, onClose
           onChange={controls => patch({ controls })}/>
         <Choices label={t.first} value={settings.first} choices={choice(["front", "back"] as const, { front: t.front, back: t.back })}
           onChange={first => patch({ first })}/>
+        <div className="mobile-study-layout">
+          <Choices label={t.layout} value={settings.layout || "vertical"}
+            choices={choice(["vertical", "horizontal"] as const, { vertical: t.vertical, horizontal: t.horizontal })}
+            onChange={layout => {
+              const next = { ...settings, layout };
+              setSettings(next);
+              rememberStudyLayout(item.id, layout);
+              layoutSave.current = onState({ settings: next });
+            }}/>
+          <p className="mix-help">{t.layoutHelp}</p>
+        </div>
         <label className="mascot-select">{t.mascot}<select value={settings.mascot} onChange={() => {}}><option value="none">{t.none}</option></select></label>
         <button className="school-primary study-start" disabled={busy} onClick={() => void start()}>{t.start}</button>
       </div> : !card ? <SessionResults language={language} learned={Object.values(ratings).filter(Boolean).length}
@@ -168,10 +198,9 @@ export default function StudySession({ item, language, failure, onState, onClose
           const missed = item.cards.filter(entry => entry.id && ratings[entry.id] === false);
           void start(missed.length ? missed : item.cards);
         }}/> : <>
-        <div className="study-progress"><span>{index + 1} / {order.length}</span><progress value={index + 1} max={order.length}/></div>
         <div className="study-stage">
           <div className={`drag-label ${offset < 0 ? "drag-practice" : "drag-learned"}`} style={{ opacity: Math.min(1, Math.abs(offset) / 100) }} aria-hidden="true">
-            {offset < 0 ? t.practice : t.learned}
+            <StudyIcon name={offset < 0 ? "practice" : "learned"}/> {offset < 0 ? t.practice : t.learned}
           </div>
           <button ref={cardButton} className={`study-card ${flipped ? "turned" : ""} ${settings.controls === "swipe" ? "swipe-enabled" : ""}`}
             style={{ transform: offset ? `translateX(${offset}px) rotate(${offset / 24}deg)` : undefined }}
@@ -184,17 +213,17 @@ export default function StudySession({ item, language, failure, onState, onClose
             }} aria-label={`${t.flip} · ${card[side] || t.imageAlt}`}>
             <span className="flip-inner">
               <span className="flip-face flip-front" aria-hidden={flipped}>
-                <small>{t[settings.first]}</small><CardFace card={card} side={settings.first} imageAlt={t.imageAlt}/><span>{t.flip}</span>
+                <small><StudyIcon name={settings.first}/> {t[settings.first]}</small><CardFace card={card} side={settings.first} imageAlt={t.imageAlt}/><span><StudyIcon name="flip"/> {t.flip}</span>
               </span>
               <span className="flip-face flip-back" aria-hidden={!flipped}>
-                <small>{t[reverseSide]}</small><CardFace card={card} side={reverseSide} imageAlt={t.imageAlt}/><span>{t.flip}</span>
+                <small><StudyIcon name={reverseSide}/> {t[reverseSide]}</small><CardFace card={card} side={reverseSide} imageAlt={t.imageAlt}/><span><StudyIcon name="flip"/> {t.flip}</span>
               </span>
             </span>
           </button>
         </div>
         {settings.controls === "buttons" && <div className="study-responses">
-          <button className="response-practice" disabled={busy} onClick={() => void answer(false)}>← {t.practice}</button>
-          <button className="response-learned" disabled={busy} onClick={() => void answer(true)}>{t.learned} →</button>
+          <button className="response-practice" disabled={busy} onClick={() => void answer(false)}><StudyIcon name="practice"/> {t.practice}</button>
+          <button className="response-learned" disabled={busy} onClick={() => void answer(true)}>{t.learned} <StudyIcon name="learned"/></button>
         </div>}
         <p className="keyboard-hint">{t.hint}</p>
       </>}

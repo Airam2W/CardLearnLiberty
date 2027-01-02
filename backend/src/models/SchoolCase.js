@@ -39,6 +39,7 @@ const studySettingsSchema = new mongoose.Schema({
   hardBase: { type: String, enum: ['random', 'smart'], default: 'smart' },
   voice: { type: Boolean, default: false },
   controls: { type: String, enum: ['swipe', 'buttons'], default: 'buttons' },
+  layout: { type: String, enum: ['vertical', 'horizontal'], default: 'vertical' },
   first: { type: String, enum: ['front', 'back'], default: 'front' },
   mascot: { type: String, enum: ['none'], default: 'none' },
 }, { _id: false });

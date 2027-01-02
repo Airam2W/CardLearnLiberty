@@ -993,13 +993,9 @@ html::-webkit-scrollbar-thumb:hover,
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .writing-ready [data-writing] {
-    clip-path: inset(-3px 100% -12px -3px);
-  }
-
-  .writing-ready.writing-visible [data-writing] {
+  .site-shell.is-home [data-writing].writing-visible {
     animation: chalk-write 1.15s steps(26, end) both;
-    animation-delay: calc(var(--group-delay, 0ms) + var(--write-order, 0) * 1.15s);
+    animation-delay: var(--write-delay, 0ms);
   }
 
   .site-shell.is-home .school-heading h1 {

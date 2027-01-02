@@ -5,6 +5,8 @@ import type { Language } from "../../i18n/translations";
 import * as api from "../../services/schoolCaseApi";
 import type { SetItem, SharedSet } from "../../services/schoolCaseApi";
 import { schoolToolsCopy } from "./schoolToolsCopy";
+import { schoolCopy } from "./schoolCopy";
+import DeckVisual from "./DeckVisual";
 import "./SchoolTools.css";
 import { parseId, shareUrl } from "./sharingUtils";
 
@@ -76,8 +78,8 @@ function decodeImage(source: CanvasImageSource, width: number, height: number) {
   return jsQR(pixels.data, pixels.width, pixels.height)?.data || null;
 }
 
-export function ImportPanel({ language, initialId, remaining, saving, failure, onClone }: {
-  language: Language; initialId?: string; remaining: number; saving: boolean; failure: string;
+export function ImportPanel({ language, initialId, remaining, cardLimit, saving, failure, onClone }: {
+  language: Language; initialId?: string; remaining: number; cardLimit: number; saving: boolean; failure: string;
   onClone: (id: string) => void;
 }) {
   const t = schoolToolsCopy[language];
@@ -180,11 +182,9 @@ export function ImportPanel({ language, initialId, remaining, saving, failure, o
     {camera && <video className="qr-video" ref={video} muted playsInline />}
     {error && <p className="editor-error" role="alert">{error}</p>}
     {preview && <div className="import-preview">
-      <div className="preview-icon"><ToolIcon name="cards"/></div>
-      <strong>{preview.set.name}</strong>
-      <span className="preview-count"><ToolIcon name="cards"/> {preview.set.cards.length} {t.card}</span>
-      {preview.set.cards.length > remaining && <p role="alert" className="editor-error">{t.limit}</p>}
-      <button className="school-primary" disabled={saving || preview.set.cards.length > remaining}
+      <DeckVisual name={preview.set.name} color={preview.set.color} count={preview.set.cards.length} countLabel={schoolCopy[language].cards} />
+      {(remaining < 1 || preview.set.cards.length > cardLimit) && <p role="alert" className="editor-error">{t.limit}</p>}
+      <button className="school-primary" disabled={saving || remaining < 1 || preview.set.cards.length > cardLimit}
         onClick={() => onClone(preview.id)}><ToolIcon name="copy"/> {t.clone}</button>
     </div>}
     {failure && <p role="alert" className="editor-error">{failure}</p>}

@@ -22,6 +22,8 @@ const en = {
     forgotten: "Shows unseen cards first, then those not reviewed for the longest time.",
   },
   cardsLabel: "cards",
+  layout: "Phone layout", vertical: "Portrait", horizontal: "Landscape",
+  layoutHelp: "Landscape turns the study view sideways when your phone is upright.",
 };
 export const studyCopy = {
   en,
@@ -47,6 +49,8 @@ export const studyCopy = {
       forgotten: "Muestra primero las nunca vistas y luego las que llevan más tiempo sin repaso.",
     },
     cardsLabel: "tarjetas",
+    layout: "Orientación del celular", vertical: "Vertical", horizontal: "Horizontal",
+    layoutHelp: "Horizontal gira la vista de estudio si sostienes el celular en vertical.",
   },
   ko: {
     settings: "학습 설정", mix: "카드 순서", random: "무작위", smart: "스마트", hard: "고난도",
@@ -70,6 +74,8 @@ export const studyCopy = {
       forgotten: "처음 보는 카드와 가장 오래 복습하지 않은 카드를 먼저 보여 줘요.",
     },
     cardsLabel: "장",
+    layout: "휴대폰 화면 방향", vertical: "세로", horizontal: "가로",
+    layoutHelp: "휴대폰을 세로로 들면 가로 학습 화면이 회전해요.",
   },
   ja: {
     settings: "学習設定", mix: "カードの順序", random: "ランダム", smart: "スマート", hard: "ハード",
@@ -93,5 +99,7 @@ export const studyCopy = {
       forgotten: "未確認のカードを先に、その後は復習から時間が経った順に表示します。",
     },
     cardsLabel: "枚",
+    layout: "スマホの表示方向", vertical: "縦", horizontal: "横",
+    layoutHelp: "スマホを縦に持っているとき、横表示では学習画面が回転します。",
   },
 } satisfies Record<Language, typeof en>;

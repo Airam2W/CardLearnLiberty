@@ -376,6 +376,7 @@ html:has(.is-school)::-webkit-scrollbar-thumb {
     overflow: hidden; overflow-wrap: anywhere; max-height: 100%;
     font: 400 clamp(12px, 3.5vw, 18px)/1.05 var(--case-pencil);
   }
+  
   .site-shell.is-school .long-title .deck-face-label strong { font-size: clamp(10px, 3vw, 15px); }
   .site-shell.is-school .deck-actions {
     display: flex; justify-content: center; flex-wrap: nowrap; gap: 3px; padding: 3px 0 7px;
@@ -405,3 +406,465 @@ html:has(.is-school)::-webkit-scrollbar-thumb {
   background: #913f48; box-shadow: 0 3px 0 #683039, 0 5px 8px #442c3440;
 }
 .site-shell.is-school .school-dialog-delete .school-danger:disabled { opacity: .55; }
+
+/* White card stock for the case dialogs and study cards. */
+.site-shell.is-school .school-dialog, .site-shell.is-school .study-dialog {
+  border: 5px solid #a8b4b9;
+  background: linear-gradient(#fafaf5, #fafaf5) padding-box;
+  border-radius: 14px;
+  box-shadow: 0 3px 0 #9ba9af, 0 7px 0 #c6ced0, 0 16px 35px #14233a66;
+  color: #26384e;
+  font-family: var(--case-pencil);
+}
+.site-shell.is-school .study-focus {
+  background: #fafaf5;
+  color: #26384e;
+}
+.site-shell.is-school .study-focus .study-header h2,
+.site-shell.is-school .study-focus .study-header small,
+.site-shell.is-school .study-focus .study-progress,
+.site-shell.is-school .study-focus .keyboard-hint { color: #344962; }
+.site-shell.is-school .school-dialog::after, .site-shell.is-school .study-dialog::after {
+  width: 39px; height: 55px; background: url("../assets/card-ring.svg") center / contain no-repeat;
+  filter: drop-shadow(1px 2px 2px #25374b55);
+  top: -26px; right: 42px; bottom: auto; left: auto; transform: rotate(55deg);
+}
+.site-shell.is-school .school-dialog-share::after { left: 15px; right: auto; transform: rotate(-55deg); }
+.site-shell.is-school .school-dialog-import::after { top: -27px; right: 18px; bottom: auto; transform: rotate(45deg); }
+.site-shell.is-school .school-dialog-performance::after { top: auto; bottom: -24px; left: 18px; right: auto; transform: rotate(130deg); }
+.site-shell.is-school .school-dialog-delete::after { right: 18px; transform: rotate(35deg); }
+.site-shell.is-school .study-focus::after { top: -25px; right: 24px; transform: rotate(45deg); }
+.site-shell.is-school .school-dialog h2, .site-shell.is-school .study-header h2 {
+  font-family: var(--case-pencil); font-weight: 400; font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.3; color: #263d59; animation: none;
+}
+.site-shell.is-school .school-dialog button.school-primary,
+.site-shell.is-school .school-dialog button.school-outline,
+.site-shell.is-school .study-dialog button.school-primary,
+.site-shell.is-school .study-dialog button.school-outline,
+.site-shell.is-school .school-dialog .school-danger,
+.site-shell.is-school .study-dialog .study-responses button,
+.site-shell.is-school .study-dialog .study-choice label {
+  background: #fff; color: #365778; border: 1.5px solid #7396b4; border-radius: 5px 7px 5px 6px;
+  box-shadow: 1px 2px 0 #b8c8d5; font-family: var(--case-pencil); font-weight: 400;
+}
+.site-shell.is-school .school-dialog .school-danger,
+.site-shell.is-school .school-dialog .school-danger:hover {
+  background: #fff; color: #943e46; border: 1.5px solid #b56b70;
+  box-shadow: 1px 2px 0 #d4b5b7;
+}
+.site-shell.is-school .school-dialog button.school-primary:hover,
+.site-shell.is-school .school-dialog button.school-outline:hover,
+.site-shell.is-school .study-dialog button.school-primary:hover,
+.site-shell.is-school .study-dialog button.school-outline:hover { background: #f0f5f8; }
+.site-shell.is-school .study-dialog .study-choice label.selected { background: #e4eef5; }
+.site-shell.is-school .study-dialog .study-responses .response-practice { color: #943e46; border-color: #b56b70; }
+.site-shell.is-school .study-dialog .flip-face {
+  background: #fafaf5; border: 1px solid #adb9bf;
+  box-shadow: 0 3px 0 #aebbc1, 0 6px 0 #d2d9da, 0 8px 10px #172a4340;
+}
+.site-shell.is-school .study-dialog .session-results .result-score {
+  background: #fafaf5; border: 1px solid #adb9bf; box-shadow: 1px 3px 0 #c2ccd0;
+}
+
+/* The language name sits directly on the green eraser sleeve. */
+.site-shell.is-school .language-menu::before {
+  left: 14%; width: 72%; border-radius: 2px;
+}
+.site-shell.is-school .language-menu .language-picker {
+  color: #203d2b; padding: 7px 12px; gap: 5px;
+}
+.site-shell.is-school .school-dialog-import::after {
+  top: -25px; bottom: auto; right: 18px; left: auto; transform: rotate(45deg);
+}
+.site-shell.is-school .school-dialog .school-danger:hover {
+  background: #fff5f4;
+}
+@media (max-width: 600px) {
+  .site-shell.is-school .school-dialog::after, .site-shell.is-school .study-dialog::after {
+    width: 25px; height: 36px;
+  }
+  .site-shell.is-school .study-focus::after { top: 0; right: 8px; }
+}
+
+/* Slightly longer eraser, with the selected language on its sleeve. */
+.site-shell.is-school .language-menu { min-width: 132px; }
+.site-shell.is-school .language-menu .language-picker {
+  width: 100%; justify-content: center; padding-inline: 16px;
+}
+
+/* Metal rings sit at the upper left of the card-style dialogs. */
+.site-shell.is-school .school-dialog::after,
+.site-shell.is-school .study-dialog::after,
+.site-shell.is-school .study-focus::after {
+  top: -4px; left: -36px; right: auto; bottom: auto;
+  transform: rotate(30deg);
+}
+
+/* Import retains the original fabric case treatment. */
+.site-shell.is-school .school-dialog-import {
+  border: 8px solid transparent;
+  background: linear-gradient(#faf9f2, #faf9f2) padding-box,
+    repeating-linear-gradient(45deg, #526d8f 0 2px, #344f74 2px 4px, #7189a5 4px 5px) border-box;
+  border-radius: 19px; box-shadow: 0 0 0 2px #263c5b, 0 16px 45px #14233a66;
+  font-family: system-ui, "Malgun Gothic", sans-serif;
+}
+.site-shell.is-school .school-dialog-import::after {
+  top: -25px; right: 18px; left: auto; bottom: auto;
+  background-image: url("../assets/zipper-pull.svg"); transform: rotate(45deg);
+  width: 31px; height: 57px;
+}
+.site-shell.is-school .school-dialog-import h2,
+.site-shell.is-school .school-dialog-import button {
+  font-family: system-ui, "Malgun Gothic", sans-serif;
+}
+.site-shell.is-school .school-dialog-import button.school-outline,
+.site-shell.is-school .school-dialog-import button.school-primary {
+  background: #dce8f0; color: #253c5a; border: 1px solid #8da6b9;
+  box-shadow: 0 2px 0 #748da4, 0 3px 5px #14243a40; font-weight: 700;
+}
+
+/* Ink-colored scrollbar on the white card surfaces. */
+.site-shell.is-school .school-dialog:not(.school-dialog-import) .school-dialog-inner,
+.site-shell.is-school .study-dialog .study-layout {
+  scrollbar-color: #333 #e7e7e2; scrollbar-width: thin;
+}
+.site-shell.is-school .school-dialog:not(.school-dialog-import) .school-dialog-inner::-webkit-scrollbar-track,
+.site-shell.is-school .study-dialog .study-layout::-webkit-scrollbar-track {
+  background: #e7e7e2; box-shadow: none; border-radius: 12px;
+}
+.site-shell.is-school .school-dialog:not(.school-dialog-import) .school-dialog-inner::-webkit-scrollbar-thumb,
+.site-shell.is-school .study-dialog .study-layout::-webkit-scrollbar-thumb {
+  background: #333; border: 2px solid #e7e7e2; border-radius: 12px;
+}
+@supports selector(::-webkit-scrollbar) {
+  .site-shell.is-school .school-dialog:not(.school-dialog-import) .school-dialog-inner,
+  .site-shell.is-school .study-dialog .study-layout { scrollbar-width: auto; scrollbar-color: auto; }
+}
+@media (max-width: 600px) {
+  .site-shell.is-school .school-dialog::after,
+  .site-shell.is-school .study-dialog::after,
+  .site-shell.is-school .study-focus::after { top: -4px; left: -22px; right: auto; }
+  .site-shell.is-school .school-dialog-import::after { left: auto; right: 12px; width: 23px; height: 42px; }
+}
+
+/* Study settings and results keep a comfortable reading rhythm. */
+.site-shell.is-school .study-dialog:not(.study-active) .study-layout {
+  padding: clamp(22px, 4vw, 38px); display: grid; gap: 18px;
+}
+.site-shell.is-school .study-header { padding-bottom: 16px; gap: 18px; }
+.site-shell.is-school .study-settings { gap: 20px; padding-top: 4px; }
+.site-shell.is-school .study-choice > div { gap: 9px; }
+.site-shell.is-school .study-choice label { min-height: 42px; padding: 8px 13px; }
+.site-shell.is-school .study-settings .mix-help { margin: -12px 0 0; }
+.site-shell.is-school .study-start { margin-top: 4px; }
+.site-shell.is-school .session-results { padding: 6px 0; gap: 20px; }
+.site-shell.is-school .result-actions { gap: 10px; }
+.mobile-study-layout { display: none; }
+
+@media (max-width: 760px), (pointer: coarse) and (max-height: 600px) {
+  .mobile-study-layout { display: grid; gap: 12px; }
+}
+
+/* The active session occupies the screen, with no surrounding case decorations. */
+.site-shell.is-school .study-dialog.study-active {
+  position: fixed; inset: 0; margin: 0; width: 100vw; max-width: none;
+  height: 100dvh; max-height: none; border: 0; border-radius: 0;
+  background: #f2f3f1; color: #18212a; box-shadow: none; overflow: hidden;
+  font-family: system-ui, "Noto Sans KR", "Noto Sans JP", "Malgun Gothic", sans-serif;
+}
+.site-shell.is-school .study-active::after,
+.site-shell.is-school .study-active .study-layout::before { content: none; }
+.site-shell.is-school .study-active .study-layout {
+  width: min(100%, 1040px); height: 100%; max-height: none; margin: auto;
+  padding: clamp(16px, 3vw, 38px); overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; gap: clamp(10px, 2vh, 20px); box-shadow: none;
+}
+.site-shell.is-school .study-active .study-header {
+  border-color: #c8cdd0; padding-bottom: 10px; flex: none;
+}
+.site-shell.is-school .study-active .study-header h2 {
+  font: 650 clamp(18px, 2.5vw, 28px)/1.3 system-ui, "Malgun Gothic", sans-serif;
+  color: #26323d;
+}
+.site-shell.is-school .study-active .study-close { background: white; color: #26323d; }
+.site-shell.is-school .study-active .study-progress { margin: 0; color: #465564; }
+.site-shell.is-school .study-active .study-stage {
+  flex: 1; min-height: 160px; padding: 0; margin: 0; display: flex; flex-direction: column;
+}
+.site-shell.is-school .study-active .study-card {
+  flex: 1; min-height: 0; width: 100%; color: #18212a;
+}
+.site-shell.is-school .study-active .flip-inner { min-height: 100%; height: 100%; }
+.site-shell.is-school .study-active .flip-face {
+  min-height: 0; justify-content: center; position: relative; padding: clamp(22px, 4vw, 52px);
+  background: #fff; border: 1px solid #c7cdd1; border-radius: 14px;
+  box-shadow: 0 2px 0 #c4cbd0; gap: 14px;
+}
+.site-shell.is-school .study-active .flip-face > small {
+  position: absolute; top: 14px; left: 18px; color: #52606c;
+}
+.site-shell.is-school .study-active .flip-face > span:last-child {
+  position: absolute; bottom: 13px; color: #52606c;
+}
+.site-shell.is-school .study-active .card-face-text {
+  font-family: system-ui, "Noto Sans KR", "Noto Sans JP", "Malgun Gothic", sans-serif;
+  font-size: clamp(24px, 4vw, 48px); line-height: 1.5; letter-spacing: .005em;
+  overflow-wrap: anywhere; text-align: center; max-height: 100%; overflow-y: auto;
+}
+.site-shell.is-school .study-active .card-face-image {
+  max-height: min(55dvh, 460px); max-width: 100%; object-fit: contain;
+}
+.site-shell.is-school .study-active .study-responses { margin: 0; flex: none; }
+.site-shell.is-school .study-active .study-responses button {
+  font: 600 clamp(15px, 2vw, 19px)/1.3 system-ui, "Malgun Gothic", sans-serif;
+  padding: 12px 18px; min-height: 44px;
+}
+.site-shell.is-school .study-active .keyboard-hint { color: #52606c; margin: 0; }
+.site-shell.is-school .study-active .study-card.swipe-enabled { touch-action: none; }
+
+@media (max-width: 760px) {
+  .site-shell.is-school .study-active .study-layout {
+    padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+      max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    gap: 10px;
+  }
+  .site-shell.is-school .study-active .card-face-text { font-size: clamp(23px, 6vw, 36px); }
+  .site-shell.is-school .study-active .study-responses button { flex: 1; padding: 10px 6px; }
+  .site-shell.is-school .study-active .keyboard-hint { display: none; }
+  .site-shell.is-school .study-active .study-card.swipe-enabled .drag-label { pointer-events: none; }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .site-shell.is-school .study-active.study-horizontal .study-layout {
+    position: absolute; top: 50%; left: 50%; margin: 0;
+    width: 100dvh; height: 100vw; max-width: none;
+    transform: translate(-50%, -50%) rotate(90deg);
+    padding: 12px 18px;
+  }
+  .site-shell.is-school .study-active.study-horizontal .card-face-image { max-height: 48vw; }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .site-shell.is-school .study-active .study-layout { padding-block: 8px; gap: 6px; }
+  .site-shell.is-school .study-active .study-header { padding-bottom: 4px; }
+  .site-shell.is-school .study-active .study-stage { min-height: 90px; }
+  .site-shell.is-school .study-active .flip-face { padding: 18px; }
+  .site-shell.is-school .study-active .flip-face > small { top: 5px; left: 10px; }
+  .site-shell.is-school .study-active .flip-face > span:last-child { bottom: 4px; }
+  .site-shell.is-school .study-active .card-face-image { max-height: 44dvh; }
+  .site-shell.is-school .study-active .keyboard-hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-shell.is-school .study-active .flip-inner { transition: none; }
+}
+
+/* Give the active card all remaining space between the header and responses. */
+.site-shell.is-school .study-active .study-layout { min-height: 0; }
+.site-shell.is-school .study-active .study-stage {
+  flex: 1 1 0; min-height: 0; width: 100%;
+}
+.site-shell.is-school .study-active .study-card {
+  display: flex; flex-direction: column; flex: 1 1 0; min-height: 0;
+}
+.site-shell.is-school .study-active .flip-inner {
+  display: grid; flex: 1 1 0; min-height: 0; height: auto;
+}
+.site-shell.is-school .study-active .flip-face { min-height: 0; height: 100%; width: 100%; }
+.site-shell.is-school .study-active .study-header {
+  display: flex; justify-content: space-between; align-items: center; flex: none;
+}
+.site-shell.is-school .study-active .study-header > div { min-width: 0; overflow-wrap: anywhere; }
+.site-shell.is-school .study-active .study-close {
+  display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px;
+  position: relative; z-index: 2;
+}
+
+/* Results use the same compact dialog as settings. */
+.site-shell.is-school .study-results-dialog {
+  width: min(510px, calc(100% - 28px)); max-height: calc(100dvh - 28px);
+}
+.site-shell.is-school .study-results-dialog .study-layout {
+  height: auto; display: grid; gap: 18px; padding: clamp(22px, 4vw, 38px);
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .site-shell.is-school .study-active.study-horizontal .study-header {
+    width: 100%; min-height: 44px; gap: 10px;
+  }
+  .site-shell.is-school .study-active.study-horizontal .study-close { order: 2; }
+}
+
+/* Study feedback colors. */
+.site-shell.is-school .study-active .drag-practice,
+.site-shell.is-school .study-active .response-practice {
+  color: #D97706; background: #fff7ed; border-color: #D97706;
+}
+.site-shell.is-school .study-active .drag-learned,
+.site-shell.is-school .study-active .response-learned {
+  color: #059669; background: #ecfdf5; border-color: #059669;
+}
+
+/* Center the card within the available study area in either orientation. */
+.site-shell.is-school .study-active .study-layout { width: 100%; max-width: none; }
+.site-shell.is-school .study-active .study-stage {
+  display: grid; place-items: center; flex: 1 1 0; min-height: 0;
+}
+.site-shell.is-school .study-active .study-card {
+  width: 95%; height: 95%; flex: none; min-height: 0;
+}
+.site-shell.is-school .study-active .flip-inner { width: 100%; height: 100%; flex: 1 1 auto; }
+
+/* Compact progress and card-shaped response controls. */
+.site-shell.is-school .study-active .study-header { gap: 12px; }
+.site-shell.is-school .active-progress {
+  display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0;
+}
+.site-shell.is-school .progress-count {
+  flex: none; min-width: 7ch; white-space: nowrap; text-align: center;
+  font: 600 15px/1.3 system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #344962;
+}
+.site-shell.is-school .active-progress progress {
+  flex: 1; min-width: 16px; width: auto; height: 7px; accent-color: #70889e;
+}
+.study-icon { display: inline-block; flex: none; vertical-align: middle; }
+.site-shell.is-school .study-active .flip-face > small,
+.site-shell.is-school .study-active .flip-face > span:last-child {
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.site-shell.is-school .study-active .drag-label {
+  z-index: 9999; pointer-events: none; top: 12px; padding: 9px 15px;
+  border: 1px solid currentColor; border-radius: 5px 9px 5px 7px;
+  box-shadow: 0 3px 0 #adb8bf, 0 5px 8px #26384e33;
+}
+.site-shell.is-school .study-active .study-responses {
+  position: relative; z-index: 9999; gap: 14px; padding: 3px 2.5% 5px;
+}
+.site-shell.is-school .study-active .study-responses button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  background: #fff; border: 1.5px solid currentColor;
+  border-radius: 5px 10px 5px 7px; min-height: 46px;
+  box-shadow: 0 2px 0 #b7c1c8, 0 4px 0 #d8dfe1, 0 5px 7px #26384e26;
+}
+.site-shell.is-school .study-active .study-responses .response-practice {
+  color: #a45106; border-color: #D97706 !important;
+}
+.site-shell.is-school .study-active .study-responses .response-learned {
+  color: #047857; border-color: #059669 !important;
+}
+.site-shell.is-school .study-active .study-responses button:active {
+  transform: translateY(2px); box-shadow: 0 1px 0 #b7c1c8;
+}
+@media (max-width: 760px) {
+  .site-shell.is-school .study-active .study-responses { gap: 8px; padding-inline: 0; }
+  .site-shell.is-school .study-active .study-responses button { gap: 5px; }
+}
+
+/* Case capacity notices. */
+.site-shell.is-school .case-limit-notice {
+  display: flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%;
+  margin: 12px 0; padding: 10px 14px; border: 1px dashed #9fb6c9; border-radius: 7px;
+  background: #eaf2f8; color: #304a68; box-shadow: 0 2px 0 #829bb2;
+  font: 600 14px/1.4 system-ui, sans-serif;
+}
+.site-shell.is-school .case-limit-notice svg { flex: none; color: #456787; }
+.site-shell.is-school .case-limit-notice.compact { margin: 0; padding: 8px 10px; }
+.site-shell.is-school .school-dialog:not(.school-dialog-import) .school-dialog-inner,
+.site-shell.is-school .study-dialog .study-layout { scrollbar-color: #a8b4b9 #e7ebed; }
+.site-shell.is-school .school-dialog:not(.school-dialog-import) .school-dialog-inner::-webkit-scrollbar-track,
+.site-shell.is-school .study-dialog .study-layout::-webkit-scrollbar-track { background: #e7ebed; }
+.site-shell.is-school .school-dialog:not(.school-dialog-import) .school-dialog-inner::-webkit-scrollbar-thumb,
+.site-shell.is-school .study-dialog .study-layout::-webkit-scrollbar-thumb {
+  background: #a8b4b9; border-color: #e7ebed;
+}
+
+/* Slim, floating scrollbar in School Case. */
+html:has(.is-school), .site-shell.is-school .school-dialog-inner,
+.site-shell.is-school .study-layout {
+  scrollbar-width: thin; scrollbar-color: #a8b4b9 transparent;
+}
+@supports selector(::-webkit-scrollbar) {
+  html:has(.is-school), .site-shell.is-school .school-dialog-inner,
+  .site-shell.is-school .study-layout {
+    scrollbar-width: auto; scrollbar-color: auto;
+  }
+  html:has(.is-school)::-webkit-scrollbar,
+  .site-shell.is-school .school-dialog-inner::-webkit-scrollbar,
+  .site-shell.is-school .study-layout::-webkit-scrollbar {
+    width: 5px; height: 5px; background: transparent;
+  }
+  html:has(.is-school)::-webkit-scrollbar-track,
+  .site-shell.is-school .school-dialog-inner::-webkit-scrollbar-track,
+  .site-shell.is-school .study-layout::-webkit-scrollbar-track,
+  html:has(.is-school)::-webkit-scrollbar-corner {
+    background: transparent; border: 0; box-shadow: none;
+  }
+  html:has(.is-school)::-webkit-scrollbar-button,
+  .site-shell.is-school .school-dialog-inner::-webkit-scrollbar-button,
+  .site-shell.is-school .study-layout::-webkit-scrollbar-button {
+    display: none; width: 0; height: 0; background: transparent;
+  }
+  html:has(.is-school)::-webkit-scrollbar-thumb,
+  .site-shell.is-school .school-dialog-inner::-webkit-scrollbar-thumb,
+  .site-shell.is-school .study-layout::-webkit-scrollbar-thumb {
+    background: #a8b4b9; border: 0; border-radius: 20px; box-shadow: none;
+  }
+}
+
+/* Scroll containers inside the requested dialogs, including settings and results. */
+.site-shell.is-school .school-dialog:is(.school-dialog-performance, .school-dialog-edit, .school-dialog-share, .school-dialog-delete) .school-dialog-inner,
+.site-shell.is-school .study-dialog:not(.study-active) .study-layout,
+.site-shell.is-school .school-dialog-edit .rich-input {
+  scrollbar-width: thin; scrollbar-color: #858e91 transparent;
+}
+@supports selector(::-webkit-scrollbar) {
+  .site-shell.is-school .school-dialog:is(.school-dialog-performance, .school-dialog-edit, .school-dialog-share, .school-dialog-delete) .school-dialog-inner,
+  .site-shell.is-school .study-dialog:not(.study-active) .study-layout,
+  .site-shell.is-school .school-dialog-edit .rich-input {
+    scrollbar-width: auto !important; scrollbar-color: auto !important;
+  }
+  .site-shell.is-school .school-dialog:is(.school-dialog-performance, .school-dialog-edit, .school-dialog-share, .school-dialog-delete) .school-dialog-inner::-webkit-scrollbar,
+  .site-shell.is-school .study-dialog:not(.study-active) .study-layout::-webkit-scrollbar,
+  .site-shell.is-school .school-dialog-edit .rich-input::-webkit-scrollbar {
+    width: 5px; height: 5px; background: transparent;
+  }
+  .site-shell.is-school .school-dialog:is(.school-dialog-performance, .school-dialog-edit, .school-dialog-share, .school-dialog-delete) .school-dialog-inner::-webkit-scrollbar-track,
+  .site-shell.is-school .study-dialog:not(.study-active) .study-layout::-webkit-scrollbar-track,
+  .site-shell.is-school .school-dialog-edit .rich-input::-webkit-scrollbar-track,
+  .site-shell.is-school .school-dialog:is(.school-dialog-performance, .school-dialog-edit, .school-dialog-share, .school-dialog-delete) .school-dialog-inner::-webkit-scrollbar-corner,
+  .site-shell.is-school .study-dialog:not(.study-active) .study-layout::-webkit-scrollbar-corner {
+    background: transparent; border: 0; box-shadow: none;
+  }
+  .site-shell.is-school .school-dialog:is(.school-dialog-performance, .school-dialog-edit, .school-dialog-share, .school-dialog-delete) .school-dialog-inner::-webkit-scrollbar-button,
+  .site-shell.is-school .study-dialog:not(.study-active) .study-layout::-webkit-scrollbar-button,
+  .site-shell.is-school .school-dialog-edit .rich-input::-webkit-scrollbar-button {
+    display: none; width: 0; height: 0; background: transparent;
+  }
+  .site-shell.is-school .school-dialog:is(.school-dialog-performance, .school-dialog-edit, .school-dialog-share, .school-dialog-delete) .school-dialog-inner::-webkit-scrollbar-thumb,
+  .site-shell.is-school .study-dialog:not(.study-active) .study-layout::-webkit-scrollbar-thumb,
+  .site-shell.is-school .school-dialog-edit .rich-input::-webkit-scrollbar-thumb {
+    background: #858e91; border: 0; border-radius: 20px; box-shadow: none;
+  }
+}
+
+/* Keep the imported card readable at the larger preview size. */
+.site-shell.is-school .import-preview .deck-visual {
+  width: min(100%, 400px);
+}
+.site-shell.is-school .import-preview .deck-face-label {
+  top: 27%; height: 42%; gap: 8px;
+}
+.site-shell.is-school .import-preview .deck-face-label strong {
+  font-size: clamp(22px, 5.6vw, 36px); line-height: 1.15;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; overflow-wrap: anywhere; padding-bottom: .1em;
+}
+.site-shell.is-school .import-preview .deck-face-label small {
+  font-size: clamp(12px, 2.8vw, 16px); line-height: 1.2; margin: 0;
+}
+
+.site-shell.is-school .school-grid .deck-face-label small {
+  font-size: clamp(9px, .85vw, 11px);
+}
+@media (max-width: 760px) {
+  .site-shell.is-school .school-grid .deck-face-label small {
+    font-size: clamp(7px, 1.8vw, 8.5px);
+  }
+}

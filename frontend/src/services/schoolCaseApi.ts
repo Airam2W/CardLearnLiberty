@@ -8,7 +8,7 @@ export type FaceOptions = {
 };
 export type StudySettings = {
   mix: 'random' | 'smart' | 'hard' | 'sandwich' | 'weak' | 'forgotten'; hardBase: 'random' | 'smart'; voice: boolean;
-  controls: 'swipe' | 'buttons'; first: 'front' | 'back'; mascot: 'none';
+  controls: 'swipe' | 'buttons'; first: 'front' | 'back'; mascot: 'none'; layout?: 'vertical' | 'horizontal';
 };
 export type SessionSummary = { sessionId: string; learned: number; total: number; completedAt?: string };
 export type Card = {
@@ -17,7 +17,7 @@ export type Card = {
   reviews?: { at: string; remembered: boolean }[];
 };
 export type SetItem = { id: string; name: string; color: number; progress: number; cards: Card[]; studySettings?: StudySettings; sessionResults?: SessionSummary[] };
-export type SchoolCaseData = { sets: SetItem[]; cardCount: number; limit: number };
+export type SchoolCaseData = { sets: SetItem[]; cardCount: number; limit: number; cardsPerFlashcardLimit: number };
 
 const base = '/api/school-case';
 const setPath = (id: string) => `${base}/sets/${encodeURIComponent(id)}`;

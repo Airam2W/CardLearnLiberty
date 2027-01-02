@@ -23,6 +23,7 @@ import { trimFaceRuns } from "../Study/richTextUtils";
 import { speechLanguage } from "../Study/studyData";
 import { PerformancePanel } from "./PerformancePanel";
 import { SharePanel, ImportPanel } from "./SharingPanels";
+import DeckVisual from "./DeckVisual";
 import { clearShareParam } from "./sharingUtils";
 import { schoolToolsCopy } from "./schoolToolsCopy";
 
@@ -37,7 +38,7 @@ type Modal =
 function SmallIcon({
   name,
 }: {
-  name: "plus" | "edit" | "delete" | "close" | "flip" | "arrow" | "stats" | "share" | "import";
+  name: "plus" | "edit" | "delete" | "close" | "flip" | "arrow" | "stats" | "share" | "import" | "limit";
 }) {
   const paths = {
     plus: <path d="M12 5v14M5 12h14" />,
@@ -58,6 +59,7 @@ function SmallIcon({
     ),
     arrow: <path d="M4 12h15m-6-6 6 6-6 6" />,
     stats: <path d="M4 20h16M7 16v-5m5 5V5m5 11V8" />,
+    limit: <><rect x="6" y="4" width="14" height="13" rx="2"/><path d="M4 8v11a2 2 0 0 0 2 2h10M10 9h6m-6 4h4"/></>,
     share: <><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 11 6-4m-6 6 6 4"/></>,
     import: <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />,
   };
@@ -74,28 +76,6 @@ function SmallIcon({
       aria-hidden="true"
     >
       {paths[name]}
-    </svg>
-  );
-}
-
-function DeckArt({ color }: { color: number }) {
-  const accents = ["#a6cbe1", "#b9d7c3", "#e9b4b2", "#c6cdd7"];
-  return (
-    <svg className="deck-art" viewBox="0 0 240 140" aria-hidden="true">
-      <path d="M36 50 198 32 220 112 53 130Z" fill="#122c47" opacity=".32"/>
-      <path d="M35 48 201 29 216 111 51 128Z" fill={accents[color] || accents[0]} stroke="#718397"/>
-      <g stroke="#a9b1b4" strokeWidth="1">
-        <path d="M38 44 201 26 216 107 52 124Z" fill="#d6d9d7"/>
-        <path d="M39 41 201 23 214 103 51 121Z" fill="#e4e6e2"/>
-        <path d="M39 38 200 20 212 100 50 117Z" fill="#f0f1ec"/>
-        <path d="M40 35 199 17 210 96 49 114Z" fill="#fafaf5"/>
-      </g>
-      <path d="M189 18 199 17 201 29Z" fill="#e2e5df" stroke="#c4ccc6" strokeWidth=".7"/>
-      <ellipse cx="55" cy="66" rx="4" ry="5" fill="#87969b"/>
-      <path d="M57 65C43 55 21 55 12 64c-9 10 3 21 20 22 10 1 17-3 24-9"
-        stroke="#66757b" strokeWidth="5" strokeLinecap="round" fill="none"/>
-      <path d="M57 64C43 54 21 54 12 63c-9 10 3 21 20 22 10 1 17-3 24-9"
-        stroke="#e1e6e5" strokeWidth="2" strokeLinecap="round" fill="none"/>
     </svg>
   );
 }
@@ -177,7 +157,9 @@ function SetEditor({
         onRemove={cards.length > 1 ? () => setCards(current => current.filter((_, i) => i !== index)) : undefined}/>)}</div>
       <button className="school-outline" type="button" disabled={cards.length >= maxCards}
         onClick={() => setCards(current => [...current, { front: "", back: "" }])}><SmallIcon name="plus"/> {t.add}</button>
-      {cards.length >= maxCards && <p role="status">{limitText}</p>}
+      {cards.length >= maxCards && <div className="case-limit-notice compact" role="status">
+        <SmallIcon name="limit"/><span>{limitText} ({cards.length}/{maxCards})</span>
+      </div>}
       {error && <p className="editor-error" role="alert">{t.required}</p>}
       {failure && <p className="editor-error" role="alert">{failure}</p>}
       <div className="dialog-actions">
@@ -302,8 +284,9 @@ export default function SchoolCase({
       </main>
     );
 
-  const { sets, cardCount, limit } = data;
-  const full = cardCount >= limit;
+  const { sets, limit } = data;
+  const cardsPerFlashcardLimit = data.cardsPerFlashcardLimit ?? 30;
+  const full = sets.length >= limit;
   const error = failure ? s[failure] : "";
   const create = (
     <button
@@ -332,12 +315,10 @@ export default function SchoolCase({
         </div>
         <div className="shelf-heading">
           <h2>{t.sets}</h2>
-          <span>{sets.length}</span>
-          <span>
-            {cardCount} / {limit} {t.cards}
-          </span>
         </div>
-        {full && <p role="status">{s.limitReached}</p>}
+        {full && <div className="case-limit-notice" role="status">
+          <SmallIcon name="limit"/><span>{s.limitReached}</span>
+        </div>}
         {sets.length ? (
           <div className="school-grid">
             {sets.map((item) => (
@@ -347,13 +328,7 @@ export default function SchoolCase({
                   onClick={() => open({ type: "study", item })}
                   aria-label={`${t.study}: ${item.name}`}
                 >
-                  <div className={"deck-visual" + (item.name.length > 24 ? " long-title" : "")}>
-                    <DeckArt color={item.color} />
-                    <div className="deck-face-label">
-                      <strong>{item.name}</strong>
-                      <small>{item.cards.length} {t.cards}</small>
-                    </div>
-                  </div>
+                  <DeckVisual name={item.name} color={item.color} count={item.cards.length} countLabel={t.cards} />
                 </button>
                 <div className="deck-actions">
                   <button title={tools.performance} aria-label={tools.performance + ": " + item.name}
@@ -385,7 +360,7 @@ export default function SchoolCase({
             />
             <h2>{t.empty}</h2>
             <p>{t.emptyText}</p>
-            {create}
+            {!full && create}
           </div>
         )}
       </div>
@@ -395,8 +370,8 @@ export default function SchoolCase({
           item={editing}
           t={t}
           language={language}
-          maxCards={limit - cardCount + (editing?.cards.length || 0)}
-          limitText={s.limitReached}
+          maxCards={Math.max(cardsPerFlashcardLimit, editing?.cards.length || 0)}
+          limitText={s.cardsLimit}
           savingText={s.saving}
           saving={saving}
           failure={error}
@@ -446,7 +421,7 @@ export default function SchoolCase({
       )}
       {modal?.type === "import" && (
         <ModalFrame variant="import" title={tools.import} close={t.close} onClose={close}>
-          <ImportPanel language={language} initialId={modal.shareId} remaining={limit - cardCount}
+          <ImportPanel language={language} initialId={modal.shareId} remaining={limit - sets.length} cardLimit={cardsPerFlashcardLimit}
             saving={saving} failure={error} onClone={id => void change(() => api.cloneShare(id))} />
         </ModalFrame>
       )}

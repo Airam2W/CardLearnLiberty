@@ -258,7 +258,7 @@ function App() {
             )}
           </nav>
           <div className="header-actions">
-            <LanguagePicker value={language} label={t.language} onChange={chooseLanguage} />
+            <LanguagePicker value={language} label={t.language} onChange={chooseLanguage} caseStyle={schoolOpen} />
             {user ? (
               <>
                 <span className="user-greeting">{user.name}</span>

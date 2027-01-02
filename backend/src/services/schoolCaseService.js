@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import { randomUUID } from 'node:crypto';
 import SchoolCase from '../models/SchoolCase.js';
 import SharedFlashcard from '../models/SharedFlashcard.js';
-import { FLASHCARD_LIMIT } from '../config/schoolCase.js';
+import { FLASHCARD_LIMIT, CARDS_PER_FLASHCARD_LIMIT } from '../config/schoolCase.js';
 
 export class SchoolCaseError extends Error {
   constructor(message, status) {
@@ -61,21 +61,27 @@ function studySettings(input) {
   if (!input || !['random', 'smart', 'hard', 'sandwich', 'weak', 'forgotten'].includes(input.mix) ||
     !['random', 'smart'].includes(input.hardBase) ||
     !['swipe', 'buttons'].includes(input.controls) ||
+    (input.layout !== undefined && !['vertical', 'horizontal'].includes(input.layout)) ||
     !['front', 'back'].includes(input.first) || input.mascot !== 'none' ||
     typeof input.voice !== 'boolean') {
     throw new SchoolCaseError('Invalid study settings.', 400);
   }
   return { mix: input.mix, hardBase: input.hardBase, controls: input.controls,
-    first: input.first, mascot: input.mascot, voice: input.voice };
+    first: input.first, mascot: input.mascot, voice: input.voice, layout: input.layout || 'vertical' };
 }
 
 function countCards(sets) {
   return sets.reduce((total, set) => total + set.cards.length, 0);
 }
 
-function checkLimit(sets) {
-  if (countCards(sets) > FLASHCARD_LIMIT) {
-    throw new SchoolCaseError(`The limit of ${FLASHCARD_LIMIT} flashcards has been reached.`, 409);
+function checkLimit(sets, previousSets) {
+  if (sets.length > FLASHCARD_LIMIT && sets.length > previousSets.length) {
+    throw new SchoolCaseError('Flashcard set limit reached.', 409);
+  }
+  const previous = new Map(previousSets.map(set => [String(set._id), set.cards.length]));
+  if (sets.some(set => set.cards.length > CARDS_PER_FLASHCARD_LIMIT &&
+    set.cards.length > (previous.get(String(set._id)) || 0))) {
+    throw new SchoolCaseError('Card limit for this flashcard reached.', 409);
   }
 }
 
@@ -91,7 +97,7 @@ function present(doc) {
       remembered: card.remembered || 0, practice: card.practice || 0, lastReviewedAt: card.lastReviewedAt || null,
       reviews: (card.reviews || []).map(review => ({ at: review.at, remembered: review.remembered })) })),
   }));
-  return { sets, cardCount: countCards(sets), limit: FLASHCARD_LIMIT };
+  return { sets, cardCount: countCards(sets), limit: FLASHCARD_LIMIT, cardsPerFlashcardLimit: CARDS_PER_FLASHCARD_LIMIT };
 }
 
 export async function getSchoolCase(ownerId) {
@@ -112,10 +118,9 @@ async function changeSchoolCase(ownerId, change, create = false) {
         throw error;
       }
     }
-    const previousCount = countCards(doc.sets);
+    const previousSets = doc.sets.map(set => ({ _id: set._id, cards: { length: set.cards.length } }));
     change(doc);
-    // Existing cards can still be edited or deleted if the configured limit is lowered.
-    if (countCards(doc.sets) > previousCount) checkLimit(doc.sets);
+    checkLimit(doc.sets, previousSets);
     try {
       await doc.save();
       return present(doc);
